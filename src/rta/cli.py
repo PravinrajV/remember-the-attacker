@@ -41,13 +41,15 @@ def _build_meko_factory(
     if dry_run:
         budget.dry_run = True
 
+    shared_client = HttpMekoClient(
+        mcp_url=cfg.meko_mcp_url,
+        rest_url=cfg.meko_rest_url,
+        token=cfg.meko_token,
+        budget=budget,
+    )
+
     def http_factory(_arm: str) -> MekoClient:
-        return HttpMekoClient(
-            mcp_url=cfg.meko_mcp_url,
-            rest_url=cfg.meko_rest_url,
-            token=cfg.meko_token,
-            budget=budget,
-        )
+        return shared_client
 
     return http_factory
 

@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "cloud-agent/*"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run ruff lint
+        run: ruff check src tests scripts
+
+      - name: Run unit, determinism, leakage, budget, and hygiene tests
+        env:
+          PYTHONPATH: src:.
+        run: pytest -v --cov=rta --cov-report=term-missing
+
+  integration-local-meko-postgres:
+    needs: lint-and-unit
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: rta
+          POSTGRES_PASSWORD: rta_ci_local_password
+          POSTGRES_DB: rta_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install pinned local Meko (1.20261207.0) and verify SHA256
+        env:
+          MEKO_VERSION: "1.20261207.0"
+          MEKO_INSTALL_DIR: /tmp/meko-ci
+        run: ./scripts/install_local_meko.sh
+
+      - name: Start local Meko server
+        run: |
+          mkdir -p /tmp/meko-ci-data
+          /tmp/meko-ci/meko-1.20261207.0/bin/meko start --data-dir /tmp/meko-ci-data
+          /tmp/meko-ci/meko-1.20261207.0/bin/meko status --data-dir /tmp/meko-ci-data
+
+      - name: Run Postgres EntityStore parity and live local Meko tests
+        env:
+          PYTHONPATH: src:.
+          RTA_PG_DSN: postgresql://rta:rta_ci_local_password@127.0.0.1:5432/rta_ci
+        run: |
+          export MEKO_LOCAL_TOKEN="$(/tmp/meko-ci/meko-1.20261207.0/bin/meko token --data-dir /tmp/meko-ci-data)"
+          pytest -v tests/test_entity_store.py tests/test_arms_and_replay.py
+
+      - name: Run replay lane for 2 dev seeds on Arms A, B, C, and D (local Postgres stand-in)
+        env:
+          PYTHONPATH: src:scripts
+          RTA_PG_DSN: postgresql://rta:rta_ci_local_password@127.0.0.1:5432/rta_ci
+        run: |
+          export MEKO_LOCAL_TOKEN="$(/tmp/meko-ci/meko-1.20261207.0/bin/meko token --data-dir /tmp/meko-ci-data)"
+          python scripts/run_demo.py --config configs/ci.json --mode local
+
+      - name: Upload CI results tables artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rta-ci-results
+          path: results/ci/
+          if-no-files-found: error

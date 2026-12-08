@@ -1,0 +1,819 @@
+{
+  "per_seed": {
+    "A": [
+      {
+        "arm": "A",
+        "arm_label": "A (shared Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 9,
+        "events_sha256": "e1db4ee176c8abcb37948d44dbf719c22042abbdb44f2a21deebfcfde181883a",
+        "heldout_recall": null,
+        "mean_lead_time_min": 24.0,
+        "overall_recall": 0.9166666666666666,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 1.0,
+        "seed": 1,
+        "traced_decisions": 30
+      },
+      {
+        "arm": "A",
+        "arm_label": "A (shared Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 9,
+        "events_sha256": "d6209aad3529cf4643732bdfe1a4a9078c16b3e6e55f0e96fc8809abbd7c0db3",
+        "heldout_recall": null,
+        "mean_lead_time_min": 30.18,
+        "overall_recall": 0.9166666666666666,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 1.0,
+        "seed": 2,
+        "traced_decisions": 33
+      },
+      {
+        "arm": "A",
+        "arm_label": "A (shared Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 9,
+        "events_sha256": "e63bcf3f26183c238307ac0fccba4f59c693bb7177a16af9a5fec9188077d107",
+        "heldout_recall": null,
+        "mean_lead_time_min": 38.36,
+        "overall_recall": 0.9166666666666666,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 1.0,
+        "seed": 3,
+        "traced_decisions": 37
+      },
+      {
+        "arm": "A",
+        "arm_label": "A (shared Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 9,
+        "events_sha256": "6c7eacd05449e318aecaf89122529385322ff906605895cc401eef206865b7b7",
+        "heldout_recall": null,
+        "mean_lead_time_min": 33.27,
+        "overall_recall": 0.9166666666666666,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 1.0,
+        "seed": 4,
+        "traced_decisions": 30
+      },
+      {
+        "arm": "A",
+        "arm_label": "A (shared Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 9,
+        "events_sha256": "980965faba0bd1118e6aecb3d4692f13dd5189f2c92f4d732745fa60e441f320",
+        "heldout_recall": null,
+        "mean_lead_time_min": 39.91,
+        "overall_recall": 0.9166666666666666,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 1.0,
+        "seed": 5,
+        "traced_decisions": 36
+      },
+      {
+        "arm": "A",
+        "arm_label": "A (shared Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 9,
+        "events_sha256": "2e329e68bc44b0d79fbf3a810861f74c4bc1485a96b95dcd7e6c608ff1c3f649",
+        "heldout_recall": null,
+        "mean_lead_time_min": 24.82,
+        "overall_recall": 0.9166666666666666,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 1.0,
+        "seed": 6,
+        "traced_decisions": 31
+      },
+      {
+        "arm": "A",
+        "arm_label": "A (shared Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 9,
+        "events_sha256": "6d3438d1e68044c95819c1dc0682ed9ae6f70812b5ef38bc498b74bf2795cdd8",
+        "heldout_recall": null,
+        "mean_lead_time_min": 37.18,
+        "overall_recall": 0.9166666666666666,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 1.0,
+        "seed": 7,
+        "traced_decisions": 32
+      },
+      {
+        "arm": "A",
+        "arm_label": "A (shared Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 9,
+        "events_sha256": "6fb5386dece6cdcbb05e4cb64ad09090f8c7820aae8c67002efba3e4395bdb62",
+        "heldout_recall": null,
+        "mean_lead_time_min": 31.82,
+        "overall_recall": 0.9166666666666666,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 1.0,
+        "seed": 8,
+        "traced_decisions": 34
+      },
+      {
+        "arm": "A",
+        "arm_label": "A (shared Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 9,
+        "events_sha256": "da3f2774d483f1185f6dbdc89b7193116b39808b841f0fd9cb669eadf48c31ff",
+        "heldout_recall": null,
+        "mean_lead_time_min": 33.91,
+        "overall_recall": 0.9166666666666666,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 1.0,
+        "seed": 9,
+        "traced_decisions": 29
+      },
+      {
+        "arm": "A",
+        "arm_label": "A (shared Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 10,
+        "events_sha256": "8a4e8bf106bdf85e01cd3d665e33cf938561d21731013946c1205f3e3f15b05b",
+        "heldout_recall": null,
+        "mean_lead_time_min": 27.58,
+        "overall_recall": 1.0,
+        "reuse_recall": 1.0,
+        "rotation_recall": 1.0,
+        "seed": 10,
+        "traced_decisions": 34
+      }
+    ],
+    "B": [
+      {
+        "arm": "B",
+        "arm_label": "B (isolated Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 1,
+        "events_sha256": "e1db4ee176c8abcb37948d44dbf719c22042abbdb44f2a21deebfcfde181883a",
+        "heldout_recall": null,
+        "mean_lead_time_min": 46.0,
+        "overall_recall": 0.08333333333333333,
+        "reuse_recall": 0.0,
+        "rotation_recall": 0.1111111111111111,
+        "seed": 1,
+        "traced_decisions": 1
+      },
+      {
+        "arm": "B",
+        "arm_label": "B (isolated Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 4,
+        "events_sha256": "d6209aad3529cf4643732bdfe1a4a9078c16b3e6e55f0e96fc8809abbd7c0db3",
+        "heldout_recall": null,
+        "mean_lead_time_min": 20.5,
+        "overall_recall": 0.3333333333333333,
+        "reuse_recall": 0.0,
+        "rotation_recall": 0.4444444444444444,
+        "seed": 2,
+        "traced_decisions": 4
+      },
+      {
+        "arm": "B",
+        "arm_label": "B (isolated Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 4,
+        "events_sha256": "e63bcf3f26183c238307ac0fccba4f59c693bb7177a16af9a5fec9188077d107",
+        "heldout_recall": null,
+        "mean_lead_time_min": 38.6,
+        "overall_recall": 0.4166666666666667,
+        "reuse_recall": 0.3333333333333333,
+        "rotation_recall": 0.4444444444444444,
+        "seed": 3,
+        "traced_decisions": 5
+      },
+      {
+        "arm": "B",
+        "arm_label": "B (isolated Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 1,
+        "events_sha256": "6c7eacd05449e318aecaf89122529385322ff906605895cc401eef206865b7b7",
+        "heldout_recall": null,
+        "mean_lead_time_min": 33.0,
+        "overall_recall": 0.08333333333333333,
+        "reuse_recall": 0.0,
+        "rotation_recall": 0.1111111111111111,
+        "seed": 4,
+        "traced_decisions": 1
+      },
+      {
+        "arm": "B",
+        "arm_label": "B (isolated Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 2,
+        "events_sha256": "980965faba0bd1118e6aecb3d4692f13dd5189f2c92f4d732745fa60e441f320",
+        "heldout_recall": null,
+        "mean_lead_time_min": 15.5,
+        "overall_recall": 0.16666666666666666,
+        "reuse_recall": 0.0,
+        "rotation_recall": 0.2222222222222222,
+        "seed": 5,
+        "traced_decisions": 2
+      },
+      {
+        "arm": "B",
+        "arm_label": "B (isolated Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 1,
+        "events_sha256": "2e329e68bc44b0d79fbf3a810861f74c4bc1485a96b95dcd7e6c608ff1c3f649",
+        "heldout_recall": null,
+        "mean_lead_time_min": 27.0,
+        "overall_recall": 0.16666666666666666,
+        "reuse_recall": 0.3333333333333333,
+        "rotation_recall": 0.1111111111111111,
+        "seed": 6,
+        "traced_decisions": 2
+      },
+      {
+        "arm": "B",
+        "arm_label": "B (isolated Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 3,
+        "events_sha256": "6d3438d1e68044c95819c1dc0682ed9ae6f70812b5ef38bc498b74bf2795cdd8",
+        "heldout_recall": null,
+        "mean_lead_time_min": 56.33,
+        "overall_recall": 0.25,
+        "reuse_recall": 0.0,
+        "rotation_recall": 0.3333333333333333,
+        "seed": 7,
+        "traced_decisions": 3
+      },
+      {
+        "arm": "B",
+        "arm_label": "B (isolated Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 2,
+        "events_sha256": "6fb5386dece6cdcbb05e4cb64ad09090f8c7820aae8c67002efba3e4395bdb62",
+        "heldout_recall": null,
+        "mean_lead_time_min": 26.5,
+        "overall_recall": 0.16666666666666666,
+        "reuse_recall": 0.0,
+        "rotation_recall": 0.2222222222222222,
+        "seed": 8,
+        "traced_decisions": 2
+      },
+      {
+        "arm": "B",
+        "arm_label": "B (isolated Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 2,
+        "events_sha256": "da3f2774d483f1185f6dbdc89b7193116b39808b841f0fd9cb669eadf48c31ff",
+        "heldout_recall": null,
+        "mean_lead_time_min": 43.67,
+        "overall_recall": 0.25,
+        "reuse_recall": 0.3333333333333333,
+        "rotation_recall": 0.2222222222222222,
+        "seed": 9,
+        "traced_decisions": 3
+      },
+      {
+        "arm": "B",
+        "arm_label": "B (isolated Meko)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 1,
+        "events_sha256": "8a4e8bf106bdf85e01cd3d665e33cf938561d21731013946c1205f3e3f15b05b",
+        "heldout_recall": null,
+        "mean_lead_time_min": 51.0,
+        "overall_recall": 0.16666666666666666,
+        "reuse_recall": 0.3333333333333333,
+        "rotation_recall": 0.1111111111111111,
+        "seed": 10,
+        "traced_decisions": 2
+      }
+    ],
+    "C": [
+      {
+        "arm": "C",
+        "arm_label": "C (table only SQLite)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 1,
+        "events_sha256": "e1db4ee176c8abcb37948d44dbf719c22042abbdb44f2a21deebfcfde181883a",
+        "heldout_recall": null,
+        "mean_lead_time_min": 42.33,
+        "overall_recall": 0.25,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 0.1111111111111111,
+        "seed": 1,
+        "traced_decisions": 0
+      },
+      {
+        "arm": "C",
+        "arm_label": "C (table only SQLite)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 2,
+        "events_sha256": "d6209aad3529cf4643732bdfe1a4a9078c16b3e6e55f0e96fc8809abbd7c0db3",
+        "heldout_recall": null,
+        "mean_lead_time_min": 47.5,
+        "overall_recall": 0.3333333333333333,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 0.2222222222222222,
+        "seed": 2,
+        "traced_decisions": 0
+      },
+      {
+        "arm": "C",
+        "arm_label": "C (table only SQLite)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 1,
+        "events_sha256": "e63bcf3f26183c238307ac0fccba4f59c693bb7177a16af9a5fec9188077d107",
+        "heldout_recall": null,
+        "mean_lead_time_min": 58.0,
+        "overall_recall": 0.25,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 0.1111111111111111,
+        "seed": 3,
+        "traced_decisions": 0
+      },
+      {
+        "arm": "C",
+        "arm_label": "C (table only SQLite)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 1,
+        "events_sha256": "6c7eacd05449e318aecaf89122529385322ff906605895cc401eef206865b7b7",
+        "heldout_recall": null,
+        "mean_lead_time_min": 69.33,
+        "overall_recall": 0.25,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 0.1111111111111111,
+        "seed": 4,
+        "traced_decisions": 0
+      },
+      {
+        "arm": "C",
+        "arm_label": "C (table only SQLite)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 0,
+        "events_sha256": "980965faba0bd1118e6aecb3d4692f13dd5189f2c92f4d732745fa60e441f320",
+        "heldout_recall": null,
+        "mean_lead_time_min": 50.0,
+        "overall_recall": 0.16666666666666666,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 0.0,
+        "seed": 5,
+        "traced_decisions": 0
+      },
+      {
+        "arm": "C",
+        "arm_label": "C (table only SQLite)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 0,
+        "events_sha256": "2e329e68bc44b0d79fbf3a810861f74c4bc1485a96b95dcd7e6c608ff1c3f649",
+        "heldout_recall": null,
+        "mean_lead_time_min": 45.5,
+        "overall_recall": 0.16666666666666666,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 0.0,
+        "seed": 6,
+        "traced_decisions": 0
+      },
+      {
+        "arm": "C",
+        "arm_label": "C (table only SQLite)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 3,
+        "events_sha256": "6d3438d1e68044c95819c1dc0682ed9ae6f70812b5ef38bc498b74bf2795cdd8",
+        "heldout_recall": null,
+        "mean_lead_time_min": 53.4,
+        "overall_recall": 0.4166666666666667,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 0.3333333333333333,
+        "seed": 7,
+        "traced_decisions": 0
+      },
+      {
+        "arm": "C",
+        "arm_label": "C (table only SQLite)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 1,
+        "events_sha256": "6fb5386dece6cdcbb05e4cb64ad09090f8c7820aae8c67002efba3e4395bdb62",
+        "heldout_recall": null,
+        "mean_lead_time_min": 36.67,
+        "overall_recall": 0.25,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 0.1111111111111111,
+        "seed": 8,
+        "traced_decisions": 0
+      },
+      {
+        "arm": "C",
+        "arm_label": "C (table only SQLite)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 1,
+        "events_sha256": "da3f2774d483f1185f6dbdc89b7193116b39808b841f0fd9cb669eadf48c31ff",
+        "heldout_recall": null,
+        "mean_lead_time_min": 43.33,
+        "overall_recall": 0.25,
+        "reuse_recall": 0.6666666666666666,
+        "rotation_recall": 0.1111111111111111,
+        "seed": 9,
+        "traced_decisions": 0
+      },
+      {
+        "arm": "C",
+        "arm_label": "C (table only SQLite)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 3,
+        "events_sha256": "8a4e8bf106bdf85e01cd3d665e33cf938561d21731013946c1205f3e3f15b05b",
+        "heldout_recall": null,
+        "mean_lead_time_min": 41.2,
+        "overall_recall": 0.4166666666666667,
+        "reuse_recall": 1.0,
+        "rotation_recall": 0.2222222222222222,
+        "seed": 10,
+        "traced_decisions": 0
+      }
+    ],
+    "D": [
+      {
+        "arm": "D",
+        "arm_label": "D (local Postgres stand-in)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 10,
+        "events_sha256": "e1db4ee176c8abcb37948d44dbf719c22042abbdb44f2a21deebfcfde181883a",
+        "heldout_recall": null,
+        "mean_lead_time_min": 26.08,
+        "overall_recall": 1.0,
+        "reuse_recall": 1.0,
+        "rotation_recall": 1.0,
+        "seed": 1,
+        "traced_decisions": 33
+      },
+      {
+        "arm": "D",
+        "arm_label": "D (local Postgres stand-in)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 10,
+        "events_sha256": "d6209aad3529cf4643732bdfe1a4a9078c16b3e6e55f0e96fc8809abbd7c0db3",
+        "heldout_recall": null,
+        "mean_lead_time_min": 36.33,
+        "overall_recall": 1.0,
+        "reuse_recall": 1.0,
+        "rotation_recall": 1.0,
+        "seed": 2,
+        "traced_decisions": 36
+      },
+      {
+        "arm": "D",
+        "arm_label": "D (local Postgres stand-in)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 10,
+        "events_sha256": "e63bcf3f26183c238307ac0fccba4f59c693bb7177a16af9a5fec9188077d107",
+        "heldout_recall": null,
+        "mean_lead_time_min": 38.08,
+        "overall_recall": 1.0,
+        "reuse_recall": 1.0,
+        "rotation_recall": 1.0,
+        "seed": 3,
+        "traced_decisions": 39
+      },
+      {
+        "arm": "D",
+        "arm_label": "D (local Postgres stand-in)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 10,
+        "events_sha256": "6c7eacd05449e318aecaf89122529385322ff906605895cc401eef206865b7b7",
+        "heldout_recall": null,
+        "mean_lead_time_min": 41.17,
+        "overall_recall": 1.0,
+        "reuse_recall": 1.0,
+        "rotation_recall": 1.0,
+        "seed": 4,
+        "traced_decisions": 36
+      },
+      {
+        "arm": "D",
+        "arm_label": "D (local Postgres stand-in)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 10,
+        "events_sha256": "980965faba0bd1118e6aecb3d4692f13dd5189f2c92f4d732745fa60e441f320",
+        "heldout_recall": null,
+        "mean_lead_time_min": 37.67,
+        "overall_recall": 1.0,
+        "reuse_recall": 1.0,
+        "rotation_recall": 1.0,
+        "seed": 5,
+        "traced_decisions": 40
+      },
+      {
+        "arm": "D",
+        "arm_label": "D (local Postgres stand-in)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 10,
+        "events_sha256": "2e329e68bc44b0d79fbf3a810861f74c4bc1485a96b95dcd7e6c608ff1c3f649",
+        "heldout_recall": null,
+        "mean_lead_time_min": 28.33,
+        "overall_recall": 1.0,
+        "reuse_recall": 1.0,
+        "rotation_recall": 1.0,
+        "seed": 6,
+        "traced_decisions": 35
+      },
+      {
+        "arm": "D",
+        "arm_label": "D (local Postgres stand-in)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 10,
+        "events_sha256": "6d3438d1e68044c95819c1dc0682ed9ae6f70812b5ef38bc498b74bf2795cdd8",
+        "heldout_recall": null,
+        "mean_lead_time_min": 42.17,
+        "overall_recall": 1.0,
+        "reuse_recall": 1.0,
+        "rotation_recall": 1.0,
+        "seed": 7,
+        "traced_decisions": 37
+      },
+      {
+        "arm": "D",
+        "arm_label": "D (local Postgres stand-in)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 10,
+        "events_sha256": "6fb5386dece6cdcbb05e4cb64ad09090f8c7820aae8c67002efba3e4395bdb62",
+        "heldout_recall": null,
+        "mean_lead_time_min": 31.33,
+        "overall_recall": 1.0,
+        "reuse_recall": 1.0,
+        "rotation_recall": 1.0,
+        "seed": 8,
+        "traced_decisions": 38
+      },
+      {
+        "arm": "D",
+        "arm_label": "D (local Postgres stand-in)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 10,
+        "events_sha256": "da3f2774d483f1185f6dbdc89b7193116b39808b841f0fd9cb669eadf48c31ff",
+        "heldout_recall": null,
+        "mean_lead_time_min": 35.92,
+        "overall_recall": 1.0,
+        "reuse_recall": 1.0,
+        "rotation_recall": 1.0,
+        "seed": 9,
+        "traced_decisions": 33
+      },
+      {
+        "arm": "D",
+        "arm_label": "D (local Postgres stand-in)",
+        "benign_stepups_per_100": 0.0,
+        "cross_agent_only_catches": 10,
+        "events_sha256": "8a4e8bf106bdf85e01cd3d665e33cf938561d21731013946c1205f3e3f15b05b",
+        "heldout_recall": null,
+        "mean_lead_time_min": 31.0,
+        "overall_recall": 1.0,
+        "reuse_recall": 1.0,
+        "rotation_recall": 1.0,
+        "seed": 10,
+        "traced_decisions": 39
+      }
+    ]
+  },
+  "summary": {
+    "arm_d_label": "D (local Postgres stand-in)",
+    "arms": {
+      "A": {
+        "arm_label": "A (shared Meko)",
+        "benign_stepups_per_100": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "mean": 0.0,
+          "n": 10
+        },
+        "cross_agent_only_catches": {
+          "ci_high": 9.3,
+          "ci_low": 9.0,
+          "mean": 9.1,
+          "n": 10
+        },
+        "heldout_recall": null,
+        "mean_lead_time_min": {
+          "ci_high": 35.3768,
+          "ci_low": 28.885,
+          "mean": 32.103,
+          "n": 10
+        },
+        "overall_recall": {
+          "ci_high": 0.9417,
+          "ci_low": 0.9167,
+          "mean": 0.925,
+          "n": 10
+        },
+        "reuse_recall": {
+          "ci_high": 0.7667,
+          "ci_low": 0.6667,
+          "mean": 0.7,
+          "n": 10
+        },
+        "rotation_recall": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "mean": 1.0,
+          "n": 10
+        },
+        "traced_decisions_total": 326
+      },
+      "B": {
+        "arm_label": "B (isolated Meko)",
+        "benign_stepups_per_100": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "mean": 0.0,
+          "n": 10
+        },
+        "cross_agent_only_catches": {
+          "ci_high": 2.8,
+          "ci_low": 1.4,
+          "mean": 2.1,
+          "n": 10
+        },
+        "heldout_recall": null,
+        "mean_lead_time_min": {
+          "ci_high": 43.4836,
+          "ci_low": 27.8098,
+          "mean": 35.81,
+          "n": 10
+        },
+        "overall_recall": {
+          "ci_high": 0.275,
+          "ci_low": 0.15,
+          "mean": 0.2083,
+          "n": 10
+        },
+        "reuse_recall": {
+          "ci_high": 0.2333,
+          "ci_low": 0.0333,
+          "mean": 0.1333,
+          "n": 10
+        },
+        "rotation_recall": {
+          "ci_high": 0.3111,
+          "ci_low": 0.1556,
+          "mean": 0.2333,
+          "n": 10
+        },
+        "traced_decisions_total": 25
+      },
+      "C": {
+        "arm_label": "C (table only SQLite)",
+        "benign_stepups_per_100": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "mean": 0.0,
+          "n": 10
+        },
+        "cross_agent_only_catches": {
+          "ci_high": 1.9,
+          "ci_low": 0.7,
+          "mean": 1.3,
+          "n": 10
+        },
+        "heldout_recall": null,
+        "mean_lead_time_min": {
+          "ci_high": 54.5166,
+          "ci_low": 43.537,
+          "mean": 48.726,
+          "n": 10
+        },
+        "overall_recall": {
+          "ci_high": 0.325,
+          "ci_low": 0.225,
+          "mean": 0.275,
+          "n": 10
+        },
+        "reuse_recall": {
+          "ci_high": 0.7667,
+          "ci_low": 0.6667,
+          "mean": 0.7,
+          "n": 10
+        },
+        "rotation_recall": {
+          "ci_high": 0.2,
+          "ci_low": 0.0778,
+          "mean": 0.1333,
+          "n": 10
+        },
+        "traced_decisions_total": 0
+      },
+      "D": {
+        "arm_label": "D (local Postgres stand-in)",
+        "benign_stepups_per_100": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "mean": 0.0,
+          "n": 10
+        },
+        "cross_agent_only_catches": {
+          "ci_high": 10.0,
+          "ci_low": 10.0,
+          "mean": 10.0,
+          "n": 10
+        },
+        "heldout_recall": null,
+        "mean_lead_time_min": {
+          "ci_high": 37.8178,
+          "ci_low": 31.5736,
+          "mean": 34.808,
+          "n": 10
+        },
+        "overall_recall": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "mean": 1.0,
+          "n": 10
+        },
+        "reuse_recall": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "mean": 1.0,
+          "n": 10
+        },
+        "rotation_recall": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "mean": 1.0,
+          "n": 10
+        },
+        "traced_decisions_total": 366
+      }
+    },
+    "bootstrap_resamples": 2000,
+    "lane": "dev",
+    "mode": "local",
+    "paired_differences": {
+      "A_minus_B": {
+        "overall_recall_diff": {
+          "ci_high": 0.775,
+          "ci_low": 0.65,
+          "mean": 0.7167,
+          "n": 10
+        },
+        "reuse_recall_diff": {
+          "ci_high": 0.6342,
+          "ci_low": 0.4667,
+          "mean": 0.5667,
+          "n": 10
+        },
+        "rotation_recall_diff": {
+          "ci_high": 0.8444,
+          "ci_low": 0.6889,
+          "mean": 0.7667,
+          "n": 10
+        }
+      },
+      "A_minus_C": {
+        "overall_recall_diff": {
+          "ci_high": 0.6917,
+          "ci_low": 0.6,
+          "mean": 0.65,
+          "n": 10
+        },
+        "reuse_recall_diff": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "mean": 0.0,
+          "n": 10
+        },
+        "rotation_recall_diff": {
+          "ci_high": 0.9222,
+          "ci_low": 0.8,
+          "mean": 0.8667,
+          "n": 10
+        }
+      },
+      "D_minus_C": {
+        "overall_recall_diff": {
+          "ci_high": 0.775,
+          "ci_low": 0.675,
+          "mean": 0.725,
+          "n": 10
+        },
+        "reuse_recall_diff": {
+          "ci_high": 0.3333,
+          "ci_low": 0.2333,
+          "mean": 0.3,
+          "n": 10
+        },
+        "rotation_recall_diff": {
+          "ci_high": 0.9222,
+          "ci_low": 0.8,
+          "mean": 0.8667,
+          "n": 10
+        }
+      }
+    },
+    "pg_dsn_configured": true,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  }
+}

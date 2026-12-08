@@ -73,7 +73,8 @@ class MekoClient(ABC):
             return self._datapack_cache[name]
         service_cid = self.ensure_service_conversation()
         existing = self.call_tool(
-            "datapack_list", {"limit": 100, "conversation_id": service_cid}
+            "datapack_list",
+            {"query": name, "limit": 100, "conversation_id": service_cid},
         )
         rows = existing if isinstance(existing, list) else existing.get("datapacks", [])
         for row in rows:
