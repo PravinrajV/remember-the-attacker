@@ -154,6 +154,14 @@ class DefenseArm:
                     self.meko.assert_datapack_empty(dp_id, name=iso_name)
                 self.isolated_dps[det] = dp_id
 
+    def _is_simulated_search_miss(self, event_id: str, channel: str) -> bool:
+        """Deterministic all-search retrieval-miss stress for Arm A sensitivity rows."""
+        if self.arm != "A" or self.simulated_retrieval_miss_rate <= 0.0:
+            return False
+        miss_pct = int(round(self.simulated_retrieval_miss_rate * 100))
+        hval = int(hashlib.sha256(f"{event_id}:{channel}".encode()).hexdigest()[:8], 16)
+        return (hval % 100) < miss_pct
+
     def _query_signals_and_patterns(
         self,
         detector: str,
@@ -211,6 +219,8 @@ class DefenseArm:
                 query=sig_query,
                 limit=5,
             )
+            if self._is_simulated_search_miss(str(event["event_id"]), f"signals:{detector}"):
+                hits = []
             matched_other = 0
             matched_entity = False
             for h in hits:
@@ -231,14 +241,7 @@ class DefenseArm:
             if matched_other > 0:
                 signal_boost += min(1.4, 0.7 * matched_other)
             if matched_entity:
-                if self.simulated_retrieval_miss_rate <= 0.0:
-                    signal_boost += 2.0
-                else:
-                    # Optional sensitivity gate: drops exact-ID Meko hits at simulated_retrieval_miss_rate.
-                    pass_pct = int(round((1.0 - self.simulated_retrieval_miss_rate) * 100))
-                    hval = int(hashlib.sha256(f"{event['event_id']}:{acct}".encode()).hexdigest()[:8], 16)
-                    if (hval % 100) < pass_pct:
-                        signal_boost += 2.0
+                signal_boost += 2.0
 
         elif self.meko is not None and self.arm == "B":
             iso_dp = self.isolated_dps[detector]
@@ -283,6 +286,8 @@ class DefenseArm:
                     query=beh_query,
                     limit=4,
                 )
+                if self._is_simulated_search_miss(str(event["event_id"]), f"patterns:{detector}"):
+                    hits = []
                 for h in hits:
                     mem_text = str(h.get("memory") or "")
                     score = float(h.get("score") or 0.0)

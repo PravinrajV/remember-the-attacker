@@ -117,3 +117,40 @@ def test_scrub_strips_owner_identity_emails_and_secrets() -> None:
     assert "mko_tkn_" not in cleaned["nested"]["note"]
     assert "u:p@" not in cleaned["nested"]["note"]
     assert "secret123" not in redact_secrets("password=secret123")
+
+
+def test_cloud_parity_only_projection_and_total_datapack_cap(tmp_path: Path) -> None:
+    import json  # noqa: PLC0415
+
+    from rta.cli import run_cloud_workflow
+
+    cfg_path = tmp_path / "cloud_parity.json"
+    cfg_path.write_text(
+        json.dumps(
+            {
+                "run_id": "test-cloud",
+                "cloud_lanes": ["parity"],
+                "max_total_datapacks": 5,
+                "parity_seed": 12,
+                "parity_events": 1000,
+                "n_customers": 300,
+                "target_events": 2000,
+                "baseline_usage": {"memory_search": 36, "memory_add": 20, "datapack_create": 2},
+                "stop_ratio": 0.70,
+                "results_dir": str(tmp_path / "results"),
+                "playbooks_dir": "playbooks",
+            }
+        ),
+        encoding="utf-8",
+    )
+    res = run_cloud_workflow(cfg_path, dry_run=True)
+    totals = res["usage"]["totals"]
+    assert totals["datapack_create"] == 4
+    assert totals["datapack_create"] <= 5
+    assert totals["memory_search"] < 120
+    assert totals["kb_search"] > 0
+    assert totals["conversation_turn"] > 0
+
+    # Full adaptive + parity mode (2 baseline + 5 new = 7 > 5) must refuse to run live
+    with pytest.raises(BudgetExceededError, match="max_total_datapacks"):
+        run_cloud_workflow(cfg_path, dry_run=False, cloud_lanes_override=["adaptive", "parity"])

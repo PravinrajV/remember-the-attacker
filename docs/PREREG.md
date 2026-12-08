@@ -46,3 +46,27 @@ Independent review of the `freeze-v1` sealed run identified four integrity defec
 3. **Opaque event IDs (R5):** Generator event IDs previously used `ev_atk_`, `ev_la_`, and `ev_bg_` prefixes that encoded event classes in the ID string. Fix: all event IDs are now opaque sequential IDs (`ev_{seed}_{seq:05d}`) assigned after chronological sorting, and `tests/test_leakage.py` checks both event records and all Meko write/trace payloads for label-bearing tokens.
 4. **Unchanged frozen artifacts:** `docs/heldout-family-spec.md` (`sha256: d28d4ad5652c1ba439c084f27170596bd4797e1ea7d6292d180316552693dd80`), detector scoring rules (`src/rta/agents.py`), arm thresholds (`DEFAULT_THRESHOLDS = 3.8 / 4.6`), and the sealed seed split (`101..130`) are unchanged. Sealed seeds `101..130` are run once on `freeze-v2` after this amendment and reported plainly regardless of whether H1 or H2 pass or fail.
 
+## 9. Amendment 2 (December 8, 2026) - Secondary Quiet-Reuse Experiment & All-Search Miss Stress (`freeze-v3`)
+
+### Motivation (Full Disclosure)
+After `freeze-v2` eliminated cross-arm datapack contamination, Arm D and Arm A tied exactly on all recall slices (`0.933` overall, `0.733` reuse, `1.000` rotation and `mfa_fatigue`). Channel decomposition showed that Meko behavioral pattern memory carried every caught attack in both arms, so Arm D's SQL entity store added zero recall on the main `freeze-v2` arena. The `freeze-v2` sealed results (`seeds 101..130`) remain unchanged as the headline result.
+
+This amendment pre-registers a **separate secondary experiment** designed *after* observing `D == A` on `freeze-v2`, to test whether exact-key SQL joins provide a measurable recall advantage when an attacker reuses a confirmed-bad identifier **without** emitting a multi-stage behavioral pattern ("quiet reuse").
+
+### 1. Quiet-Reuse Slice Specification (`src/rta/generator.py:generate_quiet_reuse_world`)
+- **Fresh sealed seed split:** `seeds 201..230` (`n=30`), disjoint from dev (`1..30`) and `freeze-v2` sealed (`101..130`), untouched before tagging `freeze-v3`.
+- **World schedule (6 rounds x 2 attacks = 12 attacks per world):**
+  - **Round 0:** Two standard dev-family attacks (slot 0: `identifier_reuse`, slot 1: `identifier_rotation`) establishing confirmed-bad infrastructure (`ip`, `device`, `phone`, `payee`) and confirmed multi-stage behavioral patterns after the unchanged 25-event confirmation lag.
+  - **Rounds 1..5, slot 0 (5 attacks/world, `quiet_reuse`):** Single low-noise `transfer` event (`amount_usd` in `[$850, $1550]`, `is_new_payee=True`, `home_ip_match=False`, `is_new_ip=False`, `is_new_device=False`) reusing confirmed-bad infrastructure from Round 0 (`ip_address` and `payee_id`) on a victim account with no multi-stage support/SIM/password/MFA chain (local score `1`; multi-stage pattern gate does not fire).
+  - **Rounds 1..5, slot 1 (5 attacks/world, rotated):** Standard `DEV_ATTACK_FAMILIES` attacks under `identifier_rotation` / `behavior_change` with fresh random identifiers.
+- **Unchanged frozen components:** Detector scoring rules (`src/rta/agents.py`), arm thresholds (`DEFAULT_THRESHOLDS = 3.8 / 4.6`), benign look-alikes, and delayed confirmation lag (`25` events) are unchanged.
+
+### 2. Pre-Registered Secondary Hypotheses (`seeds 201..230`, whole-seed bootstrap 95% CI, 2,000 resamples)
+- **H3a (Quiet-Reuse Exact-Key Advantage):** On `quiet_reuse` attacks, SQL-backed Arms **C** and **D** beat Meko-only Arm **A** (`C - A > 0` and `D - A > 0`, 95% CI strictly above 0), while maintaining `<= 1.0` benign step-up / 100 benign accounts.
+- **H3b (Hybrid Advantage on Mixed Stream):** Across all 12 attacks (`quiet_reuse` + rotated), hybrid Arm **D** beats **both** Arm **A** (`D - A > 0`, via SQL exact-key catches on quiet reuse) and Arm **C** (`D - C > 0`, via Meko behavioral memory on rotated attacks), with both 95% CIs strictly above 0.
+- Whatever the `freeze-v3` run on `seeds 201..230` shows will be reported plainly as a secondary experiment.
+
+### 3. Stronger All-Search Retrieval-Miss Sensitivity Stress (N5)
+Because the `freeze-v2` 0.40 exact-ID-only gate fired on only ~0.2% of decisions, `simulated_retrieval_miss_rate` now drops **all** Arm A Meko search results (both `signals` and `patterns` channels) at the configured rate. Headline Arm A remains `0.0`; labeled sensitivity rows are reported at `0.20` (`A_miss_020`) and `0.40` (`A_miss_040`).
+
+

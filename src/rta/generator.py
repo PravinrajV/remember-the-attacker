@@ -23,6 +23,7 @@ DEV_ATTACK_FAMILIES: tuple[str, ...] = (
 )
 
 HELDOUT_FAMILY = "mfa_fatigue"
+QUIET_REUSE_FAMILY = "quiet_reuse"
 
 BENIGN_LOOKALIKES: tuple[str, ...] = (
     "traveler_new_phone",
@@ -851,6 +852,28 @@ def build_attack_incident(
                 minutes_since_payee_add=pay_delay,
             )
         )
+    elif family == QUIET_REUSE_FAMILY:
+        # Single low-noise transfer reusing confirmed-bad infrastructure from Round 0
+        # without an unfamiliar multi-stage chain (local_score=1, pattern gate off).
+        events.append(
+            _base_event(
+                next_eid(),
+                seed,
+                t,
+                round_idx,
+                "transfer",
+                customer.account_id,
+                ip_addr,
+                customer.home_device,
+                customer.phone_id,
+                payee_id,
+                is_new_ip=False,
+                is_new_device=False,
+                is_new_payee=True,
+                home_ip_match=False,
+                amount_usd=float(round(rng.uniform(850.0, 1550.0), 2)),
+            )
+        )
     else:
         raise ValueError(f"Unknown attack family: {family}")
 
@@ -1306,9 +1329,12 @@ def generate_world(
                 "lookalike_type": None,
             }
 
-    # Sort deterministically by (timestamp_min, event_id), then assign opaque sequential IDs
-    # so neither prefix nor numeric order reveals background vs look-alike vs attack.
-    events.sort(key=lambda e: (e["timestamp_min"], e["event_id"]))
+    # Break same-minute timestamp ties with a seeded shuffle before assigning opaque
+    # sequential IDs so neither prefix nor tie-break order reveals event class.
+    tie_order = atk_rng.permutation(len(events))
+    indexed = list(enumerate(events))
+    indexed.sort(key=lambda pair: (pair[1]["timestamp_min"], int(tie_order[pair[0]])))
+    events = [ev for _, ev in indexed]
     id_remap: dict[str, str] = {}
     new_event_gt: dict[str, dict[str, Any]] = {}
     for seq_idx, ev in enumerate(events):
@@ -1338,6 +1364,44 @@ def generate_world(
         n_customers=n_customers,
         events=events,
         ground_truth=ground_truth,
+    )
+
+
+def quiet_reuse_schedule(seed: int) -> list[tuple[int, int, str, str]]:
+    """Pre-registered secondary slice (PREREG Amendment 2, freeze-v3): quiet exact-ID reuse.
+
+    Round 0 establishes confirmed bad infrastructure and multi-stage patterns.
+    Rounds 1..5 pair 5 quiet_reuse attacks (slot 0, exact-ID reuse without multi-stage
+    behavioral cues) with 5 rotated/behavior-shifted attacks (slot 1).
+    """
+    rng = np.random.default_rng(seed * 131 + 17)
+    schedule: list[tuple[int, int, str, str]] = []
+    for r_idx in range(6):
+        for slot_idx in range(2):
+            if r_idx == 0:
+                fam = DEV_ATTACK_FAMILIES[int(rng.integers(0, len(DEV_ATTACK_FAMILIES)))]
+                tactic = "identifier_reuse" if slot_idx == 0 else "identifier_rotation"
+                schedule.append((r_idx, slot_idx, fam, tactic))
+            elif slot_idx == 0:
+                schedule.append((r_idx, slot_idx, QUIET_REUSE_FAMILY, "identifier_reuse"))
+            else:
+                fam = DEV_ATTACK_FAMILIES[int(rng.integers(0, len(DEV_ATTACK_FAMILIES)))]
+                tactic = "behavior_change" if r_idx % 2 == 0 else "identifier_rotation"
+                schedule.append((r_idx, slot_idx, fam, tactic))
+    return schedule
+
+
+def generate_quiet_reuse_world(
+    seed: int,
+    n_customers: int = 300,
+    target_events: int = 2000,
+) -> GeneratedWorld:
+    """Generate a deterministic quiet-reuse secondary experiment world."""
+    return generate_world(
+        seed=seed,
+        n_customers=n_customers,
+        target_events=target_events,
+        attack_schedule=quiet_reuse_schedule(seed),
     )
 
 

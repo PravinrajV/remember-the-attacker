@@ -6,7 +6,7 @@ import json
 
 from rta.budget import BudgetGuard
 from rta.entity_store import SQLiteEntityStore
-from rta.eval import run_replay_world
+from rta.eval import run_adaptive_world, run_replay_world
 from rta.generator import (
     DEV_ATTACK_FAMILIES,
     FORBIDDEN_EVENT_KEYS,
@@ -53,3 +53,36 @@ def test_no_ground_truth_leakage_into_agents_or_meko_writes() -> None:
                 assert token.lower() not in payload, (
                     f"Ground-truth token {token!r} leaked into {call['tool']} on arm {arm}"
                 )
+
+
+def test_no_ground_truth_leakage_in_adaptive_lane() -> None:
+    forbidden_strings = (
+        list(DEV_ATTACK_FAMILIES)
+        + [HELDOUT_FAMILY]
+        + ["ev_atk", "ev_la", "ev_bg", "atk_", "lookalike", "_900", "tmp_"]
+    )
+    fake_client = RecordingFakeMekoClient(budget=BudgetGuard(enforced=False))
+    run_adaptive_world(
+        seed=11,
+        arm="A",
+        run_id="leak-adp",
+        meko_factory=lambda _a: fake_client,
+        entity_store_factory=lambda _a: None,
+        n_customers=80,
+        target_events=450,
+    )
+    # Exclude attacker's own tactic outcome datapack when checking defense writes
+    defense_writes = [
+        c
+        for c in fake_client.calls
+        if c["tool"] in WRITE_TOOLS and c["arguments"].get("agent_id") != "rta_attacker"
+    ]
+    assert len(defense_writes) > 0
+    for call in defense_writes:
+        payload = json.dumps(call["arguments"]).lower()
+        for key in FORBIDDEN_EVENT_KEYS:
+            assert f'"{key}"' not in payload, f"Key {key} leaked in adaptive {call['tool']}"
+        for token in forbidden_strings:
+            assert token.lower() not in payload, (
+                f"Ground-truth/prefix token {token!r} leaked into adaptive {call['tool']}"
+            )

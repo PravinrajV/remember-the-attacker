@@ -606,8 +606,6 @@ class RecordingFakeMekoClient(MekoClient):
         self.calls.append({"tool": name, "arguments": json.loads(json.dumps(arguments))})
         if self.fail_on_quota_at is not None and len(self.calls) >= self.fail_on_quota_at:
             raise QuotaLimitError("free_tier_limit_reached")
-        if self.budget.dry_run:
-            return {"ok": True, "dry_run": True}
 
         if name == "datapack_list":
             return scrub_data(list(self._datapacks.values()))

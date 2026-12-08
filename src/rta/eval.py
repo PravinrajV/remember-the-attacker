@@ -350,6 +350,7 @@ def run_adaptive_world(
     tactic_sequence: list[str] = []
 
     victim_cursor = 0
+    seq_cursor = 0
     for r_idx in range(6):
         round_incidents: list[dict[str, Any]] = []
         round_events = list(bg_by_round[r_idx])
@@ -382,12 +383,26 @@ def run_adaptive_world(
                 family=family,
                 tactic=tactic,
                 start_min=start_min,
-                id_prefix=f"ev_{seed}_{90000 + r_idx * 100 + slot_idx * 20:05d}",
+                id_prefix=f"tmp_{r_idx}_{slot_idx}",
             )
             round_incidents.append(inc_gt)
             round_events.extend(inc_events)
 
-        round_events.sort(key=lambda e: (e["timestamp_min"], e["event_id"]))
+        # Break same-minute ties with a seeded shuffle and renumber into one shared opaque ID space.
+        tie_order = atk_rng.permutation(len(round_events))
+        indexed = list(enumerate(round_events))
+        indexed.sort(key=lambda pair: (pair[1]["timestamp_min"], int(tie_order[pair[0]])))
+        round_events = [ev for _, ev in indexed]
+        id_remap: dict[str, str] = {}
+        for ev in round_events:
+            old_id = str(ev["event_id"])
+            opaque_id = f"ev_{seed}_{seq_cursor:05d}"
+            seq_cursor += 1
+            id_remap[old_id] = opaque_id
+            ev["event_id"] = opaque_id
+        for inc in round_incidents:
+            inc["event_ids"] = [id_remap[eid] for eid in inc["event_ids"]]
+            inc["transfer_event_id"] = id_remap[inc["transfer_event_id"]]
         round_decisions: list[DecisionRecord] = []
         for ev in round_events:
             round_decisions.extend(defense.process_event(ev))

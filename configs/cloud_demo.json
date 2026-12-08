@@ -1,6 +1,8 @@
 {
   "run_id": "cloud-v1",
   "mode": "cloud",
+  "cloud_lanes": ["parity"],
+  "max_total_datapacks": 5,
   "adaptive_seed": 11,
   "parity_seed": 12,
   "parity_events": 1000,

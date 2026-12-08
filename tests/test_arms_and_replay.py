@@ -165,3 +165,51 @@ def test_live_local_meko_arm_a_smoke() -> None:
     m = compute_seed_metrics(world, res)
     assert m.overall_recall > 0.5
     assert len(res.traced_decisions) >= 5
+
+
+def test_all_search_miss_stress_and_quiet_reuse_generator() -> None:
+    from rta.generator import QUIET_REUSE_FAMILY, generate_quiet_reuse_world
+
+    # Use synthetic test seed 999 (never touching sealed quiet-reuse seeds 201..230)
+    qr_world = generate_quiet_reuse_world(seed=999, n_customers=100, target_events=600)
+    qr_incs = [inc for inc in qr_world.ground_truth["incidents"] if inc["family"] == QUIET_REUSE_FAMILY]
+    assert len(qr_incs) == 5
+
+    fake_a = RecordingFakeMekoClient(budget=BudgetGuard(enforced=False))
+    res_a = run_replay_world(
+        world=qr_world,
+        arm="A",
+        run_id="qr-test-a",
+        meko_factory=lambda _a: fake_a,
+        entity_store_factory=lambda _a: None,
+        upload_playbooks=False,
+    )
+    fake_d = RecordingFakeMekoClient(budget=BudgetGuard(enforced=False))
+    res_d = run_replay_world(
+        world=qr_world,
+        arm="D",
+        run_id="qr-test-d",
+        meko_factory=lambda _a: fake_d,
+        entity_store_factory=lambda _a: SQLiteEntityStore(":memory:"),
+        upload_playbooks=False,
+    )
+    a_caught = {d.event_id for d in res_a.decisions if d.action in {"STEP_UP", "BLOCK"}}
+    d_caught = {d.event_id for d in res_d.decisions if d.action in {"STEP_UP", "BLOCK"}}
+    qr_a = sum(1 for inc in qr_incs if any(eid in a_caught for eid in inc["event_ids"]))
+    qr_d = sum(1 for inc in qr_incs if any(eid in d_caught for eid in inc["event_ids"]))
+    assert qr_d > qr_a, f"Expected hybrid Arm D ({qr_d}) to beat Arm A ({qr_a}) on quiet_reuse"
+
+    # Verify all-search miss stress actually reduces Arm A pattern/signal boost counts
+    fake_a_40 = RecordingFakeMekoClient(budget=BudgetGuard(enforced=False))
+    res_a_40 = run_replay_world(
+        world=qr_world,
+        arm="A",
+        run_id="qr-test-a40",
+        meko_factory=lambda _a: fake_a_40,
+        entity_store_factory=lambda _a: None,
+        upload_playbooks=False,
+        simulated_retrieval_miss_rate=0.40,
+    )
+    boosts_0 = sum(1 for d in res_a.decisions if d.pattern_boost > 0 or d.signal_boost > 0)
+    boosts_40 = sum(1 for d in res_a_40.decisions if d.pattern_boost > 0 or d.signal_boost > 0)
+    assert boosts_40 < boosts_0, f"0.40 all-search miss ({boosts_40}) must bite vs 0.0 ({boosts_0})"

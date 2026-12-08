@@ -147,4 +147,11 @@ class BudgetGuard:
                 f"| {snap['quotas'][meter]} | {snap['pct_of_quota'][meter]:.1f}% |"
             )
         lines.append("")
+        conv_creates = int(self.tool_counts.get("conversation_create", 0))
+        kb_uploads = int(self.tool_counts.get("knowledgebase_upload_document", 0))
+        lines.append(
+            f"- Unmetered session calls projected/recorded: "
+            f"`conversation_create`={conv_creates}, `knowledgebase_upload_document`={kb_uploads}"
+        )
+        lines.append("")
         return "\n".join(lines)

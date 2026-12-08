@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from rta.budget import BudgetGuard
+from rta.budget import BudgetExceededError, BudgetGuard
 from rta.config import load_runtime_config, require_cloud_ready
 from rta.eval import (
     bootstrap_ci,
@@ -54,29 +54,51 @@ def _build_meko_factory(
     return http_factory
 
 
-def run_cloud_workflow(config_path: Path, dry_run: bool) -> dict[str, Any]:
-    """Run Cloud dry-run (no network calls) or live Cloud demo (requires RTA_ALLOW_CLOUD=1)."""
+def run_cloud_workflow(
+    config_path: Path,
+    dry_run: bool,
+    cloud_lanes_override: list[str] | None = None,
+) -> dict[str, Any]:
+    """Run Cloud dry-run (no network calls) or live Cloud demo (requires RTA_ALLOW_CLOUD=1).
+
+    Default Cloud mode is parity-only (`cloud_lanes: ["parity"]`) so total lifetime
+    datapacks remain within `max_total_datapacks` (default 5: 2 baseline + 2 new = 4).
+    Full `["adaptive", "parity"]` mode is refused if baseline + new > max_total_datapacks.
+    """
     cfg_json = json.loads(config_path.read_text(encoding="utf-8"))
     budget_file = Path(cfg_json.get("budget_file", "results/meko_usage.json"))
     baseline = dict(cfg_json.get("baseline_usage", {}))
     stop_ratio = float(cfg_json.get("stop_ratio", 0.70))
     results_dir = Path(cfg_json.get("results_dir", "results"))
     playbooks_dir = Path(cfg_json.get("playbooks_dir", "playbooks"))
+    cloud_lanes = (
+        list(cloud_lanes_override)
+        if cloud_lanes_override is not None
+        else [str(x) for x in cfg_json.get("cloud_lanes", ["parity"])]
+    )
+    max_total_datapacks = int(cfg_json.get("max_total_datapacks", 5))
+    valid_lanes = {"adaptive", "parity"}
+    if not cloud_lanes or any(lane not in valid_lanes for lane in cloud_lanes):
+        raise ValueError(f"Invalid cloud_lanes {cloud_lanes!r}; expected subset of ['adaptive', 'parity'].")
 
     runtime = load_runtime_config(mode="cloud")
     if not dry_run:
         # Always run and print the dry-run budget projection BEFORE sending any live Cloud call.
-        projection = run_cloud_workflow(config_path, dry_run=True)
-        proj_session = projection["usage"]["session"]
+        projection = run_cloud_workflow(
+            config_path, dry_run=True, cloud_lanes_override=cloud_lanes
+        )
         proj_totals = projection["usage"]["totals"]
         print(projection["usage_markdown"])
         if proj_totals.get("memory_search", 0) >= 250:
             raise RuntimeError(
                 f"Projected memory_search total ({proj_totals['memory_search']}) is not under 250."
             )
-        if proj_session.get("datapack_create", 0) > 5:
-            raise RuntimeError(
-                f"Projected new datapacks ({proj_session['datapack_create']}) exceeds 5."
+        if proj_totals.get("datapack_create", 0) > max_total_datapacks:
+            raise BudgetExceededError(
+                f"Refusing Cloud run: projected total datapacks "
+                f"({proj_totals['datapack_create']}) exceeds max_total_datapacks "
+                f"({max_total_datapacks}). Meko Free counts every datapack ever created; "
+                "use parity-only mode (cloud_lanes=['parity'])."
             )
         require_cloud_ready(runtime, budget_file)
 
@@ -87,8 +109,8 @@ def run_cloud_workflow(config_path: Path, dry_run: bool) -> dict[str, Any]:
         counter_path=None if dry_run else budget_file,
         enforced=True,
     )
-    # Use RecordingFakeMekoClient for dry_run so kb_search and conversation_turn are realistically
-    # exercised and projected with zero network calls.
+    # Use RecordingFakeMekoClient for dry_run so kb_search, conversation_turn, and
+    # conversation_create are exercised and projected realistically with zero network calls.
     if dry_run:
         fake_dry_client = RecordingFakeMekoClient(budget=guard)
 
@@ -103,44 +125,48 @@ def run_cloud_workflow(config_path: Path, dry_run: bool) -> dict[str, Any]:
     parity_seed = int(cfg_json.get("parity_seed", 12))
     parity_events = int(cfg_json.get("parity_events", 1000))
 
-    # Separate run IDs prevent adaptive seed 11 memories from contaminating seed 12 parity replay.
-    adaptive_res = run_adaptive_world(
-        seed=adaptive_seed,
-        arm="A",
-        run_id=f"{run_id}-adp",
-        meko_factory=meko_factory,
-        entity_store_factory=store_factory,
-        playbooks_dir=playbooks_dir,
-        n_customers=int(cfg_json.get("n_customers", 300)),
-        target_events=int(cfg_json.get("target_events", 2000)),
-    )
+    adaptive_res = None
+    if "adaptive" in cloud_lanes:
+        # Separate run IDs prevent adaptive seed 11 memories from contaminating seed 12 parity replay.
+        adaptive_res = run_adaptive_world(
+            seed=adaptive_seed,
+            arm="A",
+            run_id=f"{run_id}-adp",
+            meko_factory=meko_factory,
+            entity_store_factory=store_factory,
+            playbooks_dir=playbooks_dir,
+            n_customers=int(cfg_json.get("n_customers", 300)),
+            target_events=int(cfg_json.get("target_events", 2000)),
+        )
 
-    parity_world = generate_world(
-        seed=parity_seed,
-        n_customers=int(cfg_json.get("n_customers", 300)),
-        target_events=int(cfg_json.get("target_events", 2000)),
-    )
-    parity_res = run_replay_world(
-        world=parity_world,
-        arm="A",
-        run_id=f"{run_id}-par",
-        meko_factory=meko_factory,
-        entity_store_factory=store_factory,
-        playbooks_dir=playbooks_dir,
-        max_events=parity_events,
-        upload_playbooks=False,
-    )
+    parity_res = None
+    if "parity" in cloud_lanes:
+        parity_world = generate_world(
+            seed=parity_seed,
+            n_customers=int(cfg_json.get("n_customers", 300)),
+            target_events=int(cfg_json.get("target_events", 2000)),
+        )
+        parity_res = run_replay_world(
+            world=parity_world,
+            arm="A",
+            run_id=f"{run_id}-par",
+            meko_factory=meko_factory,
+            entity_store_factory=store_factory,
+            playbooks_dir=playbooks_dir,
+            max_events=parity_events,
+            upload_playbooks=True,
+        )
 
     title = (
-        "Meko Cloud Budget Guard (Dry Run Plan)"
+        f"Meko Cloud Budget Guard (Dry Run Plan, lanes={','.join(cloud_lanes)})"
         if dry_run
-        else "Meko Cloud Budget Guard (Live Run)"
+        else f"Meko Cloud Budget Guard (Live Run, lanes={','.join(cloud_lanes)})"
     )
     usage_md = guard.render_markdown(title=title)
     write_scrubbed_text(results_dir / "cloud_usage.md", usage_md)
 
     parity_report: dict[str, Any] | None = None
-    if not dry_run:
+    if not dry_run and parity_res is not None:
         parity_payload = {
             "seed": parity_seed,
             "max_events": parity_events,
@@ -178,10 +204,12 @@ def run_cloud_workflow(config_path: Path, dry_run: bool) -> dict[str, Any]:
 
     return {
         "dry_run": dry_run,
+        "cloud_lanes": cloud_lanes,
+        "max_total_datapacks": max_total_datapacks,
         "usage": guard.snapshot(),
         "usage_markdown": usage_md,
-        "adaptive_catch_rate": adaptive_res["defense_catch_rate"],
-        "parity_decisions": len(parity_res.decisions),
+        "adaptive_catch_rate": adaptive_res["defense_catch_rate"] if adaptive_res else None,
+        "parity_decisions": len(parity_res.decisions) if parity_res else 0,
         "parity_report": parity_report,
     }
 
@@ -242,28 +270,32 @@ def run_evaluation_suite(
                 if res.selflearning_status:
                     selflearning_notes[arm] = res.selflearning_status
 
-    # Optional labeled sensitivity row: Arm A with 0.40 simulated exact-ID retrieval miss gate
+    # Labeled sensitivity rows: Arm A with 0.20 and 0.40 all-search retrieval miss stress
     include_gated_sensitivity = bool(cfg_json.get("include_gated_sensitivity", True)) and "A" in arms
     report_arms = list(arms)
     if include_gated_sensitivity:
-        per_arm_metrics["A_gated"] = []
-        report_arms.append("A_gated")
-        for idx, w in enumerate(worlds):
-            res = run_replay_world(
-                world=w,
-                arm="A",
-                run_id=f"{run_id}-agated-s{w.seed}",
-                meko_factory=meko_factory,
-                entity_store_factory=store_factory,
-                playbooks_dir=playbooks_dir,
-                confirmation_delay_events=delay,
-                upload_playbooks=(idx == 0),
-                simulated_retrieval_miss_rate=0.40,
-            )
-            sm = compute_seed_metrics(w, res, single_detector_caught_ids=solo_caught_by_seed[w.seed])
-            sm.arm = "A_gated"
-            sm.arm_label = "A (shared Meko, 0.40 sim miss gate)"
-            per_arm_metrics["A_gated"].append(sm.__dict__)
+        for key, rate, label in (
+            ("A_miss_020", 0.20, "A (shared Meko, 0.20 all-search miss)"),
+            ("A_miss_040", 0.40, "A (shared Meko, 0.40 all-search miss)"),
+        ):
+            per_arm_metrics[key] = []
+            report_arms.append(key)
+            for idx, w in enumerate(worlds):
+                res = run_replay_world(
+                    world=w,
+                    arm="A",
+                    run_id=f"{run_id}-{key.lower()}-s{w.seed}",
+                    meko_factory=meko_factory,
+                    entity_store_factory=store_factory,
+                    playbooks_dir=playbooks_dir,
+                    confirmation_delay_events=delay,
+                    upload_playbooks=(idx == 0),
+                    simulated_retrieval_miss_rate=rate,
+                )
+                sm = compute_seed_metrics(w, res, single_detector_caught_ids=solo_caught_by_seed[w.seed])
+                sm.arm = key
+                sm.arm_label = label
+                per_arm_metrics[key].append(sm.__dict__)
 
     # Summary statistics with whole-seed bootstrap 95% CIs
     primary_summary: dict[str, Any] = {
@@ -301,7 +333,14 @@ def run_evaluation_suite(
             "traced_decisions_total": int(sum(r["traced_decisions"] for r in rows)),
         }
 
-    for left, right in (("A", "C"), ("D", "C"), ("A", "B"), ("D", "A"), ("A_gated", "C")):
+    for left, right in (
+        ("A", "C"),
+        ("D", "C"),
+        ("A", "B"),
+        ("D", "A"),
+        ("A_miss_020", "C"),
+        ("A_miss_040", "C"),
+    ):
         if left in per_arm_metrics and right in per_arm_metrics:
             r_left = per_arm_metrics[left]
             r_right = per_arm_metrics[right]
@@ -422,7 +461,7 @@ def _write_result_tables(
         "",
         f"- Backend mode: `{primary_summary['mode']}` (local open-source Meko 1.20261207.0; Cloud runs are executed separately by the owner)",
         f"- Arm D status: `{primary_summary['arm_d_label']}` (local Postgres stand-in; Meko Cloud AMP Postgres verified PostgreSQL 18.2 on Windows 11, SQL-half runner in scripts/amp_arm_d/)",
-        f"- Headline `simulated_retrieval_miss_rate`: `{primary_summary.get('simulated_retrieval_miss_rate', 0.0)}` (`A_gated` row shows 0.40 sensitivity)",
+        f"- Headline `simulated_retrieval_miss_rate`: `{primary_summary.get('simulated_retrieval_miss_rate', 0.0)}` (`A_miss_020` / `A_miss_040` rows apply 0.20 / 0.40 all-search miss stress to Arm A)",
         "- Note: Attacks are author-written on synthetic data; numbers demonstrate the mechanism and are not a benchmark.",
         "",
         "| Arm | Overall Recall (95% CI) | Reuse Recall H1 (95% CI) | Rotation Recall H2 (95% CI) | Held-Out `mfa_fatigue` Recall (95% CI) | Benign Step-Ups / 100 |",

@@ -31,7 +31,8 @@ param(
     [string]$DsnFile = "",
     [string]$Out = "results\amp_arm_d_results.json",
     [string]$SslMode = "require",
-    [string]$PythonExe = ""
+    [string]$PythonExe = "",
+    [string]$WheelDir = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -41,15 +42,23 @@ $RepoRoot = Resolve-Path (Join-Path $ScriptDir "..\..")
 $VenvDir = Join-Path $ScriptDir ".venv-amp"
 $RunnerPy = Join-Path $ScriptDir "amp_runner.py"
 
-# Locate Python 3.10 to 3.13 BEFORE touching dsn.json
+# Locate Python 3.10 to 3.13 BEFORE touching dsn.json (prefer explicit 3.12/3.13/3.11/3.10 over py -3)
 $PythonCmd = $null
 if ($PythonExe -ne "") {
     $PythonCmd = @($PythonExe)
 } elseif (Get-Command py -ErrorAction SilentlyContinue) {
-    $PythonCmd = @("py", "-3")
-} elseif (Get-Command python -ErrorAction SilentlyContinue) {
+    foreach ($ver in @("-3.12", "-3.13", "-3.11", "-3.10")) {
+        & py $ver -c "import sys" 2>$null
+        if ($LASTEXITCODE -eq 0) {
+            $PythonCmd = @("py", $ver)
+            break
+        }
+    }
+}
+if ($null -eq $PythonCmd -and (Get-Command python -ErrorAction SilentlyContinue)) {
     $PythonCmd = @("python")
-} else {
+}
+if ($null -eq $PythonCmd) {
     throw "Python 3.10 to 3.13 was not found on PATH. dsn.json was not touched."
 }
 
@@ -77,8 +86,13 @@ if (-not (Test-Path $VenvDir)) {
 $VenvPython = Join-Path $VenvDir "Scripts\python.exe"
 $VenvPip = Join-Path $VenvDir "Scripts\pip.exe"
 
-Write-Host "Installing pure-Python pg8000 1.31.2 stack ($PyTag) with --require-hashes ..."
-& $VenvPip install --quiet --require-hashes --only-binary=:all: -r $ReqFile
+if ($WheelDir -ne "") {
+    Write-Host "Installing pure-Python pg8000 1.31.2 stack ($PyTag) OFFLINE from $WheelDir with --require-hashes ..."
+    & $VenvPip install --quiet --no-index --find-links $WheelDir --require-hashes --only-binary=:all: -r $ReqFile
+} else {
+    Write-Host "Installing pure-Python pg8000 1.31.2 stack ($PyTag) with --require-hashes ..."
+    & $VenvPip install --quiet --require-hashes --only-binary=:all: -r $ReqFile
+}
 if ($LASTEXITCODE -ne 0) { throw "pip install --require-hashes failed." }
 
 $ArgsList = @(
