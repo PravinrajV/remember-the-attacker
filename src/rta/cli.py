@@ -65,6 +65,19 @@ def run_cloud_workflow(config_path: Path, dry_run: bool) -> dict[str, Any]:
 
     runtime = load_runtime_config(mode="cloud")
     if not dry_run:
+        # Always run and print the dry-run budget projection BEFORE sending any live Cloud call.
+        projection = run_cloud_workflow(config_path, dry_run=True)
+        proj_session = projection["usage"]["session"]
+        proj_totals = projection["usage"]["totals"]
+        print(projection["usage_markdown"])
+        if proj_totals.get("memory_search", 0) >= 250:
+            raise RuntimeError(
+                f"Projected memory_search total ({proj_totals['memory_search']}) is not under 250."
+            )
+        if proj_session.get("datapack_create", 0) >= 5:
+            raise RuntimeError(
+                f"Projected new datapacks ({proj_session['datapack_create']}) is not under 5."
+            )
         require_cloud_ready(runtime, budget_file)
 
     guard = BudgetGuard(
@@ -117,6 +130,7 @@ def run_cloud_workflow(config_path: Path, dry_run: bool) -> dict[str, Any]:
     usage_md = guard.render_markdown(title=title)
     write_scrubbed_text(results_dir / "cloud_usage.md", usage_md)
 
+    parity_report: dict[str, Any] | None = None
     if not dry_run:
         parity_payload = {
             "seed": parity_seed,
@@ -128,11 +142,38 @@ def run_cloud_workflow(config_path: Path, dry_run: bool) -> dict[str, Any]:
         }
         write_scrubbed_json(results_dir / "cloud_parity_decisions.json", parity_payload)
 
+        local_ref_path = results_dir / f"local_parity_seed{parity_seed}.json"
+        if local_ref_path.is_file():
+            local_ref = json.loads(local_ref_path.read_text(encoding="utf-8"))
+            local_map = {
+                (d["event_id"], d["detector"]): d["action"]
+                for d in local_ref.get("decisions", [])
+            }
+            cloud_map = {
+                (d.event_id, d.detector): d.action
+                for d in parity_res.decisions
+            }
+            shared_keys = sorted(set(local_map.keys()) & set(cloud_map.keys()))
+            disagreements = sum(1 for k in shared_keys if local_map[k] != cloud_map[k])
+            rate = disagreements / max(1, len(shared_keys))
+            parity_report = {
+                "seed": parity_seed,
+                "max_events": parity_events,
+                "compared_decisions": len(shared_keys),
+                "disagreements": disagreements,
+                "disagreement_rate": round(rate, 4),
+                "killcheck_3_tolerance": 0.10,
+                "killcheck_3_passed": rate <= 0.10,
+            }
+            write_scrubbed_json(results_dir / "cloud_parity_report.json", parity_report)
+
     return {
         "dry_run": dry_run,
         "usage": guard.snapshot(),
+        "usage_markdown": usage_md,
         "adaptive_catch_rate": adaptive_res["defense_catch_rate"],
         "parity_decisions": len(parity_res.decisions),
+        "parity_report": parity_report,
     }
 
 
@@ -507,10 +548,12 @@ def main() -> None:
         print(json.dumps(out["primary_summary"]["arms"], indent=2))
     elif args.command == "cloud-dry-run":
         out = run_cloud_workflow(args.config, dry_run=True)
+        print(out["usage_markdown"])
         print(json.dumps(out["usage"]["totals"], indent=2))
     elif args.command == "cloud-demo":
         out = run_cloud_workflow(args.config, dry_run=False)
-        print(json.dumps(out["usage"]["totals"], indent=2))
+        print(out["usage_markdown"])
+        print(json.dumps({"totals": out["usage"]["totals"], "parity_report": out["parity_report"]}, indent=2))
 
 
 if __name__ == "__main__":

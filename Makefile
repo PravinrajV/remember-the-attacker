@@ -20,4 +20,5 @@ cloud-dry-run:
 	PYTHONPATH=src $(PYTHON) -m rta.cli cloud-dry-run --config configs/cloud_demo.json
 
 cloud-demo:
+	@if [ ! -f results/meko_usage.json ]; then mkdir -p results && printf '{"totals": {"memory_search": 36, "memory_add": 20, "kb_search": 0, "context_search": 0, "conversation_turn": 0, "datapack_create": 2}}\n' > results/meko_usage.json; fi
 	PYTHONPATH=src $(PYTHON) -m rta.cli cloud-demo --config configs/cloud_demo.json

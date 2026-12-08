@@ -58,7 +58,10 @@ def load_runtime_config(mode: str = "local") -> RuntimeConfig:
     if mode == "cloud":
         mcp_url = os.environ.get("MEKO_MCP_URL", "https://mcp.mekodata.ai/mcp").strip()
         rest_url = os.environ.get("MEKO_REST_URL", "https://api.mekodata.ai/api/v1").strip()
-        token = os.environ.get("MEKO_API_KEY", "").strip()
+        token = (
+            os.environ.get("RTA_MEKO_API_KEY", "").strip()
+            or os.environ.get("MEKO_API_KEY", "").strip()
+        )
     else:
         mcp_url = os.environ.get("MEKO_LOCAL_URL", "http://127.0.0.1:7777/mcp").strip()
         rest_url = os.environ.get("MEKO_LOCAL_REST_URL", "http://127.0.0.1:7777/api/v1").strip()
@@ -84,7 +87,9 @@ def require_cloud_ready(cfg: RuntimeConfig, budget_file: Path) -> None:
             "Cloud runs are blocked unless RTA_ALLOW_CLOUD=1 is explicitly set in the environment."
         )
     if not cfg.meko_token:
-        raise CloudGateError("MEKO_API_KEY is missing in the environment.")
+        raise CloudGateError(
+            "RTA_MEKO_API_KEY (or MEKO_API_KEY) is missing in the environment."
+        )
     if not budget_file.is_file():
         raise CloudGateError(
             f"Budget counter file {budget_file} must exist before starting a Cloud run."

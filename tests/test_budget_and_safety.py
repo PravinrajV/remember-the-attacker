@@ -88,6 +88,19 @@ def test_cloud_gate_refuses_without_opt_in_and_budget_file(tmp_path: Path) -> No
     require_cloud_ready(cfg_allowed, budget_file)
 
 
+def test_rta_meko_api_key_env_var_takes_precedence(monkeypatch: pytest.MonkeyPatch) -> None:
+    from rta.config import load_runtime_config
+
+    monkeypatch.setenv("RTA_MEKO_API_KEY", "rta_key_value")
+    monkeypatch.setenv("MEKO_API_KEY", "fallback_key_value")
+    cfg = load_runtime_config(mode="cloud")
+    assert cfg.meko_token == "rta_key_value"
+
+    monkeypatch.delenv("RTA_MEKO_API_KEY")
+    cfg2 = load_runtime_config(mode="cloud")
+    assert cfg2.meko_token == "fallback_key_value"
+
+
 def test_scrub_strips_owner_identity_emails_and_secrets() -> None:
     sample = {
         "datapack_id": "dp_1",
