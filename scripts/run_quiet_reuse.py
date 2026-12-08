@@ -18,10 +18,10 @@ from scripts.run_sealed import SealedGateError, verify_sealed_preconditions
 from rta.budget import BudgetGuard
 from rta.cli import _build_meko_factory
 from rta.config import load_runtime_config
-from rta.entity_store import make_entity_store_factory
 from rta.eval import (
     bootstrap_ci,
     compute_seed_metrics,
+    make_entity_store_factory,
     paired_bootstrap_diff,
     run_replay_world,
 )
