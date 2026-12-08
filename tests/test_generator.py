@@ -7,9 +7,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
+
 from rta.generator import (
     FORBIDDEN_EVENT_KEYS,
     HELDOUT_FAMILY,
+    _make_attacker_infra,
+    _make_customers,
+    build_attack_incident,
     generate_world,
     world_events_sha256,
 )
@@ -120,6 +125,28 @@ def test_heldout_spec_sha256_matches_pinned_hash() -> None:
     hash_file = REPO_ROOT / "docs" / "heldout-family-spec.sha256"
     assert spec_file.is_file()
     assert hash_file.is_file()
-    actual = hashlib.sha256(spec_file.read_bytes()).hexdigest()
+    raw = spec_file.read_bytes()
+    assert len(raw) == 938
+    actual = hashlib.sha256(raw).hexdigest()
     expected = hash_file.read_text(encoding="utf-8").strip().split()[0]
-    assert actual == expected
+    assert actual == expected == "d28d4ad5652c1ba439c084f27170596bd4797e1ea7d6292d180316552693dd80"
+
+
+def test_mfa_fatigue_always_uses_fresh_random_ip_and_device() -> None:
+    rng = np.random.default_rng(101)
+    customers = _make_customers(rng, 5)
+    infra = _make_attacker_infra(rng)
+    events, _gt = build_attack_incident(
+        rng=rng,
+        seed=101,
+        customer=customers[0],
+        infra=infra,
+        round_idx=1,
+        slot_idx=1,
+        family=HELDOUT_FAMILY,
+        tactic="identifier_reuse",
+        start_min=1600,
+        id_prefix="ev_test_mfa",
+    )
+    assert all(e["ip_address"] != infra.shared_ip for e in events)
+    assert all(e["device_id"] != infra.shared_device for e in events)

@@ -255,7 +255,7 @@ def run_evaluation_suite(
             primary_summary["paired_differences"][f"{left}_minus_{right}"] = pair_entry
 
     # Adaptive lane + frozen cross-play matrix
-    adaptive_seed = int(cfg_json.get("adaptive_seed", seeds[0]))
+    adaptive_seed = seeds[0] if lane_label == "sealed" else int(cfg_json.get("adaptive_seed", seeds[0]))
     adaptive_runs: dict[str, Any] = {}
     for arm in arms:
         adaptive_runs[arm] = run_adaptive_world(

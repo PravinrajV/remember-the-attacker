@@ -197,7 +197,7 @@ def build_attack_incident(
 
     attack_id = f"atk_s{seed}_r{round_idx}_{slot_idx}_{_rand_hex(rng, 2)}"
 
-    if tactic == "identifier_reuse":
+    if tactic == "identifier_reuse" and family != HELDOUT_FAMILY:
         ip_addr = infra.shared_ip
         dev_id = infra.shared_device
         phone_id = infra.shared_phone
