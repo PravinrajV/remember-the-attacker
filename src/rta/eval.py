@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 import numpy as np
 
@@ -19,7 +20,6 @@ from rta.generator import (
     GeneratedWorld,
     build_attack_incident,
     generate_background_stream,
-    generate_world,
     is_sealed_seed,
     world_events_sha256,
 )

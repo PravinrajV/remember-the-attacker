@@ -1,0 +1,106 @@
+"""Budget guard, Cloud safety gate, secret redaction, and identity scrubbing tests."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from rta.budget import BudgetExceededError, BudgetGuard, QuotaLimitError
+from rta.config import CloudGateError, RuntimeConfig, require_cloud_ready
+from rta.meko_client import RecordingFakeMekoClient
+from rta.scrub import redact_secrets, scrub_data
+
+
+def test_budget_guard_stops_at_70_percent_and_never_exceeds() -> None:
+    guard = BudgetGuard(
+        quotas={"memory_search": 100},
+        baseline={"memory_search": 68},
+        stop_ratio=0.70,
+        enforced=True,
+    )
+    fake = RecordingFakeMekoClient(budget=guard)
+    dp = fake.ensure_datapack("rta-budget-test")
+    cid = fake.ensure_conversation(dp, "rta_tx", "conv")
+
+    # 69 and 70 are allowed
+    fake.search_memory(dp, cid, "rta_tx", "query 1")
+    fake.search_memory(dp, cid, "rta_tx", "query 2")
+    assert guard.current_total("memory_search") == 70
+
+    # 71st call MUST be blocked BEFORE sending to fake client
+    calls_before = len(fake.calls)
+    with pytest.raises(BudgetExceededError):
+        fake.search_memory(dp, cid, "rta_tx", "query 3")
+    assert len(fake.calls) == calls_before
+    assert guard.current_total("memory_search") == 70
+
+
+def test_budget_guard_dry_run_counts_without_real_writes(tmp_path: Path) -> None:
+    counter = tmp_path / "usage.json"
+    guard = BudgetGuard(dry_run=True, counter_path=counter, enforced=True)
+    guard.check_and_record("memory_search", amount=5)
+    assert guard.current_total("memory_search") == 5
+    assert not counter.exists()
+
+
+def test_quota_limit_error_is_never_retried() -> None:
+    fake = RecordingFakeMekoClient(budget=BudgetGuard(enforced=False), fail_on_quota_at=2)
+    fake.ensure_service_conversation()
+    with pytest.raises(QuotaLimitError):
+        fake.call_tool("datapack_list", {"conversation_id": "x"})
+    assert len(fake.calls) == 2
+
+
+def test_cloud_gate_refuses_without_opt_in_and_budget_file(tmp_path: Path) -> None:
+    budget_file = tmp_path / "meko_usage.json"
+    cfg_blocked = RuntimeConfig(
+        mode="cloud",
+        meko_mcp_url="https://mcp.mekodata.ai/mcp",
+        meko_rest_url="https://api.mekodata.ai/api/v1",
+        meko_token="fake_key_val",
+        pg_dsn="",
+        allow_cloud=False,
+        analyst_llm="off",
+    )
+    with pytest.raises(CloudGateError):
+        require_cloud_ready(cfg_blocked, budget_file)
+
+    cfg_allowed = RuntimeConfig(
+        mode="cloud",
+        meko_mcp_url="https://mcp.mekodata.ai/mcp",
+        meko_rest_url="https://api.mekodata.ai/api/v1",
+        meko_token="fake_key_val",
+        pg_dsn="postgresql://user:secret_pass@db.example/mydb",
+        allow_cloud=True,
+        analyst_llm="off",
+    )
+    # Still refused when budget file is absent
+    with pytest.raises(CloudGateError):
+        require_cloud_ready(cfg_allowed, budget_file)
+
+    # Repr must never leak token or DSN password
+    rep = repr(cfg_allowed)
+    assert "fake_key_val" not in rep
+    assert "secret_pass" not in rep
+
+    budget_file.write_text('{"totals": {}}\n', encoding="utf-8")
+    require_cloud_ready(cfg_allowed, budget_file)
+
+
+def test_scrub_strips_owner_identity_emails_and_secrets() -> None:
+    sample = {
+        "datapack_id": "dp_1",
+        "datapack_owner_name": "Someone Name",
+        "datapack_owner_email_id": "person@example.org",
+        "nested": {
+            "note": "Contact person@example.org or use mko_tkn_abc123XYZ with postgresql://u:p@host/db"
+        },
+    }
+    cleaned = scrub_data(sample)
+    assert "datapack_owner_name" not in cleaned
+    assert "datapack_owner_email_id" not in cleaned
+    assert "person@example.org" not in cleaned["nested"]["note"]
+    assert "mko_tkn_" not in cleaned["nested"]["note"]
+    assert "u:p@" not in cleaned["nested"]["note"]
+    assert "secret123" not in redact_secrets("password=secret123")

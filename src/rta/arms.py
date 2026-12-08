@@ -363,7 +363,6 @@ class DefenseArm:
                 action = "ALLOW"
 
             playbook_hit = ""
-            traced = False
             rec = DecisionRecord(
                 event_id=event["event_id"],
                 account_id=acct,
@@ -414,7 +413,6 @@ class DefenseArm:
                         plan=f"Apply {action} policy and retain entity/memory trace.",
                         metadata={"event_id": event["event_id"], "action": action, "arm": self.arm},
                     )
-                    traced = True
                     rec.traced = True
 
             records.append(rec)
