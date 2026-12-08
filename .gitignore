@@ -3,6 +3,8 @@
 !.env.example
 Base.csv
 *.dsn
+dsn.json
+**/dsn.json
 results/sealed/
 results/meko_usage.json
 .meko/
@@ -10,6 +12,8 @@ meko-data/
 __pycache__/
 *.pyc
 .venv/
+.venv-amp/
+scripts/amp_arm_d/.venv-amp/
 .pytest_cache/
 .ruff_cache/
 .coverage

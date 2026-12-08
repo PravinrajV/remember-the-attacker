@@ -81,7 +81,7 @@ jobs:
           RTA_PG_DSN: postgresql://rta:rta_ci_local_password@127.0.0.1:5432/rta_ci
         run: |
           export MEKO_LOCAL_TOKEN="$(/tmp/meko-ci/meko-1.20261207.0/bin/meko token --data-dir /tmp/meko-ci-data)"
-          pytest -v tests/test_entity_store.py tests/test_arms_and_replay.py
+          pytest -v tests/test_entity_store.py tests/test_arms_and_replay.py tests/test_amp_runner.py
 
       - name: Run replay lane for 2 dev seeds on Arms A, B, C, and D (local Postgres stand-in)
         env:
