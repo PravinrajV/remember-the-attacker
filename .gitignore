@@ -1,0 +1,9 @@
+.env
+*.env
+Base.csv
+*.dsn
+results/sealed/
+.meko/
+meko-data/
+__pycache__/
+.venv/
