@@ -25,7 +25,7 @@ To run against local Meko and local PostgreSQL (matching CI):
 ./scripts/install_local_meko.sh
 /tmp/meko-install/meko-1.20261207.0/bin/meko start --data-dir /tmp/meko-data
 export MEKO_LOCAL_TOKEN="$(/tmp/meko-install/meko-1.20261207.0/bin/meko token --data-dir /tmp/meko-data)"
-export RTA_PG_DSN="postgresql://<user>:<pass>@127.0.0.1:5432/<db>"
+export RTA_PG_DSN="postgresql://127.0.0.1:5432/rta_local"
 make demo
 ```
 
@@ -152,7 +152,7 @@ Never commit `.env`, API keys, DSNs, or `results/meko_usage.json`.
    ```
 2. Initialize the gitignored counter file `results/meko_usage.json` with your current portal usage (Settings > Usage), export credentials in your local shell only, and opt in explicitly:
    ```bash
-   export MEKO_API_KEY="mko_tkn_..."
+   export MEKO_API_KEY="<your-meko-cloud-key>"
    export RTA_ALLOW_CLOUD=1
    printf '{"totals": {"memory_search": 36, "memory_add": 20, "datapack_create": 2}}\n' > results/meko_usage.json
    make cloud-demo
