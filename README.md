@@ -107,7 +107,7 @@ PYTHONPATH=src:scripts python scripts/run_demo.py --config configs/dev.json --mo
 | **A (0.40 sim miss gate)** *(sensitivity)* | 0.925 [0.917, 0.942] | 0.700 [0.667, 0.767] | 1.000 [1.000, 1.000] | pending sealed run | 0.00 | 33.60 | 9.10 | measured (local) |
 
 **Paired whole-seed differences (2,000 bootstrap resamples, measured on dev seeds 1 to 10):**
-- **H1 (`A - C` on identifier reuse):** `0.000 [0.000, 0.000]` on recall, and Arm C achieves **48.73 min** lead time vs Arm A's **33.93 min** (exact SQL keys match A on reuse recall and catch earlier).
+- **H1 (`A - C` on identifier reuse):** `0.000 [0.000, 0.000]` on recall (we do not compare mean lead times across arms with different caught sets, because C catches far fewer attacks than A and comparing means over different subsets is a selection effect).
 - **H2 (`A - C` and `D - C` on identifier rotation / behavior change):** **`+0.867 [0.800, 0.922]`** (95% CI strictly above 0).
 - **Shared vs isolated (`A - B` on rotation):** **`+0.756 [0.678, 0.822]`**.
 - **Primary sealed metric (`mfa_fatigue` recall on sealed seeds 101 to 130, tag `freeze-v2`, measured):** see Section 1b below and [`results/sealed_summary.md`](results/sealed_summary.md).
@@ -129,8 +129,25 @@ An initial sealed run on `freeze-v1` had contaminated Arm D numbers due to Arm A
 - **H2 (`A - C` / `D - C` on rotation & behavior change):** `+0.911 [0.881, 0.941]` / `+0.911 [0.881, 0.941]` (**PASS**).
 - **H2 primary (`A - C` / `D - C` on unseen `mfa_fatigue`):** `+1.000 [1.000, 1.000]` / `+1.000 [1.000, 1.000]` (**PASS**).
 - **Shared vs isolated (`A - B` on `mfa_fatigue`):** `+0.167 [0.113, 0.220]`.
-- **Clean Arm D vs Arm A (`D - A`):** `0.000 [0.000, 0.000]` across all recall slices (D = A's behavioral pattern memory + SQL exact-key joins, giving a slight lead-time gain of `60.16` vs `60.01` min).
+- **Clean Arm D vs Arm A (`D - A`):** `0.000 [0.000, 0.000]` across all recall slices. On the `freeze-v2` arena, Arm D's SQL half adds **no recall** over Arm A; Meko behavioral pattern memory is the deciding signal in both arms (and the `60.16` vs `60.01` min lead-time CIs overlap almost completely).
 - **Sealed adaptive lane (`seed=101`):** Arms A and D achieve `1.000` catch rate (attacker never recovers, 6 rounds censored); Arm B `0.417` and Arm C `0.250` (attacker recovers in 1 round).
+
+### 1c. Secondary Pre-Registered Experiment: Quiet Reuse Slice (`seeds 201..230`, `n=30`, tag `freeze-v3`, **measured**)
+
+Designed and pre-registered in Amendment 2 of [`docs/PREREG.md`](docs/PREREG.md) *after* `freeze-v2` showed `D == A`, to test whether SQL exact-key joins add recall when an attacker reuses confirmed-bad infrastructure **without** emitting a multi-stage behavioral pattern (`quiet_reuse`, 5/world) alongside rotated attacks (5/world). Full table in [`results/quiet_reuse_summary.md`](results/quiet_reuse_summary.md):
+
+| Arm | Quiet Reuse Recall (95% CI) | Rotation Recall (95% CI) | Overall Recall (95% CI) | Benign Step-Ups / 100 |
+|---|---|---|---|---:|
+| **A (shared Meko)** | 0.000 [0.000, 0.000] | 0.989 [0.972, 1.000] | 0.511 [0.497, 0.525] | 0.00 |
+| **B (isolated Meko)** | 0.000 [0.000, 0.000] | 0.300 [0.239, 0.372] | 0.150 [0.119, 0.186] | 0.00 |
+| **C (table only SQLite)** | 1.000 [1.000, 1.000] | 0.239 [0.183, 0.300] | 0.553 [0.525, 0.583] | 0.00 |
+| **D (local Postgres stand-in)** | 1.000 [1.000, 1.000] | 0.989 [0.972, 1.000] | 0.928 [0.914, 0.942] | 0.00 |
+| **A (0.20 all-search miss)** *(sensitivity)* | 0.000 [0.000, 0.000] | 0.983 [0.967, 1.000] | 0.500 [0.486, 0.514] | 0.00 |
+| **A (0.40 all-search miss)** *(sensitivity)* | 0.000 [0.000, 0.000] | 0.933 [0.889, 0.972] | 0.475 [0.453, 0.497] | 0.00 |
+
+- **H3a (Quiet Reuse):** **PASS** (`D - A = +1.000 [1.000, 1.000]`, `C - A = +1.000 [1.000, 1.000]`).
+- **H3b (Hybrid Advantage on Mixed Stream):** **PASS** (`D - A = +0.417 [0.406, 0.428]`, `D - C = +0.375 [0.347, 0.400]`).
+- **All-search miss stress (N5):** Dropping 40% of all Arm A Meko searches measurably reduces Arm A rotation recall by `-0.056 [-0.094, -0.017]` (`0.989 -> 0.933`).
 
 ### 2. Adaptive Lane and Frozen Cross-Play (`seed=11`, **measured**)
 
@@ -147,7 +164,7 @@ Full tables in [`results/adaptive_trajectories.md`](results/adaptive_trajectorie
 
 ### 4. Meko Free Quotas and Cloud Budget Guard
 - Free lifetime quotas (**documented**, https://docs.mekodata.ai/reference/mcp-server/#usage-quotas): 1,000 `memory_search`, 1,000 `kb_search`, 1,000 `context_search`, 10,000 `memory_add`, 1,000 `conversation_turn`, 10 `datapack_create`, 100 MB KB, 5 MB per file.
-- Cloud dry-run projection (`make cloud-dry-run`, **measured dry-run**, [`results/cloud_usage.md`](results/cloud_usage.md)): **216 / 1,000** `memory_search` (21.6%, including 36 prior baseline), **179 / 10,000** `memory_add` (1.8%, including 20 baseline), **7 / 10** `datapack_create` (70.0%, including 2 baseline + 3 adaptive + 2 parity isolated runs). Live Cloud call counts are **unverified** until the owner runs `make cloud-demo`.
+- Cloud dry-run projection (`make cloud-dry-run`, **measured dry-run**, parity-only default `cloud_lanes: ["parity"]`, [`results/cloud_usage.md`](results/cloud_usage.md)): **94 / 1,000** `memory_search` (`36` baseline + `58` session = 9.4%), **70 / 10,000** `memory_add` (0.7%), **13 / 1,000** `kb_search` (1.3%), **20 / 1,000** `conversation_turn` (2.0%), **6 / 1,000** `context_search` (0.6%), **4 / 10** `datapack_create` (`2` baseline + `2` new <= `5` total cap; `conversation_create=11`). Full `["adaptive", "parity"]` mode is refused automatically because `2 + 5 = 7 > 5`. Live Cloud call counts are **unverified** until the owner runs `make cloud-demo`.
 
 ---
 
@@ -190,6 +207,9 @@ $env:RTA_AMP_DSN = "postgresql://..."
 
 # Or via local git-ignored scripts\amp_arm_d\dsn.json (auto-deleted in finally):
 .\scripts\amp_arm_d\run.ps1 -Seeds 101..130 -DsnFile .\scripts\amp_arm_d\dsn.json
+
+# Or offline with a pre-downloaded wheels folder (--no-index --find-links):
+.\scripts\amp_arm_d\run.ps1 -Seeds 101..130 -WheelDir .\wheels -DsnFile .\scripts\amp_arm_d\dsn.json
 ```
 
 ---

@@ -4,6 +4,7 @@
 - **Held-out spec:** `docs/heldout-family-spec.md` (938 bytes, sha256 `d28d4ad5652c1ba439c084f27170596bd4797e1ea7d6292d180316552693dd80`)
 - **Pre-registration:** `docs/PREREG.md` including Amendment 1 (sha256 `1fac94cdf4b9074f1f024c36fb0aa1962d04d35b4f32a50e22864981646aa8a4`, logged in `docs/prereg-log.txt`)
 - **Evaluation history:** An initial sealed run on `freeze-v1` had contaminated Arm D numbers because Arm A and Arm D shared the `rta-{run_id}-patterns` Meko datapack (`results/sealed_run1_contaminated_D.md` preserves that output for audit transparency). After fixing cross-arm datapack isolation (R1), making the 40% exact-ID drop an explicit `simulated_retrieval_miss_rate` flag set to `0.0` for headline runs (R3), and switching to opaque event IDs (R5), the amended protocol was tagged `freeze-v2` and evaluated on sealed seeds `101..130` against a fresh local open-source Meko `1.20261207.0` instance and local PostgreSQL 16 (wall time `8m 14s`). Evaluation code is unchanged since `freeze-v2`.
+- **Reproducibility note (N7):** Local Meko semantic search is slightly non-deterministic (~4 action differences out of 3,125 decisions between identical runs on the same seed). Whole-seed bootstrap CIs reflect variance across the 30 seeds of one sealed run; a rerun can move individual seeds by a few decisions.
 - **Note:** Attacks are synthetic and author-written; these numbers demonstrate the memory mechanism under controlled conditions and are not an industry benchmark. No sealed ground-truth event files are committed.
 
 ## 1. Replay Lane Primary Metrics (Seeds 101 to 130, n=30; 360 attacks, 150 unseen `mfa_fatigue`)
@@ -32,7 +33,7 @@
 - **H1 (C matches or beats A on `identifier_reuse`):** **PASS (exact tie)** (`C = 0.733 [0.689, 0.778]` vs `A = 0.733 [0.689, 0.778]`; `A - C = 0.000 [0.000, 0.000]`).
 - **H2 (A and D beat C on rotation/behavior change and held-out `mfa_fatigue`, 95% CI > 0):** **PASS** on both slices (`A - C = +0.911 [0.881, 0.941]` on rotation, `+1.000 [1.000, 1.000]` on `mfa_fatigue`; `D - C = +0.911 [0.881, 0.941]` on rotation, `+1.000 [1.000, 1.000]` on `mfa_fatigue`).
 - **Shared vs isolated (`A - B`):** **PASS** (`+0.167 [0.113, 0.220]` on `mfa_fatigue`, `+0.403 [0.367, 0.444]` overall).
-- **Clean Arm D vs Arm A (`D - A`):** **Exact tie on recall (`0.000 [0.000, 0.000]`)** across all slices once cross-arm datapack contamination is eliminated, with Arm D achieving a small mean lead-time edge (`60.16` vs `60.01` min) from exact-key SQL joins.
+- **Clean Arm D vs Arm A (`D - A`):** **Exact tie on recall (`0.000 [0.000, 0.000]`)** across all slices once cross-arm datapack contamination is eliminated. On this `freeze-v2` arena, Arm D's SQL half adds **no recall** over Arm A; Meko behavioral pattern memory is the deciding signal in both arms (and the `60.16` vs `60.01` min lead-time CIs overlap almost completely). See `results/quiet_reuse_summary.md` (`freeze-v3`, PREREG Amendment 2) for the secondary quiet-reuse experiment where SQL exact-key joins are the sole signal.
 - **Optional `selflearning_status`:** Not exposed on local OSS Meko `1.20261207.0` (`unknown tool "selflearning_status"`).
 
 ## 4. Replay Lane Secondary Metrics (Seeds 101 to 130, n=30)
