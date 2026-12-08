@@ -911,25 +911,48 @@ def _build_lookalike(
                 is_new_device=True,
                 home_ip_match=False,
                 travel_country_change=True,
+                failed_logins_15m=int(rng.integers(0, 3)),
             )
         )
         events.append(
             _base_event(
                 next_eid(),
                 seed,
-                t + 12,
+                t + 6,
+                round_idx,
+                "device_enroll",
+                customer.account_id,
+                travel_ip,
+                travel_dev,
+                customer.phone_id,
+                "",
+                is_new_ip=True,
+                is_new_device=True,
+                home_ip_match=False,
+                travel_country_change=True,
+            )
+        )
+        # Occasional traveler adds a legitimate hotel/local payee from abroad.
+        use_new_payee = float(rng.random()) < 0.35
+        target_payee = f"payee_{_rand_hex(rng, 4)}" if use_new_payee else customer.known_payee
+        events.append(
+            _base_event(
+                next_eid(),
+                seed,
+                t + 18,
                 round_idx,
                 "transfer",
                 customer.account_id,
                 travel_ip,
                 travel_dev,
                 customer.phone_id,
-                customer.known_payee,
+                target_payee,
                 is_new_ip=True,
                 is_new_device=True,
+                is_new_payee=use_new_payee,
                 home_ip_match=False,
                 travel_country_change=True,
-                amount_usd=float(round(rng.uniform(60.0, 290.0), 2)),
+                amount_usd=float(round(rng.uniform(180.0, 2350.0 if use_new_payee else 380.0), 2)),
             )
         )
     elif kind == "real_sim_upgrade":
