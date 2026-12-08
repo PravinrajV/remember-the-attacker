@@ -6,7 +6,6 @@ PYTEST ?= $(shell if [ -x .venv/bin/pytest ]; then echo .venv/bin/pytest; else e
 
 install:
 	$(PYTHON) -m pip install -r requirements.txt
-	$(PYTHON) -m pip install -e . --no-build-isolation --no-deps
 
 lint:
 	$(RUFF) check src tests scripts

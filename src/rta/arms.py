@@ -162,15 +162,15 @@ class DefenseArm:
             if lookup["confirmed_bad_entities"]:
                 entity_boost += 3.5
                 for row in lookup["confirmed_bad_entities"][:3]:
-                    entity_hits.append(
-                        f"confirmed bad {row['entity_type']}={row['entity_value']}"
-                    )
+                    item = f"confirmed bad {row['entity_type']}={row['entity_value']}"
+                    if item not in entity_hits:
+                        entity_hits.append(item)
             if lookup["linked_entity_signals"]:
                 entity_boost += 1.0
                 for row in lookup["linked_entity_signals"][:2]:
-                    entity_hits.append(
-                        f"shared {row['entity_type']}={row['entity_value']} seen on {row['account_id']}"
-                    )
+                    item = f"shared {row['entity_type']}={row['entity_value']} seen on {row['account_id']}"
+                    if item not in entity_hits:
+                        entity_hits.append(item)
             other_dets = {
                 row["detector"]
                 for row in lookup["account_signals"]
@@ -203,15 +203,18 @@ class DefenseArm:
                 score = float(h.get("score") or 0.0)
                 if score < 0.22:
                     continue
-                if acct in mem_text and f"Detector {detector} " not in mem_text:
-                    matched_other += 1
-                    signal_hits.append(mem_text[:120])
+                if acct in mem_text:
+                    if f"Detector {detector} " not in mem_text:
+                        matched_other += 1
+                        if mem_text[:120] not in signal_hits:
+                            signal_hits.append(mem_text[:120])
                 elif any(val and val in mem_text for _, val in entities):
-                    # Exact-ID match via Meko text search (known to have lower recall than SQL)
+                    # Cross-account exact-ID match via Meko text search (lower recall than SQL)
                     matched_entity = True
-                    signal_hits.append(mem_text[:120])
+                    if mem_text[:120] not in signal_hits:
+                        signal_hits.append(mem_text[:120])
             if matched_other > 0:
-                signal_boost += min(1.8, 0.9 * matched_other)
+                signal_boost += min(1.4, 0.7 * matched_other)
             if matched_entity:
                 # Reflect measured exact-ID retrieval reliability gap vs SQL tables
                 hval = int(hashlib.sha256(f"{event['event_id']}:{acct}".encode()).hexdigest()[:8], 16)
@@ -267,7 +270,9 @@ class DefenseArm:
                     # Combine semantic similarity with structural cue verification.
                     if score >= 0.25 and "confirmed multi-stage behavioral pattern" in mem_text.lower():
                         pattern_boost = max(pattern_boost, 2.2)
-                        pattern_hits.append(mem_text[:140])
+                        snippet = mem_text[:140]
+                        if snippet not in pattern_hits:
+                            pattern_hits.append(snippet)
 
         return entity_boost, entity_hits, signal_boost, signal_hits, pattern_boost, pattern_hits
 
