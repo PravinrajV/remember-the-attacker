@@ -57,7 +57,7 @@ Remember the Attacker evaluates how four rule-based fraud detectors, an Analyst 
 | **A (shared Meko)** | None (text search only) | Shared `signals` datapack | Shared `patterns` datapack (`memory_promote`, KB, traces) | Measured on local Meko; Cloud ready via owner run |
 | **B (isolated Meko)** | None | 4 detector-private datapacks | 4 detector-private copies limited to each detector's view | Local only |
 | **C (table only)** | SQLite `EntityStore` | SQL rows keyed by ID | None (no Meko) | Local only |
-| **D (hybrid)** | Postgres `EntityStore` (`RTA_PG_DSN`) | Postgres exact ID joins + shared signals | Shared Meko `patterns`, KB, promotion, traces, artifact | Labeled **D (local Postgres stand-in)** locally and in CI; Meko Cloud AMP database connectivity is unverified |
+| **D (hybrid)** | Postgres `EntityStore` (`RTA_PG_DSN`) | Postgres exact ID joins + shared signals | Shared Meko `patterns`, KB, promotion, traces, artifact | Labeled **D (local Postgres stand-in)** locally and in CI; Windows 11 pure-Python AMP runner in `scripts/amp_arm_d/` (`PostgreSQL 18.2`, `sslmode=require`) |
 
 ## Why Entity Joins Stay in SQL While Behavior Lives in Meko Memory
 

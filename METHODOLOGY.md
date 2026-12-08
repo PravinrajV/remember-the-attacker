@@ -22,7 +22,7 @@ Because all data and attacks are synthetic and author-written, this experiment t
 1. **Arm A (shared Meko):** Shared `signals` datapack + shared `patterns` datapack (promoted Collective Memory + uploaded fraud playbooks + decision traces).
 2. **Arm B (isolated Meko):** Four separate detector datapacks. Analyst writes 4 detector-scoped patterns per confirmed incident, each limited strictly to what that detector saw. No cross-agent sharing.
 3. **Arm C (table only SQLite):** Exact-key `SQLiteEntityStore` on account, IP, device, phone, and payee IDs. No Meko.
-4. **Arm D (hybrid):** `PostgresEntityStore` (`RTA_PG_DSN`) for exact ID joins + Meko for confirmed behavioral patterns, playbooks, promotion, decision traces, and artifact storage. Locally and in CI this runs against a local PostgreSQL 16 container and is labeled **D (local Postgres stand-in)**. Connectivity to the Meko Cloud AMP database is **unverified**.
+4. **Arm D (hybrid):** `PostgresEntityStore` (`RTA_PG_DSN`) for exact ID joins + Meko for confirmed behavioral patterns, playbooks, promotion, decision traces, and artifact storage. Locally and in CI this runs against a local PostgreSQL 16 container and is labeled **D (local Postgres stand-in)**. Meko Cloud AMP Postgres was verified reachable from the owner's Windows 11 machine (`PostgreSQL 18.2 on x86_64-pc-linux-gnu`, TLS `sslmode=require`, connect 376 ms); the full Arm D AMP run is packaged in `scripts/amp_arm_d/`.
 
 All four arms run the exact same rule-based detectors (`src/rta/agents.py`):
 - Write short plain-English risk sentences only at local score >= 2.
@@ -54,5 +54,6 @@ Pre-registered in [`docs/PREREG.md`](docs/PREREG.md) with SHA-256 recorded in [`
 ---
 
 ## 6. Measured vs Unverified Summary
-- **Measured (local Meko `1.20261207.0` + local PostgreSQL 16):** Replay lane dev seeds `1..10`, adaptive lane seed `11`, cross-play matrix, kill-checks 1 and 2, SQLite/Postgres `EntityStore` parity, 28 automated pytest checks.
-- **Unverified (handled by owner):** Sealed seeds `101..130` after `freeze-v1`, Meko Cloud live demo and 1,000-event parity slice (kill-check 3), and Meko Cloud AMP Postgres connectivity for Arm D.
+- **Measured (local Meko `1.20261207.0` + local PostgreSQL 16):** Replay lane dev seeds `1..10`, sealed held-out seeds `101..130` on tag `freeze-v1` (`results/sealed_summary.md`), adaptive lane seeds `11` and `101`, cross-play matrices, kill-checks 1 and 2, SQLite/Postgres `EntityStore` parity (both `psycopg` and `pg8000`), and automated pytest checks.
+- **Measured on owner Windows 11 host (AMP connectivity probe):** Meko Cloud AMP Postgres (`PostgreSQL 18.2 on x86_64-pc-linux-gnu`, `sslmode=require` 376 ms connect, `verify-full` fails without Meko CA bundle, insert median 143 ms / p90 174 ms, indexed lookup median 120 ms / p90 161 ms over 200 lookups).
+- **Pending owner execution:** Meko Cloud live demo and 1,000-event parity slice (`make cloud-demo`, kill-check 3) and Arm D AMP sealed run (`scripts/amp_arm_d/run.ps1`).

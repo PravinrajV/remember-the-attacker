@@ -71,7 +71,7 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for full details.
 | **Conversations & Decision Traces (`conversation_create`, `conversation_add_message`)** | Every STEP_UP and BLOCK records reasoning and plan; ALLOWs aren't traced to conserve quota | `DefenseArm.process_event` in `src/rta/arms.py`, `results/decision_walkthroughs.md` |
 | **Artifacts (`artifact_put`)** | Stores scrubbed Markdown evaluation reports inside Meko | `_write_result_tables` in `src/rta/cli.py` |
 | **Self-Learning (`selflearning_status`)** | Optional call at end of world; cleanly skipped if unavailable on local Meko | `MekoClient.optional_selflearning_status` in `src/rta/meko_client.py` |
-| **Postgres Entity Store** | Exact-key entity joins on `RTA_PG_DSN` for Arm D (**local Postgres stand-in** locally and in CI; Meko Cloud AMP database connectivity is **unverified**) | `PostgresEntityStore` in `src/rta/entity_store.py` |
+| **Postgres Entity Store** | Exact-key entity joins on `RTA_PG_DSN` for Arm D (**local Postgres stand-in** locally and in CI; Windows 11 AMP runner in `scripts/amp_arm_d/`) | `PostgresEntityStore` in `src/rta/entity_store.py`, `scripts/amp_arm_d/amp_runner.py` |
 
 ---
 
@@ -109,7 +109,25 @@ PYTHONPATH=src:scripts python scripts/run_demo.py --config configs/dev.json --mo
 - **H1 (`A - C` on identifier reuse):** `0.000 [0.000, 0.000]` on recall, and Arm C achieves **48.73 min** lead time vs Arm A's **32.10 min** (exact SQL keys match A on reuse recall and catch earlier).
 - **H2 (`A - C` and `D - C` on identifier rotation / behavior change):** **`+0.867 [0.800, 0.922]`** (95% CI strictly above 0).
 - **Shared vs isolated (`A - B` on rotation):** **`+0.767 [0.689, 0.844]`**.
-- **Primary sealed metric (`mfa_fatigue` recall on sealed seeds 101 to 130):** **unverified** (waiting for owner to tag `freeze-v1` and run `scripts/run_sealed.py`).
+- **Primary sealed metric (`mfa_fatigue` recall on sealed seeds 101 to 130, tag `freeze-v1`, measured):** see Section 1b below and [`results/sealed_summary.md`](results/sealed_summary.md).
+
+### 1b. Sealed Held-Out Replay Lane (`seeds 101..130`, `n=30`, tag `freeze-v1`, **measured**)
+
+Executed once on a clean working tree after tagging `freeze-v1` (commit `1ad5132`, tag `ff9c52de`) with exact 938-byte `docs/heldout-family-spec.md` (`sha256: d28d4ad5652c1ba439c084f27170596bd4797e1ea7d6292d180316552693dd80`) against local open-source Meko `1.20261207.0` and local PostgreSQL 16 (zero post-freeze reruns or tuning; full tables in [`results/sealed_summary.md`](results/sealed_summary.md)):
+
+| Arm | Overall Recall (95% CI) | Reuse Recall H1 (95% CI) | Rotation Recall H2 (95% CI) | Held-Out `mfa_fatigue` Recall (95% CI) | Benign Step-Ups / 100 | Mean Lead Time (min) | Cross-Agent-Only Catches / World |
+|---|---|---|---|---|---:|---:|---:|
+| **A (shared Meko)** | 0.928 [0.917, 0.942] | 0.722 [0.678, 0.767] | 0.996 [0.989, 1.000] | 1.000 [1.000, 1.000] | 0.00 | 58.58 | 9.13 |
+| **B (isolated Meko)** | 0.514 [0.475, 0.553] | 0.256 [0.178, 0.333] | 0.600 [0.552, 0.644] | 0.807 [0.733, 0.873] | 0.00 | 64.00 | 5.40 |
+| **C (table only SQLite)** | 0.250 [0.225, 0.275] | 0.733 [0.689, 0.778] | 0.089 [0.059, 0.118] | 0.000 [0.000, 0.000] | 0.00 | 54.89 | 1.00 |
+| **D (local Postgres stand-in)** | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 0.00 | 57.73 | 10.00 |
+
+**Sealed paired whole-seed differences (2,000 bootstrap resamples):**
+- **H1 (`A - C` on `identifier_reuse`):** `-0.011 [-0.033, 0.000]` (**PASS**: SQLite table slightly edges out shared Meko on exact reuse).
+- **H2 (`A - C` / `D - C` on rotation & behavior change):** `+0.907 [0.874, 0.937]` / `+0.911 [0.881, 0.941]` (**PASS**).
+- **H2 primary (`A - C` / `D - C` on unseen `mfa_fatigue`):** `+1.000 [1.000, 1.000]` / `+1.000 [1.000, 1.000]` (**PASS**).
+- **Shared vs isolated (`A - B` on `mfa_fatigue`):** `+0.193 [0.127, 0.267]`.
+- **Sealed adaptive lane (`seed=101`):** Arms A and D achieve `1.000` catch rate (attacker never recovers, 6 rounds censored); Arm B `0.417` and Arm C `0.250` (attacker recovers in 1 round).
 
 ### 2. Adaptive Lane and Frozen Cross-Play (`seed=11`, **measured**)
 
@@ -133,31 +151,42 @@ Full tables in [`results/adaptive_trajectories.md`](results/adaptive_trajectorie
 ## Limits and Unverified Claims
 
 - **Synthetic author-written attacks:** Built to test the memory hypothesis cleanly; doesn't replace production fraud telemetry.
-- **Dev sample size (`n=10` local):** Sealed seeds `101..130` (`mfa_fatigue`) haven't been run yet; they require tagging `freeze-v1` first via `scripts/run_sealed.py`.
-- **Arm D Meko Cloud AMP database:** **unverified**. Local and CI runs use a local PostgreSQL 16 service container labeled **D (local Postgres stand-in)**.
-- **Meko Cloud live runs and parity:** **unverified** in this build (Cloud API key never enters CI or the cloud build agent).
-- **Original local `spike/heldout-family-spec.md`:** Not present in the repository at launch; `docs/heldout-family-spec.md` was reconstructed from the build brief spec summary and hash-pinned in `docs/heldout-family-spec.sha256`. The owner should replace it with the original file (sha256 `d28d4ad5652c1ba439c084f27170596bd4797e1ea7d6292d180316552693dd80`) before tagging `freeze-v1`.
+- **Arm D Meko Cloud AMP Postgres:** Local and CI runs use a local PostgreSQL 16 service container labeled **D (local Postgres stand-in)**. On the owner's Windows 11 machine, Meko Cloud AMP Postgres was measured as `PostgreSQL 18.2 on x86_64-pc-linux-gnu` (`sslmode=require` connect 376 ms; `verify-full` fails without a Meko CA bundle; insert median 143 ms / p90 174 ms; indexed lookup median 120 ms / p90 161 ms over 200 lookups). Full Arm D AMP run is pending execution via `scripts/amp_arm_d/run.ps1`.
+- **Meko Cloud live runs and parity:** **unverified** in this build (Cloud API key never enters CI or the cloud build agent; owner runs `make cloud-demo`).
 - **No paid LLM calls:** All Analyst summaries and walkthroughs are deterministic templates (`ANALYST_LLM=off`).
 
 ---
 
-## Owner Instructions: Running Meko Cloud Safely
+## Owner Instructions: Running Meko Cloud and AMP Safely
 
-Never commit `.env`, API keys, DSNs, or `results/meko_usage.json`.
+Never commit `.env`, `dsn.json`, API keys, DSNs, or `results/meko_usage.json`.
 
-1. Inspect the dry-run budget projection (zero network calls):
+### A. Meko Cloud Parity Run (`make cloud-demo`)
+1. Inspect the dry-run budget projection (zero network calls; verifies `< 250` `memory_search` and `< 5` new datapacks):
    ```bash
    make cloud-dry-run
-   cat results/cloud_usage.md
    ```
-2. Initialize the gitignored counter file `results/meko_usage.json` with your current portal usage (Settings > Usage), export credentials in your local shell only, and opt in explicitly:
+2. Run the live Cloud demo + 1,000-event parity slice (prints the dry-run projection first before sending any live request, and computes Kill-Check 3 disagreement against `results/local_parity_seed12.json`):
    ```bash
-   export MEKO_API_KEY="<your-meko-cloud-key>"
    export RTA_ALLOW_CLOUD=1
-   printf '{"totals": {"memory_search": 36, "memory_add": 20, "datapack_create": 2}}\n' > results/meko_usage.json
+   export RTA_MEKO_API_KEY="<your-meko-cloud-key>"
    make cloud-demo
    ```
 3. `src/rta/budget.py` enforces the 70% stop line before sending every call, never retries `free_tier_limit_reached`, and strips `datapack_owner_name` and `datapack_owner_email_id` from all outputs.
+
+### B. Arm D Postgres Side on Meko Cloud AMP (Windows 11 PowerShell)
+Pure-Python `pg8000` runner with SHA-256 hashed requirements (no C compiler required), TLS `sslmode=require`, batched multi-row inserts + single `UNION ALL` lookups (~4,069 queries across all 30 sealed seeds `101..130`, ~8.9 min at measured AMP latency), automatic table drop and `dsn.json` deletion in `finally:`:
+```powershell
+# 1. Dry-run query count (zero network calls):
+.\scripts\amp_arm_d\run.ps1 -DryRun -Seeds 101..130
+
+# 2. Live run via env var (full pre-registered sealed split 101..130):
+$env:RTA_AMP_DSN = "postgresql://..."
+.\scripts\amp_arm_d\run.ps1 -Seeds 101..130
+
+# Or via local git-ignored scripts\amp_arm_d\dsn.json (auto-deleted in finally):
+.\scripts\amp_arm_d\run.ps1 -Seeds 101..130 -DsnFile .\scripts\amp_arm_d\dsn.json
+```
 
 ---
 
