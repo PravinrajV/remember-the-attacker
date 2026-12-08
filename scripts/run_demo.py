@@ -42,6 +42,8 @@ def main() -> None:
 
     kc = run_killchecks(
         primary_json_path=results_dir / "replay_primary.json",
+        cloud_parity_path=results_dir / "cloud_parity_decisions.json",
+        local_parity_path=results_dir / "local_parity_seed12.json",
         output_md=results_dir / "kill_checks.md",
     )
     print((results_dir / "replay_primary.md").read_text(encoding="utf-8"))

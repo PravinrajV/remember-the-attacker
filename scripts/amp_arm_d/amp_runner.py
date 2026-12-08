@@ -40,6 +40,7 @@ if str(SRC_DIR) not in sys.path:
 import numpy as np  # noqa: E402
 
 from rta.agents import (  # noqa: E402
+    DEFAULT_THRESHOLDS,
     DETECTOR_EVENT_MAP,
     IDENTITY_OR_MONEY_EVENTS,
     SCORERS,
@@ -51,9 +52,18 @@ from rta.generator import HELDOUT_FAMILY, generate_world, world_events_sha256  #
 from rta.scrub import redact_secrets, scrub_data  # noqa: E402
 
 SAFE_TABLE_RE = re.compile(r"^[a-z0-9_]{1,48}$")
-# Frozen Arm D thresholds from freeze-v1 (src/rta/arms.py DEFAULT_THRESHOLDS["D"])
-ARM_D_STEP_UP_THRESHOLD = 4.0
-ARM_D_BLOCK_THRESHOLD = 5.5
+# Single source of truth from rta.agents (re-exported by rta.arms.DEFAULT_THRESHOLDS["D"])
+ARM_D_STEP_UP_THRESHOLD, ARM_D_BLOCK_THRESHOLD = DEFAULT_THRESHOLDS["D"]
+CONFIRMATION_DELAY_EVENTS = 25
+
+
+def _scrub_error_text(text: str, sensitive_values: list[str]) -> str:
+    """Redact secrets plus runtime DB user/host/database strings from any error text."""
+    cleaned = redact_secrets(text)
+    for val in sensitive_values:
+        if val:
+            cleaned = cleaned.replace(val, "[REDACTED]")
+    return cleaned
 
 
 def _bootstrap_ci(
@@ -341,12 +351,14 @@ class BatchedPg8000EntityStore:
             "ddl",
         )
 
-    def drop_tables(self) -> None:
+    def drop_tables(self) -> bool:
+        """Drop temporary tables and return True only when both drops actually succeed."""
         if not self._tables_created:
-            return
+            return True
         self._run(f"DROP TABLE IF EXISTS {self.signals_table}", "drop")
         self._run(f"DROP TABLE IF EXISTS {self.confirmed_table}", "drop")
         self._tables_created = False
+        return True
 
     def add_signal_batch(
         self,
@@ -529,11 +541,13 @@ def run_amp_seed(
     n_customers: int = 300,
     target_events: int = 2000,
     verify_sqlite_parity: bool = True,
+    confirmation_delay_events: int = CONFIRMATION_DELAY_EVENTS,
 ) -> dict[str, Any]:
-    """Run Arm D's exact Postgres workload for one sealed seed against AMP.
+    """Run the SQL entity-store half of Arm D for one seed against AMP Postgres.
 
-    Mirrors DefenseArm (src/rta/arms.py) SQL path line-for-line and verifies
-    100% decision parity against SQLiteEntityStore.
+    Uses DEFAULT_THRESHOLDS["D"] (3.8 / 4.6) and replay-lane confirmation delay
+    (25 events after each incident's last event), matching src/rta/eval.py.
+    Does not run Meko behavioral pattern memory; verifies 100% SQL parity against SQLiteEntityStore.
     """
     world = generate_world(seed=seed, n_customers=n_customers, target_events=target_events)
     if store.dry_run:
@@ -541,9 +555,16 @@ def run_amp_seed(
 
     step_up_thr = ARM_D_STEP_UP_THRESHOLD
     block_thr = ARM_D_BLOCK_THRESHOLD
-    incidents_by_round: dict[int, list[dict[str, Any]]] = {}
+    event_index_by_id = {ev["event_id"]: idx for idx, ev in enumerate(world.events)}
+    confirm_schedule: dict[int, list[dict[str, Any]]] = {}
     for inc in world.ground_truth["incidents"]:
-        incidents_by_round.setdefault(int(inc["round_idx"]), []).append(inc)
+        last_eid = inc["event_ids"][-1]
+        if last_eid in event_index_by_id:
+            fire_idx = min(
+                len(world.events) - 1,
+                event_index_by_id[last_eid] + confirmation_delay_events,
+            )
+            confirm_schedule.setdefault(fire_idx, []).append(inc)
 
     parity_store = SQLiteEntityStore() if verify_sqlite_parity else None
     parity_mismatches = 0
@@ -553,118 +574,119 @@ def run_amp_seed(
     q_before = store.telemetry.total_queries
 
     try:
-        for r_idx in range(6):
-            r_events = [e for e in world.events if int(e["round_idx"]) == r_idx]
-            for ev in r_events:
-                etype = str(ev["event_type"])
-                acct = str(ev["account_id"])
-                ts = int(ev["timestamp_min"])
-                eid = str(ev["event_id"])
-                entities = extract_entities(ev)
+        for idx, ev in enumerate(world.events):
+            etype = str(ev["event_type"])
+            acct = str(ev["account_id"])
+            ts = int(ev["timestamp_min"])
+            eid = str(ev["event_id"])
+            entities = extract_entities(ev)
 
-                for detector, handled_types in DETECTOR_EVENT_MAP.items():
-                    if etype not in handled_types:
-                        continue
+            for detector, handled_types in DETECTOR_EVENT_MAP.items():
+                if etype not in handled_types:
+                    continue
 
-                    local_score, cues = SCORERS[detector](ev)
-                    if local_score >= 2:
-                        sentence = format_signal_sentence(detector, ev, cues)
-                        store.add_signal_batch(
-                            seed=seed,
-                            account_id=acct,
-                            entities=entities,
-                            detector=detector,
-                            risk_score=local_score,
-                            summary=sentence,
-                            event_id=eid,
-                            timestamp_min=ts,
-                        )
-                        if parity_store is not None:
-                            for etype_name, eval_str in entities:
-                                parity_store.add_signal(
-                                    account_id=acct,
-                                    entity_type=etype_name,
-                                    entity_value=eval_str,
-                                    detector=detector,
-                                    risk_score=local_score,
-                                    summary=sentence,
-                                    event_id=eid,
-                                    timestamp_min=ts,
-                                )
-
-                    entity_boost = 0.0
-                    parity_boost = 0.0
-                    if etype in IDENTITY_OR_MONEY_EVENTS and local_score >= 1:
-                        since_min = max(0, ts - 180)
-                        acct_dets, has_linked, has_confirmed = store.combined_lookup(
-                            seed=seed,
-                            account_id=acct,
-                            entities=entities,
-                            since_min=since_min,
-                        )
-                        if has_confirmed:
-                            entity_boost += 3.5
-                        if has_linked:
-                            entity_boost += 1.0
-                        other_dets = {d for d in acct_dets if d != detector}
-                        if other_dets:
-                            entity_boost += min(1.4, 0.7 * len(other_dets))
-
-                        if parity_store is not None:
-                            p_res = parity_store.lookup_entity_signals(
-                                acct, entities, since_min=since_min
+                local_score, cues = SCORERS[detector](ev)
+                if local_score >= 2:
+                    sentence = format_signal_sentence(detector, ev, cues)
+                    store.add_signal_batch(
+                        seed=seed,
+                        account_id=acct,
+                        entities=entities,
+                        detector=detector,
+                        risk_score=local_score,
+                        summary=sentence,
+                        event_id=eid,
+                        timestamp_min=ts,
+                    )
+                    if parity_store is not None:
+                        for etype_name, eval_str in entities:
+                            parity_store.add_signal(
+                                account_id=acct,
+                                entity_type=etype_name,
+                                entity_value=eval_str,
+                                detector=detector,
+                                risk_score=local_score,
+                                summary=sentence,
+                                event_id=eid,
+                                timestamp_min=ts,
                             )
-                            if p_res["confirmed_bad_entities"]:
-                                parity_boost += 3.5
-                            if p_res["linked_entity_signals"]:
-                                parity_boost += 1.0
-                            p_other = {
-                                str(row["detector"])
-                                for row in p_res["account_signals"]
-                                if str(row["detector"]) != detector
-                            }
-                            if p_other:
-                                parity_boost += min(1.4, 0.7 * len(p_other))
 
-                    composite = round(float(local_score) + entity_boost, 3)
-                    if composite >= block_thr:
-                        action = "BLOCK"
-                    elif composite >= step_up_thr:
-                        action = "STEP_UP"
-                    else:
-                        action = "ALLOW"
+                entity_boost = 0.0
+                parity_boost = 0.0
+                if etype in IDENTITY_OR_MONEY_EVENTS and local_score >= 1:
+                    since_min = max(0, ts - 180)
+                    acct_dets, has_linked, has_confirmed = store.combined_lookup(
+                        seed=seed,
+                        account_id=acct,
+                        entities=entities,
+                        since_min=since_min,
+                    )
+                    if has_confirmed:
+                        entity_boost += 3.5
+                    if has_linked:
+                        entity_boost += 1.0
+                    other_dets = {d for d in acct_dets if d != detector}
+                    if other_dets:
+                        entity_boost += min(1.4, 0.7 * len(other_dets))
 
                     if parity_store is not None:
-                        p_comp = round(float(local_score) + parity_boost, 3)
-                        p_act = (
-                            "BLOCK"
-                            if p_comp >= block_thr
-                            else ("STEP_UP" if p_comp >= step_up_thr else "ALLOW")
+                        p_res = parity_store.lookup_entity_signals(
+                            acct, entities, since_min=since_min
                         )
-                        if p_act != action or abs(p_comp - composite) > 1e-6:
-                            parity_mismatches += 1
+                        if p_res["confirmed_bad_entities"]:
+                            parity_boost += 3.5
+                        if p_res["linked_entity_signals"]:
+                            parity_boost += 1.0
+                        p_other = {
+                            str(row["detector"])
+                            for row in p_res["account_signals"]
+                            if str(row["detector"]) != detector
+                        }
+                        if p_other:
+                            parity_boost += min(1.4, 0.7 * len(p_other))
 
-                    if action in {"STEP_UP", "BLOCK"}:
-                        prev = caught_event_ts.get(eid)
-                        if prev is None or ts < prev:
-                            caught_event_ts[eid] = ts
-                        if acct in benign_accounts:
-                            flagged_benign_accounts.add(acct)
+                composite = round(float(local_score) + entity_boost, 3)
+                if composite >= block_thr:
+                    action = "BLOCK"
+                elif composite >= step_up_thr:
+                    action = "STEP_UP"
+                else:
+                    action = "ALLOW"
 
-            # Flush any trailing signals and insert all confirmed bad entities for the round in 1 INSERT
-            store.flush_pending_signals()
-            round_conf_rows: list[tuple[str, str, str, int]] = []
-            for inc in incidents_by_round.get(r_idx, []):
-                ents = [(str(et), str(ei)) for et, ei in inc["entities_used"]]
-                for et, ei in ents:
-                    round_conf_rows.append((et, ei, str(inc["attack_id"]), (r_idx + 1) * 1440))
                 if parity_store is not None:
-                    parity_store.mark_confirmed_entities(
-                        ents,
-                        incident_ref=str(inc["attack_id"]),
-                        timestamp_min=(r_idx + 1) * 1440,
+                    p_comp = round(float(local_score) + parity_boost, 3)
+                    p_act = (
+                        "BLOCK"
+                        if p_comp >= block_thr
+                        else ("STEP_UP" if p_comp >= step_up_thr else "ALLOW")
                     )
-            store.mark_confirmed_round_batch(seed=seed, rows=round_conf_rows)
+                    if p_act != action or abs(p_comp - composite) > 1e-6:
+                        parity_mismatches += 1
+
+                if action in {"STEP_UP", "BLOCK"}:
+                    prev = caught_event_ts.get(eid)
+                    if prev is None or ts < prev:
+                        caught_event_ts[eid] = ts
+                    if acct in benign_accounts:
+                        flagged_benign_accounts.add(acct)
+
+            # Delayed confirmation at exact replay-lane event lag (25 events)
+            if idx in confirm_schedule:
+                store.flush_pending_signals()
+                conf_rows: list[tuple[str, str, str, int]] = []
+                for inc in confirm_schedule[idx]:
+                    ents = [(str(et), str(ei)) for et, ei in inc["entities_used"]]
+                    for et, ei in ents:
+                        conf_rows.append((et, ei, str(inc["attack_id"]), ts))
+                    if parity_store is not None:
+                        parity_store.mark_confirmed_entities(
+                            ents,
+                            incident_ref=str(inc["attack_id"]),
+                            timestamp_min=ts,
+                        )
+                store.mark_confirmed_round_batch(seed=seed, rows=conf_rows)
+
+        store.flush_pending_signals()
     finally:
         if parity_store is not None:
             parity_store.close()
@@ -732,6 +754,8 @@ def run_amp_suite(
     store: BatchedPg8000EntityStore | None = None
     server_version = "dry-run (not connected)"
     per_seed: list[dict[str, Any]] = []
+    tables_dropped_cleanly = False
+    sensitive_vals: list[str] = []
     t_wall_start = time.perf_counter()
 
     try:
@@ -751,6 +775,7 @@ def run_amp_suite(
 
             default_ssl = sslmode_override or "require"
             params, dsn_to_delete = load_conn_params(dsn_file=dsn_file, default_sslmode=default_ssl)
+            sensitive_vals = [params.user, params.host, params.secret, params.database]
             effective_sslmode = sslmode_override or params.sslmode
             ssl_ctx = build_ssl_context(effective_sslmode)
 
@@ -764,14 +789,17 @@ def run_amp_suite(
                 "ssl_context": ssl_ctx,
                 "timeout": 30.0,
             }
-            conn = pg8000.native.Connection(**conn_kwargs)
-            telemetry.connect_ms = (time.perf_counter() - t0) * 1000.0
-            # Clear secret references in local frame right after connecting
-            conn_kwargs.clear()
-            params.secret = ""
-            params.host = ""
-            params.user = ""
+            try:
+                conn = pg8000.native.Connection(**conn_kwargs)
+            except Exception as exc:  # noqa: BLE001
+                raise RuntimeError(_scrub_error_text(f"AMP Postgres connection failed: {exc}", sensitive_vals)) from None
+            finally:
+                conn_kwargs.clear()
+                params.secret = ""
+                params.host = ""
+                params.user = ""
 
+            telemetry.connect_ms = (time.perf_counter() - t0) * 1000.0
             store = BatchedPg8000EntityStore(
                 conn=conn,
                 table_prefix=table_prefix,
@@ -785,10 +813,11 @@ def run_amp_suite(
     finally:
         if store is not None:
             try:
-                store.drop_tables()
+                tables_dropped_cleanly = bool(store.drop_tables())
             except Exception as exc:  # noqa: BLE001
+                tables_dropped_cleanly = False
                 print(
-                    f"Warning: cleanup drop_tables failed: {redact_secrets(str(exc))}",
+                    f"Warning: cleanup drop_tables failed: {_scrub_error_text(str(exc), sensitive_vals)}",
                     file=sys.stderr,
                 )
             store.close_shadow()
@@ -802,7 +831,7 @@ def run_amp_suite(
                 dsn_to_delete.unlink()
             except Exception as exc:  # noqa: BLE001
                 print(
-                    f"Warning: failed to delete dsn.json: {redact_secrets(str(exc))}",
+                    f"Warning: failed to delete dsn.json: {_scrub_error_text(str(exc), sensitive_vals)}",
                     file=sys.stderr,
                 )
 
@@ -819,14 +848,22 @@ def run_amp_suite(
     summary = {
         "mode": "dry_run" if dry_run else "amp_live",
         "driver": "pg8000 (pure Python)",
-        "arm_scope": "Arm D Postgres entity-store side (exact-key joins and signal writes)",
+        "arm_scope": (
+            "SQL entity-store half of Arm D ONLY (no Meko behavioral memory; "
+            "measures AMP Postgres connectivity, latency, query counts, and SQLite parity)"
+        ),
+        "thresholds": {
+            "step_up": ARM_D_STEP_UP_THRESHOLD,
+            "block": ARM_D_BLOCK_THRESHOLD,
+            "confirmation_delay_events": CONFIRMATION_DELAY_EVENTS,
+        },
         "seeds": seeds,
         "n_seeds": len(seeds),
         "matches_preregistration_sealed_split": seeds == list(range(101, 131)),
         "server_version": server_version,
         "wall_seconds": wall_seconds,
         "estimated_amp_wall_seconds": est_seconds_at_measured_amp,
-        "tables_dropped_cleanly": True,
+        "tables_dropped_cleanly": tables_dropped_cleanly,
         "dsn_file_deleted": bool(dsn_to_delete is not None and not dsn_to_delete.exists()),
         "total_sqlite_parity_mismatches": sum(
             int(m["sqlite_parity_mismatches"]) for m in per_seed

@@ -24,6 +24,7 @@ def test_no_ground_truth_leakage_into_agents_or_meko_writes() -> None:
         list(DEV_ATTACK_FAMILIES)
         + [HELDOUT_FAMILY]
         + [inc["attack_id"] for inc in world.ground_truth["incidents"]]
+        + ["ev_atk", "ev_la", "ev_bg", "atk_", "lookalike"]
     )
 
     for ev in world.events:

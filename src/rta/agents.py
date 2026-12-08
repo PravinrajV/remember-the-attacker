@@ -13,6 +13,13 @@ IDENTITY_OR_MONEY_EVENTS: frozenset[str] = frozenset(
     {"device_enroll", "password_reset", "payee_add", "transfer", "mfa_approve"}
 )
 
+DEFAULT_THRESHOLDS: dict[str, tuple[float, float]] = {
+    "A": (3.8, 4.6),
+    "B": (3.8, 4.6),
+    "C": (3.8, 4.6),
+    "D": (3.8, 4.6),
+}
+
 DETECTOR_EVENT_MAP: dict[str, frozenset[str]] = {
     "login": frozenset({"login", "password_reset", "mfa_prompt", "mfa_approve"}),
     "device": frozenset({"device_enroll", "mfa_approve", "login"}),

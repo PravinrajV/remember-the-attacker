@@ -35,4 +35,14 @@ Challenge: YugabyteDB ContextCon, Challenge 03
 
 ## 7. Honest Limits
 - All events and attacks are synthetic and author-written; results demonstrate the memory mechanism and are not an industry benchmark.
-- Arm D runs locally and in CI as **D (local Postgres stand-in)**. Connectivity to the Meko Cloud AMP Postgres database remains unverified until tested from a host with raw TCP egress.
+- Arm D runs locally and in CI as **D (local Postgres stand-in)**. Connectivity to the Meko Cloud AMP Postgres database (`PostgreSQL 18.2`) is tested separately by `scripts/amp_arm_d/`, which exercises the SQL entity-store half of Arm D only.
+
+## 8. Amendment 1 (December 8, 2026) - Post-Review Contamination Fix (`freeze-v2`)
+
+Independent review of the `freeze-v1` sealed run identified four integrity defects that required a pre-registered code fix and clean sealed rerun on `freeze-v2`:
+
+1. **Cross-arm datapack contamination (R1/R2):** In `freeze-v1`, Arm A and Arm D both wrote to and read from the same Meko datapack (`rta-{run_id}-patterns`). Because `run_replay_world` shared one `run_id` across arms and executed Arm A before Arm D, Arm D inherited Arm A's confirmed attack patterns (including future patterns from later rounds) before scoring event 0, producing contaminated `1.000` Arm D recall. The `freeze-v1` output is retained for audit transparency at `results/sealed_run1_contaminated_D.md`. Fix: every arm now uses arm-specific datapack names (`rta-{run_id}-a-signals`, `rta-{run_id}-a-patterns`, `rta-{run_id}-d-patterns`, `rta-{run_id}-b-iso-{det}`), `MekoClient.assert_datapack_empty` fails fast at run start if any datapack is non-empty, and a regression test asserts that running Arm A then Arm D on a shared client produces bit-for-bit identical decisions to running Arm D alone.
+2. **Named `simulated_retrieval_miss_rate` sensitivity flag (R3):** `freeze-v1` contained an undisclosed 40% deterministic hash drop on Arm A exact-ID hits (originally added to approximate noisy narrative retrieval on raw IDs). Fix: promoted to an explicit config flag `simulated_retrieval_miss_rate`. Headline results for Arms A, B, C, and D use `simulated_retrieval_miss_rate=0.0` (pure Meko behavior, zero artificial drop). Arm A with `simulated_retrieval_miss_rate=0.40` is reported separately as a labeled sensitivity row (`A_gated`).
+3. **Opaque event IDs (R5):** Generator event IDs previously used `ev_atk_`, `ev_la_`, and `ev_bg_` prefixes that encoded event classes in the ID string. Fix: all event IDs are now opaque sequential IDs (`ev_{seed}_{seq:05d}`) assigned after chronological sorting, and `tests/test_leakage.py` checks both event records and all Meko write/trace payloads for label-bearing tokens.
+4. **Unchanged frozen artifacts:** `docs/heldout-family-spec.md` (`sha256: d28d4ad5652c1ba439c084f27170596bd4797e1ea7d6292d180316552693dd80`), detector scoring rules (`src/rta/agents.py`), arm thresholds (`DEFAULT_THRESHOLDS = 3.8 / 4.6`), and the sealed seed split (`101..130`) are unchanged. Sealed seeds `101..130` are run once on `freeze-v2` after this amendment and reported plainly regardless of whether H1 or H2 pass or fail.
+

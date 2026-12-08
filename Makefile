@@ -11,7 +11,7 @@ lint:
 	$(RUFF) check src tests scripts
 
 test:
-	PYTHONPATH=src $(PYTEST) --cov=rta --cov-report=term-missing
+	PYTHONPATH=src:. $(PYTEST) --cov=rta --cov-report=term-missing
 
 demo:
 	PYTHONPATH=src $(PYTHON) scripts/run_demo.py --config configs/dev.json

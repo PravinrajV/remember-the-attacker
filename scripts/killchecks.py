@@ -134,7 +134,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run Remember the Attacker kill checks")
     parser.add_argument("--primary-json", type=Path, default=Path("results/replay_primary.json"))
     parser.add_argument("--cloud-parity", type=Path, default=Path("results/cloud_parity_decisions.json"))
-    parser.add_argument("--local-parity", type=Path, default=Path("results/local_parity_decisions.json"))
+    parser.add_argument("--local-parity", type=Path, default=Path("results/local_parity_seed12.json"))
     parser.add_argument("--output", type=Path, default=Path("results/kill_checks.md"))
     args = parser.parse_args()
 

@@ -66,6 +66,79 @@ def test_datapack_reuse_by_name_never_duplicates() -> None:
     assert len(creates) == 1
 
 
+def test_arm_a_then_d_on_shared_client_matches_d_alone() -> None:
+    """R1 regression test: Arm D must not inherit Arm A's patterns datapack."""
+    world = generate_world(seed=1, n_customers=100, target_events=600)
+
+    # 1. D alone on a fresh client
+    fresh_client = RecordingFakeMekoClient(budget=BudgetGuard(enforced=False))
+    res_d_alone = run_replay_world(
+        world=world,
+        arm="D",
+        run_id="iso-check-s1",
+        meko_factory=lambda _a: fresh_client,
+        entity_store_factory=lambda _a: SQLiteEntityStore(":memory:"),
+        upload_playbooks=False,
+    )
+
+    # 2. A then D on the SAME shared client and SAME run_id
+    shared_client = RecordingFakeMekoClient(budget=BudgetGuard(enforced=False))
+    run_replay_world(
+        world=world,
+        arm="A",
+        run_id="iso-check-s1",
+        meko_factory=lambda _a: shared_client,
+        entity_store_factory=lambda _a: None,
+        upload_playbooks=False,
+    )
+    res_d_after_a = run_replay_world(
+        world=world,
+        arm="D",
+        run_id="iso-check-s1",
+        meko_factory=lambda _a: shared_client,
+        entity_store_factory=lambda _a: SQLiteEntityStore(":memory:"),
+        upload_playbooks=False,
+    )
+
+    # Every single decision, action, and pattern boost on D must be identical
+    assert len(res_d_alone.decisions) == len(res_d_after_a.decisions)
+    for d1, d2 in zip(res_d_alone.decisions, res_d_after_a.decisions, strict=True):
+        assert d1.event_id == d2.event_id
+        assert d1.action == d2.action
+        assert d1.pattern_boost == d2.pattern_boost
+        assert d1.composite_score == d2.composite_score
+
+    # First incident in a fresh world must have 0.0 pattern_boost on D
+    first_ids = set(world.ground_truth["incidents"][0]["event_ids"])
+    first_pb = [d.pattern_boost for d in res_d_after_a.decisions if d.event_id in first_ids]
+    assert max(first_pb) == 0.0
+
+
+def test_non_empty_datapack_fails_fast_at_run_start() -> None:
+    """R1 fail-fast check: reusing a populated datapack for the same arm+run_id must error."""
+    from rta.meko_client import MekoClientError
+
+    world = generate_world(seed=2, n_customers=80, target_events=400)
+    shared = RecordingFakeMekoClient(budget=BudgetGuard(enforced=False))
+    run_replay_world(
+        world=world,
+        arm="A",
+        run_id="dup-check",
+        meko_factory=lambda _a: shared,
+        entity_store_factory=lambda _a: None,
+        upload_playbooks=False,
+    )
+    with pytest.raises(MekoClientError, match="not empty"):
+        run_replay_world(
+            world=world,
+            arm="A",
+            run_id="dup-check",
+            meko_factory=lambda _a: shared,
+            entity_store_factory=lambda _a: None,
+            upload_playbooks=False,
+        )
+
+
 def test_live_local_meko_arm_a_smoke() -> None:
     token = os.environ.get("MEKO_LOCAL_TOKEN", "").strip()
     url = os.environ.get("MEKO_LOCAL_URL", "http://127.0.0.1:7777/mcp").strip()
@@ -79,10 +152,12 @@ def test_live_local_meko_arm_a_smoke() -> None:
         token=token,
         budget=BudgetGuard(enforced=False),
     )
+    import uuid  # noqa: PLC0415
+
     res = run_replay_world(
         world=world,
         arm="A",
-        run_id="pytest-live",
+        run_id=f"pytest-live-{uuid.uuid4().hex[:8]}",
         meko_factory=lambda _a: client,
         entity_store_factory=lambda _a: None,
         playbooks_dir=REPO_ROOT / "playbooks",

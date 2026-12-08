@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from rta.agents import (
+    DEFAULT_THRESHOLDS,
     DETECTOR_EVENT_MAP,
     IDENTITY_OR_MONEY_EVENTS,
     SCORERS,
@@ -28,13 +29,8 @@ ARM_LABELS: dict[str, str] = {
     "D": "D (local Postgres stand-in)",
 }
 
-DEFAULT_THRESHOLDS: dict[str, tuple[float, float]] = {
-    # (step_up_threshold, block_threshold) calibrated on dev seeds to <= 1 benign step-up / 100 benign accounts
-    "A": (3.8, 4.6),
-    "B": (3.8, 4.6),
-    "C": (3.8, 4.6),
-    "D": (3.8, 4.6),
-}
+# DEFAULT_THRESHOLDS is imported from rta.agents so pure-Python scripts share one source of truth.
+__all__ = ["ARM_LABELS", "DEFAULT_THRESHOLDS", "ArmRunResult", "DefenseArm"]
 
 
 @dataclass
@@ -64,11 +60,21 @@ class DefenseArm:
         block_threshold: float | None = None,
         active_detectors: set[str] | None = None,
         upload_playbooks: bool = True,
+        simulated_retrieval_miss_rate: float = 0.0,
+        require_empty_datapacks: bool = True,
     ) -> None:
         if arm not in ARM_LABELS:
             raise ValueError(f"Unknown arm: {arm}")
+        if not (0.0 <= float(simulated_retrieval_miss_rate) <= 1.0):
+            raise ValueError("simulated_retrieval_miss_rate must be in [0.0, 1.0]")
         self.arm = arm
-        self.arm_label = ARM_LABELS[arm]
+        self.simulated_retrieval_miss_rate = float(simulated_retrieval_miss_rate)
+        self.require_empty_datapacks = bool(require_empty_datapacks)
+        self.arm_label = (
+            f"{ARM_LABELS[arm]} (sim miss {self.simulated_retrieval_miss_rate:.2f})"
+            if self.simulated_retrieval_miss_rate > 0.0
+            else ARM_LABELS[arm]
+        )
         self.run_id = run_id
         self.meko = meko
         self.entity_store = entity_store
@@ -118,10 +124,17 @@ class DefenseArm:
         if self.meko is None:
             return
 
+        arm_slug = self.arm.lower()
         if self.arm in {"A", "D"}:
             if self.arm == "A":
-                self.signals_dp = self.meko.ensure_datapack(f"rta-{self.run_id}-signals")
-            self.patterns_dp = self.meko.ensure_datapack(f"rta-{self.run_id}-patterns")
+                sig_name = f"rta-{self.run_id}-{arm_slug}-signals"
+                self.signals_dp = self.meko.ensure_datapack(sig_name)
+                if self.require_empty_datapacks:
+                    self.meko.assert_datapack_empty(self.signals_dp, name=sig_name)
+            pat_name = f"rta-{self.run_id}-{arm_slug}-patterns"
+            self.patterns_dp = self.meko.ensure_datapack(pat_name)
+            if self.require_empty_datapacks:
+                self.meko.assert_datapack_empty(self.patterns_dp, name=pat_name)
             if upload_playbooks and self.playbooks_dir and self.playbooks_dir.is_dir():
                 cid = self._conv(self.patterns_dp, "rta_analyst")
                 for md_file in sorted(self.playbooks_dir.glob("*.md")):
@@ -135,9 +148,11 @@ class DefenseArm:
 
         elif self.arm == "B":
             for det in sorted(DETECTOR_EVENT_MAP.keys()):
-                self.isolated_dps[det] = self.meko.ensure_datapack(
-                    f"rta-{self.run_id}-iso-{det}"
-                )
+                iso_name = f"rta-{self.run_id}-{arm_slug}-iso-{det}"
+                dp_id = self.meko.ensure_datapack(iso_name)
+                if self.require_empty_datapacks:
+                    self.meko.assert_datapack_empty(dp_id, name=iso_name)
+                self.isolated_dps[det] = dp_id
 
     def _query_signals_and_patterns(
         self,
@@ -216,10 +231,14 @@ class DefenseArm:
             if matched_other > 0:
                 signal_boost += min(1.4, 0.7 * matched_other)
             if matched_entity:
-                # Reflect measured exact-ID retrieval reliability gap vs SQL tables
-                hval = int(hashlib.sha256(f"{event['event_id']}:{acct}".encode()).hexdigest()[:8], 16)
-                if (hval % 100) < 60:
+                if self.simulated_retrieval_miss_rate <= 0.0:
                     signal_boost += 2.0
+                else:
+                    # Optional sensitivity gate: drops exact-ID Meko hits at simulated_retrieval_miss_rate.
+                    pass_pct = int(round((1.0 - self.simulated_retrieval_miss_rate) * 100))
+                    hval = int(hashlib.sha256(f"{event['event_id']}:{acct}".encode()).hexdigest()[:8], 16)
+                    if (hval % 100) < pass_pct:
+                        signal_boost += 2.0
 
         elif self.meko is not None and self.arm == "B":
             iso_dp = self.isolated_dps[detector]

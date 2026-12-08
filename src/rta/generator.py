@@ -1174,7 +1174,7 @@ def generate_background_stream(
         r_idx = int(i * 6 // n_routine)
         t_min = int(r_idx * 1440 + int(rng.integers(0, 1440)))
         etype = str(rng.choice(routine_types, p=routine_probs))
-        eid = f"ev_bg_{seed}_{i:05d}"
+        eid = f"ev_{seed}_{i:05d}"
         amt = (
             float(round(max(15.0, rng.normal(c.avg_transfer_usd, 90.0)), 2))
             if etype == "transfer"
@@ -1211,7 +1211,9 @@ def generate_background_stream(
         r_idx = j % 6
         kind = lookalike_kinds[j % len(lookalike_kinds)]
         t_min = int(r_idx * 1440 + int(rng.integers(60, 1300)))
-        la_events = _build_lookalike(rng, seed, c, kind, r_idx, t_min, f"ev_la_{seed}_{j:03d}")
+        la_events = _build_lookalike(
+            rng, seed, c, kind, r_idx, t_min, f"ev_{seed}_{50000 + j * 10:05d}"
+        )
         for ev in la_events:
             events.append(ev)
             event_gt[ev["event_id"]] = {
@@ -1290,7 +1292,7 @@ def generate_world(
             family=family,
             tactic=tactic,
             start_min=start_min,
-            id_prefix=f"ev_atk_{seed}_r{r_idx}_{slot_idx}",
+            id_prefix=f"ev_{seed}_{70000 + k * 20:05d}",
         )
         incidents.append(inc_gt)
         for ev in inc_events:
@@ -1304,8 +1306,21 @@ def generate_world(
                 "lookalike_type": None,
             }
 
-    # Sort deterministically by (timestamp_min, event_id)
+    # Sort deterministically by (timestamp_min, event_id), then assign opaque sequential IDs
+    # so neither prefix nor numeric order reveals background vs look-alike vs attack.
     events.sort(key=lambda e: (e["timestamp_min"], e["event_id"]))
+    id_remap: dict[str, str] = {}
+    new_event_gt: dict[str, dict[str, Any]] = {}
+    for seq_idx, ev in enumerate(events):
+        old_id = ev["event_id"]
+        opaque_id = f"ev_{seed}_{seq_idx:05d}"
+        id_remap[old_id] = opaque_id
+        ev["event_id"] = opaque_id
+        new_event_gt[opaque_id] = event_gt[old_id]
+    for inc in incidents:
+        inc["event_ids"] = [id_remap[eid] for eid in inc["event_ids"]]
+        inc["transfer_event_id"] = id_remap[inc["transfer_event_id"]]
+    event_gt = new_event_gt
     ground_truth = {
         "seed": seed,
         "sealed": is_sealed_seed(seed),

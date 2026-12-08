@@ -67,6 +67,20 @@ class MekoClient(ABC):
     def list_memories_rest(self, datapack_id: str, page_size: int = 100) -> dict[str, Any]:
         """Confirm stored memories via REST without consuming search quota."""
 
+    def assert_datapack_empty(self, datapack_id: str, name: str = "") -> None:
+        """Fail fast if a datapack already holds memories at run start (prevents cross-arm leakage)."""
+        if self.budget.dry_run:
+            return
+        res = self.list_memories_rest(datapack_id, page_size=1)
+        data = res.get("data", res) if isinstance(res, dict) else {}
+        memories = data.get("memories", []) if isinstance(data, dict) else []
+        if memories:
+            raise MekoClientError(
+                f"Datapack {name or datapack_id!r} is not empty at run start "
+                f"(found {len(memories)} existing memory item(s)). "
+                "Use an arm-specific unique run_id or a clean Meko data directory."
+            )
+
     def ensure_datapack(self, name: str) -> str:
         """Reuse an existing datapack by name, creating only if missing."""
         if name in self._datapack_cache:

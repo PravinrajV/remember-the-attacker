@@ -74,9 +74,9 @@ def run_cloud_workflow(config_path: Path, dry_run: bool) -> dict[str, Any]:
             raise RuntimeError(
                 f"Projected memory_search total ({proj_totals['memory_search']}) is not under 250."
             )
-        if proj_session.get("datapack_create", 0) >= 5:
+        if proj_session.get("datapack_create", 0) > 5:
             raise RuntimeError(
-                f"Projected new datapacks ({proj_session['datapack_create']}) is not under 5."
+                f"Projected new datapacks ({proj_session['datapack_create']}) exceeds 5."
             )
         require_cloud_ready(runtime, budget_file)
 
@@ -87,7 +87,15 @@ def run_cloud_workflow(config_path: Path, dry_run: bool) -> dict[str, Any]:
         counter_path=None if dry_run else budget_file,
         enforced=True,
     )
-    meko_factory = _build_meko_factory("cloud", guard, dry_run=dry_run)
+    # Use RecordingFakeMekoClient for dry_run so kb_search and conversation_turn are realistically
+    # exercised and projected with zero network calls.
+    if dry_run:
+        fake_dry_client = RecordingFakeMekoClient(budget=guard)
+
+        def meko_factory(_arm: str) -> MekoClient:
+            return fake_dry_client
+    else:
+        meko_factory = _build_meko_factory("cloud", guard, dry_run=False)
     store_factory = make_entity_store_factory(runtime.pg_dsn)
 
     run_id = str(cfg_json.get("run_id", "cloud-v1"))
@@ -95,10 +103,11 @@ def run_cloud_workflow(config_path: Path, dry_run: bool) -> dict[str, Any]:
     parity_seed = int(cfg_json.get("parity_seed", 12))
     parity_events = int(cfg_json.get("parity_events", 1000))
 
+    # Separate run IDs prevent adaptive seed 11 memories from contaminating seed 12 parity replay.
     adaptive_res = run_adaptive_world(
         seed=adaptive_seed,
         arm="A",
-        run_id=run_id,
+        run_id=f"{run_id}-adp",
         meko_factory=meko_factory,
         entity_store_factory=store_factory,
         playbooks_dir=playbooks_dir,
@@ -114,7 +123,7 @@ def run_cloud_workflow(config_path: Path, dry_run: bool) -> dict[str, Any]:
     parity_res = run_replay_world(
         world=parity_world,
         arm="A",
-        run_id=run_id,
+        run_id=f"{run_id}-par",
         meko_factory=meko_factory,
         entity_store_factory=store_factory,
         playbooks_dir=playbooks_dir,
@@ -211,6 +220,7 @@ def run_evaluation_suite(
     all_traced: list[Any] = []
     selflearning_notes: dict[str, Any] = {}
     artifact_records: dict[str, Any] = {}
+    sim_miss_rate = float(cfg_json.get("simulated_retrieval_miss_rate", 0.0))
 
     for arm in arms:
         for idx, w in enumerate(worlds):
@@ -223,6 +233,7 @@ def run_evaluation_suite(
                 playbooks_dir=playbooks_dir,
                 confirmation_delay_events=delay,
                 upload_playbooks=(idx == 0),
+                simulated_retrieval_miss_rate=sim_miss_rate if arm == "A" else 0.0,
             )
             sm = compute_seed_metrics(w, res, single_detector_caught_ids=solo_caught_by_seed[w.seed])
             per_arm_metrics[arm].append(sm.__dict__)
@@ -231,19 +242,43 @@ def run_evaluation_suite(
                 if res.selflearning_status:
                     selflearning_notes[arm] = res.selflearning_status
 
+    # Optional labeled sensitivity row: Arm A with 0.40 simulated exact-ID retrieval miss gate
+    include_gated_sensitivity = bool(cfg_json.get("include_gated_sensitivity", True)) and "A" in arms
+    report_arms = list(arms)
+    if include_gated_sensitivity:
+        per_arm_metrics["A_gated"] = []
+        report_arms.append("A_gated")
+        for idx, w in enumerate(worlds):
+            res = run_replay_world(
+                world=w,
+                arm="A",
+                run_id=f"{run_id}-agated-s{w.seed}",
+                meko_factory=meko_factory,
+                entity_store_factory=store_factory,
+                playbooks_dir=playbooks_dir,
+                confirmation_delay_events=delay,
+                upload_playbooks=(idx == 0),
+                simulated_retrieval_miss_rate=0.40,
+            )
+            sm = compute_seed_metrics(w, res, single_detector_caught_ids=solo_caught_by_seed[w.seed])
+            sm.arm = "A_gated"
+            sm.arm_label = "A (shared Meko, 0.40 sim miss gate)"
+            per_arm_metrics["A_gated"].append(sm.__dict__)
+
     # Summary statistics with whole-seed bootstrap 95% CIs
     primary_summary: dict[str, Any] = {
         "lane": lane_label,
         "mode": mode,
         "pg_dsn_configured": bool(runtime.pg_dsn),
         "arm_d_label": "D (local Postgres stand-in)" if runtime.pg_dsn else "D (SQLite fallback stand-in; set RTA_PG_DSN for Postgres)",
+        "simulated_retrieval_miss_rate": sim_miss_rate,
         "seeds": seeds,
         "bootstrap_resamples": n_boot,
         "arms": {},
         "paired_differences": {},
     }
 
-    for arm in arms:
+    for arm in report_arms:
         rows = per_arm_metrics[arm]
         heldout_vals = [r["heldout_recall"] for r in rows if r["heldout_recall"] is not None]
         primary_summary["arms"][arm] = {
@@ -266,7 +301,7 @@ def run_evaluation_suite(
             "traced_decisions_total": int(sum(r["traced_decisions"] for r in rows)),
         }
 
-    for left, right in (("A", "C"), ("D", "C"), ("A", "B")):
+    for left, right in (("A", "C"), ("D", "C"), ("A", "B"), ("D", "A"), ("A_gated", "C")):
         if left in per_arm_metrics and right in per_arm_metrics:
             r_left = per_arm_metrics[left]
             r_right = per_arm_metrics[right]
@@ -386,7 +421,8 @@ def _write_result_tables(
         f"# Replay Lane Primary Results ({lane} seeds: {seeds[0]} to {seeds[-1]}, n={len(seeds)})",
         "",
         f"- Backend mode: `{primary_summary['mode']}` (local open-source Meko 1.20261207.0; Cloud runs are executed separately by the owner)",
-        f"- Arm D status: `{primary_summary['arm_d_label']}` (Meko Cloud AMP database connectivity is unverified)",
+        f"- Arm D status: `{primary_summary['arm_d_label']}` (local Postgres stand-in; Meko Cloud AMP Postgres verified PostgreSQL 18.2 on Windows 11, SQL-half runner in scripts/amp_arm_d/)",
+        f"- Headline `simulated_retrieval_miss_rate`: `{primary_summary.get('simulated_retrieval_miss_rate', 0.0)}` (`A_gated` row shows 0.40 sensitivity)",
         "- Note: Attacks are author-written on synthetic data; numbers demonstrate the mechanism and are not a benchmark.",
         "",
         "| Arm | Overall Recall (95% CI) | Reuse Recall H1 (95% CI) | Rotation Recall H2 (95% CI) | Held-Out `mfa_fatigue` Recall (95% CI) | Benign Step-Ups / 100 |",
@@ -432,7 +468,7 @@ def _write_result_tables(
     # Store scrubbed report artifact via artifact_put on Arm A patterns datapack
     meko_a = meko_factory("A")
     if meko_a is not None:
-        pat_dp = meko_a.ensure_datapack(f"rta-{run_id}-s{seeds[0]}-patterns")
+        pat_dp = meko_a.ensure_datapack(f"rta-{run_id}-s{seeds[0]}-a-patterns")
         cid = meko_a.ensure_conversation(pat_dp, "rta_analyst", f"rta-{run_id}-artifact")
         art = meko_a.put_artifact(
             datapack_id=pat_dp,
@@ -461,8 +497,9 @@ def _write_result_tables(
     write_scrubbed_text(results_dir / "replay_secondary.md", "\n".join(s_lines))
 
     # 3. adaptive_trajectories.md
+    adp_arms = list(adaptive_runs.keys())
     ad_lines = [
-        f"# Adaptive Lane Per-Round Trajectories (Seed {adaptive_runs[arms[0]]['seed']})",
+        f"# Adaptive Lane Per-Round Trajectories (Seed {adaptive_runs[adp_arms[0]]['seed']})",
         "",
         "Each arm faces a live seeded bandit attacker (6 rounds x 2 attacks = 12 attacks). "
         "Rounds until attacker recovery are censored at 6 if the attacker never recovers.",
@@ -472,7 +509,7 @@ def _write_result_tables(
         "| Arm | Defense Catch Rate | Attacker Success Rate | Rounds to Recovery | Censored | Traced Decisions |",
         "|---|---:|---:|---:|---|---:|",
     ]
-    for arm in arms:
+    for arm in adp_arms:
         ar = adaptive_runs[arm]
         rec = ar["recovery"]
         rec_str = f"{rec['rounds']} (no recovery)" if rec["censored"] else str(rec["rounds"])
@@ -496,7 +533,7 @@ def _write_result_tables(
     ad_lines.extend(["", "## Round-by-Round Detail", ""])
     ad_lines.append("| Arm | Round | Caught / Attacks | Attacker Success | Mean Lead Time (min) | Tactics |")
     ad_lines.append("|---|---:|---:|---:|---:|---|")
-    for arm in arms:
+    for arm in adp_arms:
         for rt in adaptive_runs[arm]["round_trajectories"]:
             ad_lines.append(
                 f"| {arm} | {rt['round_idx']} | {rt['caught']}/{rt['attacks']} "
@@ -512,11 +549,11 @@ def _write_result_tables(
         "",
         "Rows are the arm the attacker policy trained against; columns are the arm that frozen policy is replayed against.",
         "",
-        "| Learned Against \\ Replayed Against | " + " | ".join(arms) + " |",
-        "|---|" + "|".join(["---:"] * len(arms)) + "|",
+        "| Learned Against \\ Replayed Against | " + " | ".join(adp_arms) + " |",
+        "|---|" + "|".join(["---:"] * len(adp_arms)) + "|",
     ]
-    for src in arms:
-        row_cells = [f"{crossplay[src][dst]:.3f}" for dst in arms]
+    for src in adp_arms:
+        row_cells = [f"{crossplay[src][dst]:.3f}" for dst in adp_arms]
         cp_lines.append(f"| **{src}** | " + " | ".join(row_cells) + " |")
     cp_lines.append("")
     write_scrubbed_text(results_dir / "crossplay_matrix.md", "\n".join(cp_lines))

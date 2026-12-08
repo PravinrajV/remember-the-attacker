@@ -1,12 +1,15 @@
 <#
 .SYNOPSIS
-    Self-contained Windows 11 PowerShell runner for Arm D's Postgres side against Meko Cloud AMP Postgres.
+    Self-contained Windows 11 PowerShell runner for the SQL entity-store half of Arm D
+    against Meko Cloud AMP Postgres (PostgreSQL 18.2).
 
 .DESCRIPTION
-    Creates an isolated Python venv with pure-Python pg8000 (verified via SHA-256 hashes,
-    no C compiler required), runs Arm D's batched Postgres workload for the sealed seeds
-    (default 101..130), drops all temporary tables in a finally block, deletes local dsn.json
-    in a finally block if used, and writes a scrubbed JSON report containing no host/user/password.
+    Executes ONLY the SQL entity-store half of Arm D (no Meko behavioral memory),
+    measuring AMP Postgres connectivity, latency, query counts, and SQLite parity.
+    Selects the matching per-Python SHA-256 hashed requirements file (Python 3.10 to 3.13,
+    using pure-Python pg8000 1.31.2 with zero C compiler required), verifies Python version
+    BEFORE touching dsn.json, drops created tables in finally, and deletes local dsn.json
+    in finally if used.
 
 .EXAMPLE
     # 1. Dry run (counts exact planned SQL queries, sends nothing over network):
@@ -27,7 +30,8 @@ param(
     [string]$Seeds = "101..130",
     [string]$DsnFile = "",
     [string]$Out = "results\amp_arm_d_results.json",
-    [string]$SslMode = "require"
+    [string]$SslMode = "require",
+    [string]$PythonExe = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -35,21 +39,33 @@ $ErrorActionPreference = "Stop"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RepoRoot = Resolve-Path (Join-Path $ScriptDir "..\..")
 $VenvDir = Join-Path $ScriptDir ".venv-amp"
-$ReqFile = Join-Path $ScriptDir "requirements.txt"
 $RunnerPy = Join-Path $ScriptDir "amp_runner.py"
 
-# Locate Python 3 on Windows 11
+# Locate Python 3.10 to 3.13 BEFORE touching dsn.json
 $PythonCmd = $null
-if (Get-Command py -ErrorAction SilentlyContinue) {
+if ($PythonExe -ne "") {
+    $PythonCmd = @($PythonExe)
+} elseif (Get-Command py -ErrorAction SilentlyContinue) {
     $PythonCmd = @("py", "-3")
 } elseif (Get-Command python -ErrorAction SilentlyContinue) {
     $PythonCmd = @("python")
 } else {
-    throw "Python 3 was not found on PATH. Install Python 3.10 to 3.13 for Windows x64."
+    throw "Python 3.10 to 3.13 was not found on PATH. dsn.json was not touched."
+}
+
+if ($PythonCmd.Length -eq 2) {
+    $PyTag = (& $PythonCmd[0] $PythonCmd[1] -c "import sys; print(f'py{sys.version_info[0]}{sys.version_info[1]}')" ).Trim()
+} else {
+    $PyTag = (& $PythonCmd[0] -c "import sys; print(f'py{sys.version_info[0]}{sys.version_info[1]}')" ).Trim()
+}
+
+$ReqFile = Join-Path $ScriptDir "requirements\$PyTag.txt"
+if (-not (Test-Path $ReqFile)) {
+    throw "Unsupported Python version ($PyTag). Supported: Python 3.10 to 3.13 (x64). dsn.json was not touched."
 }
 
 if (-not (Test-Path $VenvDir)) {
-    Write-Host "Creating isolated venv at $VenvDir ..."
+    Write-Host "Creating isolated venv at $VenvDir ($PyTag) ..."
     if ($PythonCmd.Length -eq 2) {
         & $PythonCmd[0] $PythonCmd[1] -m venv $VenvDir
     } else {
@@ -61,7 +77,7 @@ if (-not (Test-Path $VenvDir)) {
 $VenvPython = Join-Path $VenvDir "Scripts\python.exe"
 $VenvPip = Join-Path $VenvDir "Scripts\pip.exe"
 
-Write-Host "Installing pure-Python pg8000 stack with --require-hashes ..."
+Write-Host "Installing pure-Python pg8000 1.31.2 stack ($PyTag) with --require-hashes ..."
 & $VenvPip install --quiet --require-hashes --only-binary=:all: -r $ReqFile
 if ($LASTEXITCODE -ne 0) { throw "pip install --require-hashes failed." }
 

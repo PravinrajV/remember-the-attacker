@@ -60,6 +60,9 @@ def test_amp_dry_run_counts_queries_with_zero_sqlite_mismatches(tmp_path: Path) 
     assert res["queries"]["by_type"]["insert"] > 0
     assert res["queries"]["by_type"]["select"] > 0
     assert res["tables_dropped_cleanly"] is True
+    assert res["thresholds"]["step_up"] == 3.8
+    assert res["thresholds"]["block"] == 4.6
+    assert "SQL entity-store half of Arm D ONLY" in res["arm_scope"]
 
     raw_text = out_file.read_text(encoding="utf-8")
     assert not EMAIL_RE.search(raw_text)
@@ -84,7 +87,7 @@ def test_dsn_json_deleted_in_finally_even_on_connection_error(tmp_path: Path) ->
         encoding="utf-8",
     )
     out_file = tmp_path / "amp_err.json"
-    with pytest.raises(Exception):  # noqa: B017
+    with pytest.raises(RuntimeError) as exc_info:
         run_amp_suite(
             seeds=[101],
             dry_run=False,
@@ -92,6 +95,10 @@ def test_dsn_json_deleted_in_finally_even_on_connection_error(tmp_path: Path) ->
             sslmode_override="disable",
             out_path=out_file,
         )
+    err_msg = str(exc_info.value)
+    assert "amp_user" not in err_msg, "DB username must never appear in failed connection error"
+    assert "secret_value_should_never_leak" not in err_msg
+    assert "127.0.0.1" not in err_msg
     assert not dsn_file.exists(), "dsn.json MUST be deleted in finally even on connection failure"
 
 

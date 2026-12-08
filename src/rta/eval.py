@@ -172,6 +172,8 @@ def run_replay_world(
     active_detectors: set[str] | None = None,
     upload_playbooks: bool = True,
     max_events: int | None = None,
+    simulated_retrieval_miss_rate: float = 0.0,
+    require_empty_datapacks: bool = True,
 ) -> ArmRunResult:
     """Replay a generated world through one arm with delayed Analyst confirmations."""
     step_up_th, block_th = thresholds if thresholds is not None else DEFAULT_THRESHOLDS[arm]
@@ -188,6 +190,8 @@ def run_replay_world(
         block_threshold=block_th,
         active_detectors=active_detectors,
         upload_playbooks=upload_playbooks,
+        simulated_retrieval_miss_rate=simulated_retrieval_miss_rate,
+        require_empty_datapacks=require_empty_datapacks,
     )
 
     events = world.events[:max_events] if max_events is not None else world.events
@@ -378,7 +382,7 @@ def run_adaptive_world(
                 family=family,
                 tactic=tactic,
                 start_min=start_min,
-                id_prefix=f"ev_adp_{seed}_r{r_idx}_{slot_idx}",
+                id_prefix=f"ev_{seed}_{90000 + r_idx * 100 + slot_idx * 20:05d}",
             )
             round_incidents.append(inc_gt)
             round_events.extend(inc_events)

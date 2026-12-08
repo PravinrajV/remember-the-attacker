@@ -10,4 +10,4 @@
 | `context_search` | 0 | 18 | 18 | 700 | 1000 | 1.8% |
 | `memory_add` | 20 | 159 | 179 | 7000 | 10000 | 1.8% |
 | `conversation_turn` | 0 | 0 | 0 | 700 | 1000 | 0.0% |
-| `datapack_create` | 2 | 3 | 5 | 7 | 10 | 50.0% |
+| `datapack_create` | 2 | 5 | 7 | 7 | 10 | 70.0% |
