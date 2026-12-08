@@ -1,0 +1,14 @@
+{
+  "run_id": "ci-local",
+  "mode": "local",
+  "dev_seeds": [1, 2],
+  "adaptive_seed": 1,
+  "n_customers": 300,
+  "target_events": 2000,
+  "confirmation_delay_events": 25,
+  "max_benign_stepup_per_100": 1.0,
+  "bootstrap_resamples": 2000,
+  "arms": ["A", "B", "C", "D"],
+  "playbooks_dir": "playbooks",
+  "results_dir": "results/ci"
+}

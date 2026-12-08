@@ -1,0 +1,18 @@
+{
+  "run_id": "dev-local",
+  "mode": "local",
+  "dev_seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  "rehearsal_seeds": [21, 22, 23, 24, 25],
+  "sealed_seeds": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130],
+  "adaptive_seed": 11,
+  "parity_seed": 12,
+  "parity_events": 1000,
+  "n_customers": 300,
+  "target_events": 2000,
+  "confirmation_delay_events": 25,
+  "max_benign_stepup_per_100": 1.0,
+  "bootstrap_resamples": 2000,
+  "arms": ["A", "B", "C", "D"],
+  "playbooks_dir": "playbooks",
+  "results_dir": "results"
+}
