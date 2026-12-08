@@ -30,8 +30,8 @@ Target runtime: **4:55** (strictly under 5:00). Recorded and uploaded by the own
 
 ## 1:30 to 2:30 | Replay Lane, Held-Out Family, and Confidence Intervals
 - **On screen:** Terminal running `make demo` (or showing `results/replay_primary.md` and `results/replay_secondary.md`, plus sealed `mfa_fatigue` results once run).
-- **Visual source:** `make demo` -> `results/replay_primary.md`, `results/replay_secondary.md` (and `results/sealed/replay_primary.md` once `freeze-v1` is run)
-- **Narration:** "We compare four arms on byte-identical paired replay streams: Arm A with shared Meko, Arm B with four isolated detector datapacks, Arm C with a SQLite exact-key table only, and Arm D combining Postgres entity joins with Meko behavioral memory. Every arm is calibrated to at most one benign step-up per 100 benign accounts, and our measured false-alarm rate is 0.00 across all four arms. On the sealed held-out `mfa_fatigue` family across seeds 101 to 130 after `freeze-v1`, shared Meko and hybrid D reach 1.000 recall vs 0.807 for isolated Meko and 0.000 for the SQLite table, and on rotated attacks A and D beat C by +0.907 and +0.911 with 95% whole-seed bootstrap CIs strictly above zero."
+- **Visual source:** `make demo` -> `results/replay_primary.md`, `results/replay_secondary.md`, and `results/sealed_summary.md` (`freeze-v2`)
+- **Narration:** "We compare four arms on byte-identical paired replay streams with arm-isolated datapacks: Arm A with shared Meko, Arm B with four isolated detector datapacks, Arm C with a SQLite exact-key table only, and Arm D combining Postgres entity joins with Meko behavioral memory. Every arm is calibrated to at most one benign step-up per 100 benign accounts, and our measured false-alarm rate is 0.00 across all four arms. On the sealed held-out `mfa_fatigue` family across seeds 101 to 130 on `freeze-v2`, shared Meko and hybrid D reach 1.000 recall vs 0.833 for isolated Meko and 0.000 for the SQLite table, and on rotated attacks A and D both beat C by +0.911 with 95% whole-seed bootstrap CIs strictly above zero."
 
 ---
 
@@ -52,7 +52,7 @@ Target runtime: **4:55** (strictly under 5:00). Recorded and uploaded by the own
 ## 3:50 to 4:40 | Honest H1, H2, Finding, and Limits
 - **On screen:** `results/replay_primary.md` (H1 reuse column and lead-time column in `results/replay_secondary.md`) and `results/kill_checks.md`.
 - **Visual source:** `results/replay_primary.md`, `results/replay_secondary.md`, `results/kill_checks.md`
-- **Narration:** "We also tested where Meko shouldn't be used alone. In our spike, exact account-ID recall@5 in semantic search was 0.596 locally and 0.45 on Cloud Free. On our sealed H1 reuse test across seeds 101 to 130, the SQLite table beats shared Meko on exact reuse (0.733 vs 0.722). That's our core finding: exact IDs belong in a SQL table, while behavioral patterns belong in Meko memory. Honest limits: attacks are synthetic and author-written, local and CI Arm D runs use a local Postgres stand-in with a separate Windows 11 runner for Meko Cloud AMP Postgres, and all explanations are deterministic templates with zero paid LLM calls."
+- **Narration:** "We also tested where Meko shouldn't be used alone. In our spike, exact account-ID recall@5 in semantic search was 0.596 locally and 0.45 on Cloud Free. On our sealed H1 reuse test across seeds 101 to 130 on `freeze-v2`, the SQLite table matches shared Meko on exact reuse (0.733 vs 0.733) without spending any Meko search quota. That's our core finding: exact IDs belong in a SQL table, while behavioral patterns belong in Meko memory. Honest limits: attacks are synthetic and author-written, local and CI Arm D runs use a local Postgres stand-in with a separate Windows 11 SQL-half runner for Meko Cloud AMP Postgres (`PostgreSQL 18.2`), and all explanations are deterministic templates with zero paid LLM calls."
 
 ---
 

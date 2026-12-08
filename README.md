@@ -100,41 +100,44 @@ PYTHONPATH=src:scripts python scripts/run_demo.py --config configs/dev.json --mo
 
 | Arm | Overall Recall (95% CI) | Reuse Recall H1 (95% CI) | Rotation Recall H2 (95% CI) | Held-Out `mfa_fatigue` Recall | Benign Step-Ups / 100 | Mean Lead Time (min) | Cross-Agent-Only Catches / World | Status |
 |---|---|---|---|---|---:|---:|---:|---|
-| **A (shared Meko)** | 0.925 [0.917, 0.942] | 0.700 [0.667, 0.767] | 1.000 [1.000, 1.000] | pending sealed run | 0.00 | 32.10 | 9.10 | measured (local) |
-| **B (isolated Meko)** | 0.208 [0.150, 0.275] | 0.133 [0.033, 0.233] | 0.233 [0.156, 0.311] | pending sealed run | 0.00 | 35.81 | 2.10 | measured (local) |
+| **A (shared Meko)** | 0.925 [0.917, 0.942] | 0.700 [0.667, 0.767] | 1.000 [1.000, 1.000] | pending sealed run | 0.00 | 33.93 | 9.10 | measured (local) |
+| **B (isolated Meko)** | 0.225 [0.158, 0.300] | 0.167 [0.033, 0.333] | 0.244 [0.178, 0.322] | pending sealed run | 0.00 | 34.47 | 2.20 | measured (local) |
 | **C (table only SQLite)** | 0.275 [0.225, 0.325] | 0.700 [0.667, 0.767] | 0.133 [0.078, 0.200] | pending sealed run | 0.00 | 48.73 | 1.30 | measured (local) |
-| **D (local Postgres stand-in)** | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | pending sealed run | 0.00 | 34.81 | 10.00 | measured (local Postgres stand-in) |
+| **D (local Postgres stand-in)** | 0.925 [0.917, 0.942] | 0.700 [0.667, 0.767] | 1.000 [1.000, 1.000] | pending sealed run | 0.00 | 34.87 | 9.10 | measured (local Postgres stand-in) |
+| **A (0.40 sim miss gate)** *(sensitivity)* | 0.925 [0.917, 0.942] | 0.700 [0.667, 0.767] | 1.000 [1.000, 1.000] | pending sealed run | 0.00 | 33.60 | 9.10 | measured (local) |
 
 **Paired whole-seed differences (2,000 bootstrap resamples, measured on dev seeds 1 to 10):**
-- **H1 (`A - C` on identifier reuse):** `0.000 [0.000, 0.000]` on recall, and Arm C achieves **48.73 min** lead time vs Arm A's **32.10 min** (exact SQL keys match A on reuse recall and catch earlier).
+- **H1 (`A - C` on identifier reuse):** `0.000 [0.000, 0.000]` on recall, and Arm C achieves **48.73 min** lead time vs Arm A's **33.93 min** (exact SQL keys match A on reuse recall and catch earlier).
 - **H2 (`A - C` and `D - C` on identifier rotation / behavior change):** **`+0.867 [0.800, 0.922]`** (95% CI strictly above 0).
-- **Shared vs isolated (`A - B` on rotation):** **`+0.767 [0.689, 0.844]`**.
-- **Primary sealed metric (`mfa_fatigue` recall on sealed seeds 101 to 130, tag `freeze-v1`, measured):** see Section 1b below and [`results/sealed_summary.md`](results/sealed_summary.md).
+- **Shared vs isolated (`A - B` on rotation):** **`+0.756 [0.678, 0.822]`**.
+- **Primary sealed metric (`mfa_fatigue` recall on sealed seeds 101 to 130, tag `freeze-v2`, measured):** see Section 1b below and [`results/sealed_summary.md`](results/sealed_summary.md).
 
-### 1b. Sealed Held-Out Replay Lane (`seeds 101..130`, `n=30`, tag `freeze-v1`, **measured**)
+### 1b. Sealed Held-Out Replay Lane (`seeds 101..130`, `n=30`, tag `freeze-v2`, **measured**)
 
-Executed once on a clean working tree after tagging `freeze-v1` (commit `1ad5132`, tag `ff9c52de`) with exact 938-byte `docs/heldout-family-spec.md` (`sha256: d28d4ad5652c1ba439c084f27170596bd4797e1ea7d6292d180316552693dd80`) against local open-source Meko `1.20261207.0` and local PostgreSQL 16 (zero post-freeze reruns or tuning; full tables in [`results/sealed_summary.md`](results/sealed_summary.md)):
+An initial sealed run on `freeze-v1` had contaminated Arm D numbers due to Arm A and Arm D sharing `rta-{run_id}-patterns` (preserved for audit transparency in [`results/sealed_run1_contaminated_D.md`](results/sealed_run1_contaminated_D.md)). Following Amendment 1 in [`docs/PREREG.md`](docs/PREREG.md) (arm-specific datapacks with fail-fast emptiness checks, explicit `simulated_retrieval_miss_rate=0.0` headline config, and opaque event IDs), `freeze-v2` (commit `f8c73f6`, tag `71eb1816`) was evaluated on sealed seeds `101..130` with exact 938-byte `docs/heldout-family-spec.md` (`sha256: d28d4ad5652c1ba439c084f27170596bd4797e1ea7d6292d180316552693dd80`) against fresh local open-source Meko `1.20261207.0` and local PostgreSQL 16 (evaluation code unchanged since `freeze-v2`; full tables in [`results/sealed_summary.md`](results/sealed_summary.md)):
 
 | Arm | Overall Recall (95% CI) | Reuse Recall H1 (95% CI) | Rotation Recall H2 (95% CI) | Held-Out `mfa_fatigue` Recall (95% CI) | Benign Step-Ups / 100 | Mean Lead Time (min) | Cross-Agent-Only Catches / World |
 |---|---|---|---|---|---:|---:|---:|
-| **A (shared Meko)** | 0.928 [0.917, 0.942] | 0.722 [0.678, 0.767] | 0.996 [0.989, 1.000] | 1.000 [1.000, 1.000] | 0.00 | 58.58 | 9.13 |
-| **B (isolated Meko)** | 0.514 [0.475, 0.553] | 0.256 [0.178, 0.333] | 0.600 [0.552, 0.644] | 0.807 [0.733, 0.873] | 0.00 | 64.00 | 5.40 |
+| **A (shared Meko)** | 0.933 [0.922, 0.944] | 0.733 [0.689, 0.778] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 0.00 | 60.01 | 9.20 |
+| **B (isolated Meko)** | 0.531 [0.492, 0.569] | 0.256 [0.189, 0.333] | 0.622 [0.574, 0.670] | 0.833 [0.780, 0.887] | 0.00 | 64.30 | 5.60 |
 | **C (table only SQLite)** | 0.250 [0.225, 0.275] | 0.733 [0.689, 0.778] | 0.089 [0.059, 0.118] | 0.000 [0.000, 0.000] | 0.00 | 54.89 | 1.00 |
-| **D (local Postgres stand-in)** | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 0.00 | 57.73 | 10.00 |
+| **D (local Postgres stand-in)** | 0.933 [0.922, 0.944] | 0.733 [0.689, 0.778] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 0.00 | 60.16 | 9.20 |
+| **A (0.40 sim miss gate)** *(sensitivity)* | 0.933 [0.922, 0.944] | 0.733 [0.689, 0.778] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 0.00 | 57.81 | 9.20 |
 
 **Sealed paired whole-seed differences (2,000 bootstrap resamples):**
-- **H1 (`A - C` on `identifier_reuse`):** `-0.011 [-0.033, 0.000]` (**PASS**: SQLite table slightly edges out shared Meko on exact reuse).
-- **H2 (`A - C` / `D - C` on rotation & behavior change):** `+0.907 [0.874, 0.937]` / `+0.911 [0.881, 0.941]` (**PASS**).
+- **H1 (`A - C` on `identifier_reuse`):** `0.000 [0.000, 0.000]` (**PASS (exact tie)**: SQLite table matches shared Meko on exact reuse).
+- **H2 (`A - C` / `D - C` on rotation & behavior change):** `+0.911 [0.881, 0.941]` / `+0.911 [0.881, 0.941]` (**PASS**).
 - **H2 primary (`A - C` / `D - C` on unseen `mfa_fatigue`):** `+1.000 [1.000, 1.000]` / `+1.000 [1.000, 1.000]` (**PASS**).
-- **Shared vs isolated (`A - B` on `mfa_fatigue`):** `+0.193 [0.127, 0.267]`.
+- **Shared vs isolated (`A - B` on `mfa_fatigue`):** `+0.167 [0.113, 0.220]`.
+- **Clean Arm D vs Arm A (`D - A`):** `0.000 [0.000, 0.000]` across all recall slices (D = A's behavioral pattern memory + SQL exact-key joins, giving a slight lead-time gain of `60.16` vs `60.01` min).
 - **Sealed adaptive lane (`seed=101`):** Arms A and D achieve `1.000` catch rate (attacker never recovers, 6 rounds censored); Arm B `0.417` and Arm C `0.250` (attacker recovers in 1 round).
 
 ### 2. Adaptive Lane and Frozen Cross-Play (`seed=11`, **measured**)
 
 Full tables in [`results/adaptive_trajectories.md`](results/adaptive_trajectories.md) and [`results/crossplay_matrix.md`](results/crossplay_matrix.md):
-- **Arm A (shared Meko)** & **Arm D (local Postgres stand-in)**: **1.000** defense catch rate; attacker **never recovered** (**6 rounds, censored = True**); **37** and **36** traced decisions respectively.
+- **Arm A (shared Meko)** & **Arm D (local Postgres stand-in)**: **1.000** defense catch rate; attacker **never recovered** (**6 rounds, censored = True**); **36** and **38** traced decisions respectively.
 - **Arm C (table only SQLite)**: **0.333** catch rate; attacker recovered in **1 round** by rotating identifiers after Round 0's block.
-- **Arm B (isolated Meko)**: **0.333** catch rate; attacker recovered in **1 round**.
+- **Arm B (isolated Meko)**: **0.250** catch rate; attacker recovered in **1 round**.
 - **Frozen cross-play**: The attacker policy learned against Arm C drives Arm C down to **0.250**, yet Arms A and D still catch **0.917** of that exact same policy.
 
 ### 3. Kill-Checks ([`results/kill_checks.md`](results/kill_checks.md))
@@ -144,14 +147,15 @@ Full tables in [`results/adaptive_trajectories.md`](results/adaptive_trajectorie
 
 ### 4. Meko Free Quotas and Cloud Budget Guard
 - Free lifetime quotas (**documented**, https://docs.mekodata.ai/reference/mcp-server/#usage-quotas): 1,000 `memory_search`, 1,000 `kb_search`, 1,000 `context_search`, 10,000 `memory_add`, 1,000 `conversation_turn`, 10 `datapack_create`, 100 MB KB, 5 MB per file.
-- Cloud dry-run projection (`make cloud-dry-run`, **measured dry-run**, [`results/cloud_usage.md`](results/cloud_usage.md)): **216 / 1,000** `memory_search` (21.6%, including 36 prior baseline), **179 / 10,000** `memory_add` (1.8%, including 20 baseline), **5 / 10** `datapack_create` (50.0%, including 2 baseline). Live Cloud call counts for `kb_search` and `conversation_turn` are **unverified** until the owner runs `make cloud-demo` (local measurements show ~37 traced turns per adaptive world).
+- Cloud dry-run projection (`make cloud-dry-run`, **measured dry-run**, [`results/cloud_usage.md`](results/cloud_usage.md)): **216 / 1,000** `memory_search` (21.6%, including 36 prior baseline), **179 / 10,000** `memory_add` (1.8%, including 20 baseline), **7 / 10** `datapack_create` (70.0%, including 2 baseline + 3 adaptive + 2 parity isolated runs). Live Cloud call counts are **unverified** until the owner runs `make cloud-demo`.
 
 ---
 
 ## Limits and Unverified Claims
 
 - **Synthetic author-written attacks:** Built to test the memory hypothesis cleanly; doesn't replace production fraud telemetry.
-- **Arm D Meko Cloud AMP Postgres:** Local and CI runs use a local PostgreSQL 16 service container labeled **D (local Postgres stand-in)**. On the owner's Windows 11 machine, Meko Cloud AMP Postgres was measured as `PostgreSQL 18.2 on x86_64-pc-linux-gnu` (`sslmode=require` connect 376 ms; `verify-full` fails without a Meko CA bundle; insert median 143 ms / p90 174 ms; indexed lookup median 120 ms / p90 161 ms over 200 lookups). Full Arm D AMP run is pending execution via `scripts/amp_arm_d/run.ps1`.
+- **Arm D Meko Cloud AMP Postgres:** Local and CI runs use a local PostgreSQL 16 service container labeled **D (local Postgres stand-in)**. On the owner's Windows 11 machine, Meko Cloud AMP Postgres was measured as `PostgreSQL 18.2 on x86_64-pc-linux-gnu` (`sslmode=require` connect 376 ms; `verify-full` fails without a Meko CA bundle; insert median 143 ms / p90 174 ms; indexed lookup median 120 ms / p90 161 ms over 200 lookups). `scripts/amp_arm_d/` runs **the SQL entity-store half of Arm D only** (measuring AMP `PostgreSQL 18.2` connectivity, latency, query counts, and SQLite parity; not full hybrid Arm D with Meko).
+- **Analyst `entities_used` asymmetry:** On delayed confirmation, the Analyst passes observed `entities_used` (IP, device, phone, payee) into the SQL `EntityStore` (`mark_confirmed_entities`) for Arms C and D, whereas Meko-only Arm A writes narrative behavioral patterns without an exact-key SQL table (intentional architectural split, documented in `METHODOLOGY.md`).
 - **Meko Cloud live runs and parity:** **unverified** in this build (Cloud API key never enters CI or the cloud build agent; owner runs `make cloud-demo`).
 - **No paid LLM calls:** All Analyst summaries and walkthroughs are deterministic templates (`ANALYST_LLM=off`).
 
@@ -174,8 +178,8 @@ Never commit `.env`, `dsn.json`, API keys, DSNs, or `results/meko_usage.json`.
    ```
 3. `src/rta/budget.py` enforces the 70% stop line before sending every call, never retries `free_tier_limit_reached`, and strips `datapack_owner_name` and `datapack_owner_email_id` from all outputs.
 
-### B. Arm D Postgres Side on Meko Cloud AMP (Windows 11 PowerShell)
-Pure-Python `pg8000` runner with SHA-256 hashed requirements (no C compiler required), TLS `sslmode=require`, batched multi-row inserts + single `UNION ALL` lookups (~4,069 queries across all 30 sealed seeds `101..130`, ~8.9 min at measured AMP latency), automatic table drop and `dsn.json` deletion in `finally:`:
+### B. SQL Entity-Store Half of Arm D on Meko Cloud AMP (`PostgreSQL 18.2`, Windows 11 PowerShell)
+Pure-Python `pg8000 1.31.2` runner with per-Python (3.10 to 3.13) SHA-256 hashed requirements (no C compiler required), TLS `sslmode=require`, batched multi-row inserts + single `UNION ALL` lookups, automatic table drop and `dsn.json` deletion in `finally:`. Exercises **the SQL entity-store half of Arm D only** (measuring AMP `PostgreSQL 18.2` connectivity, latency, query counts, and SQLite parity; no Meko behavioral memory):
 ```powershell
 # 1. Dry-run query count (zero network calls):
 .\scripts\amp_arm_d\run.ps1 -DryRun -Seeds 101..130
