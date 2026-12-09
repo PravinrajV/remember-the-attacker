@@ -14,6 +14,9 @@
 | D (local Postgres stand-in) | 1.000 [1.000, 1.000] | 0.989 [0.972, 1.000] | 0.928 [0.914, 0.942] | 0.00 |
 | A (shared Meko, 0.20 all-search miss) | 0.000 [0.000, 0.000] | 0.983 [0.967, 1.000] | 0.500 [0.486, 0.514] | 0.00 |
 | A (shared Meko, 0.40 all-search miss) | 0.000 [0.000, 0.000] | 0.933 [0.889, 0.972] | 0.475 [0.453, 0.497] | 0.00 |
+| A (equalized exact-ID weight `+3.5`) *(post-hoc weight sensitivity)* | 1.000 [1.000, 1.000] | 0.989 [0.972, 1.000] | 0.933 [0.922, 0.947] | 0.00 |
+
+**Interpretation under the frozen weights (F4):** The `1.000` vs `0.000` quiet-reuse split (`D - A = +1.000 [1.000, 1.000]`, `C - A = +1.000 [1.000, 1.000]`) holds **under the frozen weights** and comes directly from the frozen score constants in `src/rta/arms.py`: on a single-event `quiet_reuse` transfer (local score `1`), Arm A's Meko exact-ID signal hit adds `+2.0`, reaching `3.0 < 3.8` (`ALLOW`), whereas SQL confirmed-bad (`+3.5`) plus linked entity (`+1.0`) reaches `5.5` (`BLOCK`). Arm A therefore cannot cross the `3.8` step-up threshold on quiet-reuse events under the frozen weights regardless of retrieval quality. In the post-hoc weight-sensitivity row above, raising Arm A's Meko exact-ID signal boost from `+2.0` to `+3.5` (matching SQL's confirmed-bad weight) lifts Arm A's quiet-reuse recall from `0.000` to `1.000 [1.000, 1.000]` and overall recall to `0.933 [0.922, 0.947]` at `0.00` benign step-ups/100 on local Meko.
 
 ## 2. Paired Differences (Whole-Seed Bootstrap, 2,000 Resamples)
 

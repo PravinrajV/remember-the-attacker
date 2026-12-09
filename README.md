@@ -131,10 +131,12 @@ An initial sealed run on `freeze-v1` had contaminated Arm D numbers due to Arm A
 - **Shared vs isolated (`A - B` on `mfa_fatigue`):** `+0.167 [0.113, 0.220]`.
 - **Clean Arm D vs Arm A (`D - A`):** `0.000 [0.000, 0.000]` across all recall slices. On the `freeze-v2` arena, Arm D's SQL half adds **no recall** over Arm A; Meko behavioral pattern memory is the deciding signal in both arms (and the `60.16` vs `60.01` min lead-time CIs overlap almost completely).
 - **Sealed adaptive lane (`seed=101`):** Arms A and D achieve `1.000` catch rate (attacker never recovers, 6 rounds censored); Arm B `0.417` and Arm C `0.250` (attacker recovers in 1 round).
+- **Reproducibility note (F5):** These `freeze-v2` numbers reproduce **only from the `freeze-v2` git tag** (`f8c73f6`, tag `71eb1816`), because commit `0cc961f` (N6) added an RNG tie-break for same-minute timestamps in `src/rta/generator.py` that altered event order (seed 101 world hash `d12cc1764deae21c` at `freeze-v2` vs `7196fe972e73ece8` at HEAD).
+- **Post-hoc all-search miss sensitivity on seeds 101..130 (F6, measured at HEAD):** Dropping 20% or 40% of all Arm A Meko searches yields Overall Recall `0.925 [0.908, 0.942]` (`-0.008`) at 0.20 and `0.897 [0.875, 0.917]` (`-0.036 [-0.056, -0.019]`) at 0.40, Rotation Recall `0.989` (`-0.011`) and `0.963 [0.941, 0.985]` (`-0.037 [-0.059, -0.015]`), and Held-Out `mfa_fatigue` Recall `1.000` and `0.993 [0.980, 1.000]` at `0.00` benign step-ups/100 (full table in [`results/sealed_summary.md`](results/sealed_summary.md)).
 
 ### 1c. Secondary Pre-Registered Experiment: Quiet Reuse Slice (`seeds 201..230`, `n=30`, tag `freeze-v3`, **measured**)
 
-Designed and pre-registered in Amendment 2 of [`docs/PREREG.md`](docs/PREREG.md) *after* `freeze-v2` showed `D == A`, to test whether SQL exact-key joins add recall when an attacker reuses confirmed-bad infrastructure **without** emitting a multi-stage behavioral pattern (`quiet_reuse`, 5/world) alongside rotated attacks (5/world). Full table in [`results/quiet_reuse_summary.md`](results/quiet_reuse_summary.md):
+Designed and pre-registered in Amendment 2 of [`docs/PREREG.md`](docs/PREREG.md) *after* `freeze-v2` showed `D == A`, to test whether SQL exact-key joins add recall **under the frozen weights** when an attacker reuses confirmed-bad infrastructure **without** emitting a multi-stage behavioral pattern (`quiet_reuse`, 5/world) alongside rotated attacks (5/world). Full table in [`results/quiet_reuse_summary.md`](results/quiet_reuse_summary.md):
 
 | Arm | Quiet Reuse Recall (95% CI) | Rotation Recall (95% CI) | Overall Recall (95% CI) | Benign Step-Ups / 100 |
 |---|---|---|---|---:|
@@ -144,9 +146,10 @@ Designed and pre-registered in Amendment 2 of [`docs/PREREG.md`](docs/PREREG.md)
 | **D (local Postgres stand-in)** | 1.000 [1.000, 1.000] | 0.989 [0.972, 1.000] | 0.928 [0.914, 0.942] | 0.00 |
 | **A (0.20 all-search miss)** *(sensitivity)* | 0.000 [0.000, 0.000] | 0.983 [0.967, 1.000] | 0.500 [0.486, 0.514] | 0.00 |
 | **A (0.40 all-search miss)** *(sensitivity)* | 0.000 [0.000, 0.000] | 0.933 [0.889, 0.972] | 0.475 [0.453, 0.497] | 0.00 |
+| **A (equalized exact-ID weight `+3.5`)** *(post-hoc weight sensitivity)* | 1.000 [1.000, 1.000] | 0.989 [0.972, 1.000] | 0.933 [0.922, 0.947] | 0.00 |
 
-- **H3a (Quiet Reuse):** **PASS** (`D - A = +1.000 [1.000, 1.000]`, `C - A = +1.000 [1.000, 1.000]`).
-- **H3b (Hybrid Advantage on Mixed Stream):** **PASS** (`D - A = +0.417 [0.406, 0.428]`, `D - C = +0.375 [0.347, 0.400]`).
+- **H3a (Quiet Reuse, under the frozen weights):** **PASS** (`D - A = +1.000 [1.000, 1.000]`, `C - A = +1.000 [1.000, 1.000]`). Note (F4): this `1.000` vs `0.000` split comes from the frozen score constants (Arm A's Meko exact-ID hit adds `+2.0` to local score `1` = `3.0 < 3.8` threshold, whereas SQL confirmed-bad `+3.5` + linked `+1.0` = `5.5`). Raising Arm A's exact-ID boost to `+3.5` in the post-hoc sensitivity row lifts Arm A quiet-reuse recall to `1.000 [1.000, 1.000]` and overall recall to `0.933 [0.922, 0.947]` at `0.00` benign step-ups/100 on local Meko.
+- **H3b (Hybrid Advantage on Mixed Stream, under the frozen weights):** **PASS** (`D - A = +0.417 [0.406, 0.428]`, `D - C = +0.375 [0.347, 0.400]`).
 - **All-search miss stress (N5):** Dropping 40% of all Arm A Meko searches measurably reduces Arm A rotation recall by `-0.056 [-0.094, -0.017]` (`0.989 -> 0.933`).
 
 ### 2. Adaptive Lane and Frozen Cross-Play (`seed=11`, **measured**)
@@ -164,7 +167,7 @@ Full tables in [`results/adaptive_trajectories.md`](results/adaptive_trajectorie
 
 ### 4. Meko Free Quotas and Cloud Budget Guard
 - Free lifetime quotas (**documented**, https://docs.mekodata.ai/reference/mcp-server/#usage-quotas): 1,000 `memory_search`, 1,000 `kb_search`, 1,000 `context_search`, 10,000 `memory_add`, 1,000 `conversation_turn`, 10 `datapack_create`, 100 MB KB, 5 MB per file.
-- Cloud dry-run projection (`make cloud-dry-run`, **measured dry-run**, parity-only default `cloud_lanes: ["parity"]`, [`results/cloud_usage.md`](results/cloud_usage.md)): **94 / 1,000** `memory_search` (`36` baseline + `58` session = 9.4%), **70 / 10,000** `memory_add` (0.7%), **13 / 1,000** `kb_search` (1.3%), **20 / 1,000** `conversation_turn` (2.0%), **6 / 1,000** `context_search` (0.6%), **4 / 10** `datapack_create` (`2` baseline + `2` new <= `5` total cap; `conversation_create=11`). Full `["adaptive", "parity"]` mode is refused automatically because `2 + 5 = 7 > 5`. Live Cloud call counts are **unverified** until the owner runs `make cloud-demo`.
+- Cloud dry-run projection (`make cloud-dry-run`, **measured dry-run**, parity-only default `run_id: "cloud-v2"`, `cloud_lanes: ["parity"]`, [`results/cloud_usage.md`](results/cloud_usage.md)): **103 / 1,000** `memory_search` (`45` baseline + `58` session = 10.3%, well below `<= 250`), **80 / 10,000** `memory_add` (0.8%), **14 / 1,000** `kb_search` (1.4%), **22 / 1,000** `conversation_turn` (2.2%, including +1 live preflight turn), **7 / 1,000** `context_search` (0.7%), **6 / 10** `datapack_create` (`4` baseline + `2` new <= `6` total hard cap; `conversation_create=12`). Live runs verify the live Cloud datapack count via `GET /api/v1/datapacks` against `baseline_usage.datapack_create` before creating any datapacks, and run a 1-event Cloud preflight turn before starting the replay. Live Cloud call counts are **unverified** until the owner runs `make cloud-demo`.
 
 ---
 
@@ -183,7 +186,7 @@ Full tables in [`results/adaptive_trajectories.md`](results/adaptive_trajectorie
 Never commit `.env`, `dsn.json`, API keys, DSNs, or `results/meko_usage.json`.
 
 ### A. Meko Cloud Parity Run (`make cloud-demo`)
-1. Inspect the dry-run budget projection (zero network calls; verifies `< 250` `memory_search` and `< 5` new datapacks):
+1. Inspect the dry-run budget projection (zero network calls; verifies `<= 250` `memory_search` and `<= 6` total datapacks for `run_id=cloud-v2`):
    ```bash
    make cloud-dry-run
    ```
