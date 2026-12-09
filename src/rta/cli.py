@@ -215,12 +215,12 @@ def run_cloud_workflow(
                     "detector": d.detector,
                     "action": d.action,
                     "score": round(d.composite_score, 4),
-                    "local_score": round(d.local_score, 4),
-                    "composite_score": round(d.composite_score, 4),
-                    "sql_boost": round(d.sql_boost, 4),
-                    "signal_boost": round(d.signal_boost, 4),
-                    "pattern_boost": round(d.pattern_boost, 4),
-                    "kb_boost": round(d.kb_boost, 4),
+                    "local_score": round(float(d.local_score), 4),
+                    "composite_score": round(float(d.composite_score), 4),
+                    "entity_boost": round(float(d.entity_boost), 4),
+                    "signal_boost": round(float(d.signal_boost), 4),
+                    "pattern_boost": round(float(d.pattern_boost), 4),
+                    "has_playbook_hit": bool(d.playbook_hit),
                 }
                 for d in parity_res.decisions
             ],
