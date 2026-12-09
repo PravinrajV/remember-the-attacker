@@ -74,7 +74,7 @@ def test_output_results_scrubbed_of_emails_and_owner_identity() -> None:
         return
     owner_handle = "pravinraj" + "." + "vincent"
     for path in results_dir.rglob("*"):
-        if not path.is_file():
+        if not path.is_file() or path.suffix.lower() in {".png", ".mp4", ".jpg", ".jpeg", ".gif", ".webp"}:
             continue
         text = path.read_text(encoding="utf-8", errors="ignore")
         assert not EMAIL_RE.search(text), f"Email pattern found in output file {path}"

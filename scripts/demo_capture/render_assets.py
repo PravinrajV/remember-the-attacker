@@ -349,9 +349,9 @@ def _draw_replay_frame(step: int, trace: dict[str, Any]) -> tuple[Any, _SlideLay
     _header(
         checker,
         ax,
-        "03 / Adaptive & Frozen Cross-Play Trace (Sealed Seed 101)",
+        "03 / Adaptive & Frozen Cross-Play Trace (One Recorded Run, Seed 101)",
         "Shared Meko Catches Rotated Transfers After SQLite Misses",
-        "Real local seed 101 decision trace from results/adaptive_seed101_trace.json (local Meko 1.20261207.0)",
+        "One recorded run, seed 101 (local Meko 1.20261207.0) | Drawn from results/adaptive_seed101_trace.json",
     )
 
     c_hit = trace["sample_arm_c_sql_hit"]

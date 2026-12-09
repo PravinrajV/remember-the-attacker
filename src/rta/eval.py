@@ -302,6 +302,7 @@ def run_adaptive_world(
     attacker_reads_enabled: bool = True,
     frozen_policy: BanditPolicySnapshot | None = None,
     upload_playbooks: bool = True,
+    return_decisions: bool = False,
 ) -> dict[str, Any]:
     """Run one 6-round adaptive lane world where the bandit Attacker reacts to blocks."""
     customers, infra, bg_events, _ = generate_background_stream(
@@ -348,6 +349,7 @@ def run_adaptive_world(
         bg_by_round[int(ev["round_idx"])].append(ev)
 
     all_decisions: list[DecisionRecord] = []
+    all_events: list[dict[str, Any]] = []
     round_trajectories: list[dict[str, Any]] = []
     tactic_sequence: list[str] = []
 
@@ -407,6 +409,8 @@ def run_adaptive_world(
             inc["transfer_event_id"] = id_remap[inc["transfer_event_id"]]
         round_decisions: list[DecisionRecord] = []
         for ev in round_events:
+            if return_decisions:
+                all_events.append(ev)
             round_decisions.extend(defense.process_event(ev))
         all_decisions.extend(round_decisions)
 
@@ -455,7 +459,7 @@ def run_adaptive_world(
 
     total_caught = sum(rt["caught"] for rt in round_trajectories)
     total_attacks = sum(rt["attacks"] for rt in round_trajectories)
-    return {
+    out = {
         "arm": arm,
         "arm_label": ARM_LABELS[arm],
         "seed": seed,
@@ -471,6 +475,10 @@ def run_adaptive_world(
         "selflearning_status": final_res.selflearning_status,
         "artifact_meta": final_res.artifact_meta,
     }
+    if return_decisions:
+        out["decisions"] = all_decisions
+        out["events"] = all_events
+    return out
 
 
 def compute_tactic_divergence(seq_a: list[str], seq_b: list[str]) -> float:

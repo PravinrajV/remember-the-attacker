@@ -2,7 +2,7 @@ PYTHON ?= $(shell if [ -x .venv/bin/python ]; then echo .venv/bin/python; else e
 RUFF ?= $(shell if [ -x .venv/bin/ruff ]; then echo .venv/bin/ruff; else echo ruff; fi)
 PYTEST ?= $(shell if [ -x .venv/bin/pytest ]; then echo .venv/bin/pytest; else echo pytest; fi)
 
-.PHONY: install lint test demo cloud-dry-run cloud-demo
+.PHONY: install lint test demo seed101-trace cloud-dry-run cloud-demo
 
 install:
 	$(PYTHON) -m pip install -r requirements.txt
@@ -15,6 +15,9 @@ test:
 
 demo:
 	PYTHONPATH=src $(PYTHON) scripts/run_demo.py --config configs/dev.json
+
+seed101-trace:
+	PYTHONPATH=src:. $(PYTHON) scripts/make_seed101_trace.py --mode local
 
 cloud-dry-run:
 	PYTHONPATH=src $(PYTHON) -m rta.cli cloud-dry-run --config configs/cloud_demo.json
