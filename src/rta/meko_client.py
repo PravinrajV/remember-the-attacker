@@ -67,6 +67,32 @@ class MekoClient(ABC):
     def list_memories_rest(self, datapack_id: str, page_size: int = 100) -> dict[str, Any]:
         """Confirm stored memories via REST without consuming search quota."""
 
+    def list_datapacks_rest(self) -> list[dict[str, Any]]:
+        """List live datapacks via REST (unmetered) to verify baseline datapack count."""
+        return []
+
+    def run_preflight_turn(self) -> dict[str, Any]:
+        """Send one throwaway conversation_add_message turn to verify Cloud schema before replay."""
+        cid = self.call_tool(
+            "conversation_create",
+            {"agent_id": "rta_preflight", "title": "rta-cloud-preflight"},
+        )
+        conv_id = str(cid.get("id") or cid.get("conversation_id"))
+        return self.call_tool(
+            "conversation_add_message",
+            {
+                "conversation_id": conv_id,
+                "agent_id": "rta_preflight",
+                "input": "Preflight connectivity and schema check.",
+                "output": "PREFLIGHT_OK",
+                "reasoning": "Verify conversation_add_message schema before creating replay datapacks.",
+                "plan": [
+                    "Validate conversation_add_message payload types.",
+                    "Proceed to replay only if this preflight succeeds.",
+                ],
+            },
+        )
+
     def assert_datapack_empty(self, datapack_id: str, name: str = "") -> None:
         """Fail fast if a datapack already holds memories at run start (prevents cross-arm leakage)."""
         if self.budget.dry_run:
@@ -231,7 +257,7 @@ class MekoClient(ABC):
         input_text: str,
         output_text: str,
         reasoning: str,
-        plan: str,
+        plan: list[str] | None = None,
         metadata: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         args: dict[str, Any] = {
@@ -241,8 +267,9 @@ class MekoClient(ABC):
             "input": input_text,
             "output": output_text,
             "reasoning": reasoning,
-            "plan": plan,
         }
+        if plan is not None:
+            args["plan"] = plan
         if metadata:
             args["metadata"] = json.dumps(metadata, sort_keys=True)
         return self.call_tool("conversation_add_message", args)
@@ -530,6 +557,97 @@ class HttpMekoClient(MekoClient):
         except requests.RequestException as exc:
             raise MekoClientError(f"REST GET /memories failed: {redact_secrets(str(exc))}") from None
 
+    def list_datapacks_rest(self) -> list[dict[str, Any]]:
+        if self.budget.dry_run:
+            return []
+        headers = {"User-Agent": USER_AGENT}
+        if self._token:
+            headers["Authorization"] = f"Bearer {self._token}"
+        try:
+            resp = self._session.get(
+                f"{self.rest_url}/datapacks",
+                headers=headers,
+                timeout=self.timeout_s,
+            )
+            resp.raise_for_status()
+            payload = scrub_data(resp.json())
+            if isinstance(payload, list):
+                return payload
+            if isinstance(payload, dict):
+                data = payload.get("data", payload)
+                if isinstance(data, list):
+                    return data
+                if isinstance(data, dict):
+                    for key in ("items", "datapacks"):
+                        if isinstance(data.get(key), list):
+                            return list(data[key])
+            return []
+        except requests.RequestException as exc:
+            raise MekoClientError(f"REST GET /datapacks failed: {redact_secrets(str(exc))}") from None
+
+
+_SCHEMA_CACHE: dict[str, Any] | None = None
+
+
+def _load_tool_schemas() -> dict[str, Any]:
+    global _SCHEMA_CACHE
+    if _SCHEMA_CACHE is None:
+        schema_path = Path(__file__).resolve().parents[2] / "configs" / "meko_tool_schemas.json"
+        if schema_path.is_file():
+            _SCHEMA_CACHE = json.loads(schema_path.read_text(encoding="utf-8")).get("tools", {})
+        else:
+            _SCHEMA_CACHE = {}
+    return _SCHEMA_CACHE
+
+
+def _value_matches_json_type(value: Any, schema: dict[str, Any]) -> bool:
+    if "anyOf" in schema:
+        return any(_value_matches_json_type(value, sub) for sub in schema["anyOf"])
+    t = schema.get("type")
+    if t == "null":
+        return value is None
+    if t == "string":
+        return isinstance(value, str)
+    if t == "integer":
+        return isinstance(value, int) and not isinstance(value, bool)
+    if t == "boolean":
+        return isinstance(value, bool)
+    if t == "array":
+        if not isinstance(value, list):
+            return False
+        item_schema = schema.get("items")
+        if isinstance(item_schema, dict):
+            return all(_value_matches_json_type(item, item_schema) for item in value)
+        return True
+    if t == "object":
+        return isinstance(value, dict)
+    return True
+
+
+def validate_tool_arguments(tool_name: str, arguments: dict[str, Any]) -> None:
+    """Validate MCP tool arguments against configs/meko_tool_schemas.json."""
+    schemas = _load_tool_schemas()
+    schema = schemas.get(tool_name)
+    if not schema:
+        return
+    required = schema.get("required", [])
+    for req_key in required:
+        if req_key not in arguments or arguments[req_key] is None:
+            raise MekoClientError(
+                f"Schema validation error on {tool_name}: missing required field {req_key!r}"
+            )
+    props = schema.get("properties", {})
+    for key, val in arguments.items():
+        if key not in props:
+            raise MekoClientError(
+                f"Schema validation error on {tool_name}: unexpected argument {key!r}"
+            )
+        if not _value_matches_json_type(val, props[key]):
+            raise MekoClientError(
+                f"Schema validation error on {tool_name}.{key}: invalid type {type(val).__name__} "
+                f"for schema {props[key]}"
+            )
+
 
 @dataclass
 class _FakeMemoryRecord:
@@ -602,6 +720,7 @@ class RecordingFakeMekoClient(MekoClient):
         return round(base, 4)
 
     def call_tool(self, name: str, arguments: dict[str, Any]) -> Any:
+        validate_tool_arguments(name, arguments)
         self.budget.check_and_record(name, amount=1)
         self.calls.append({"tool": name, "arguments": json.loads(json.dumps(arguments))})
         if self.fail_on_quota_at is not None and len(self.calls) >= self.fail_on_quota_at:

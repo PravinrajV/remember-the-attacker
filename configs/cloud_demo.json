@@ -1,8 +1,8 @@
 {
-  "run_id": "cloud-v1",
+  "run_id": "cloud-v2",
   "mode": "cloud",
   "cloud_lanes": ["parity"],
-  "max_total_datapacks": 5,
+  "max_total_datapacks": 6,
   "adaptive_seed": 11,
   "parity_seed": 12,
   "parity_events": 1000,
@@ -12,12 +12,12 @@
   "max_benign_stepup_per_100": 1.0,
   "budget_file": "results/meko_usage.json",
   "baseline_usage": {
-    "memory_search": 36,
-    "memory_add": 20,
-    "kb_search": 0,
-    "context_search": 0,
-    "conversation_turn": 0,
-    "datapack_create": 2
+    "memory_search": 45,
+    "memory_add": 30,
+    "kb_search": 1,
+    "context_search": 1,
+    "conversation_turn": 1,
+    "datapack_create": 4
   },
   "stop_ratio": 0.70,
   "arms": ["A"],

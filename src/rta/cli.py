@@ -58,12 +58,16 @@ def run_cloud_workflow(
     config_path: Path,
     dry_run: bool,
     cloud_lanes_override: list[str] | None = None,
+    run_id_override: str | None = None,
+    max_total_datapacks_override: int | None = None,
 ) -> dict[str, Any]:
     """Run Cloud dry-run (no network calls) or live Cloud demo (requires RTA_ALLOW_CLOUD=1).
 
-    Default Cloud mode is parity-only (`cloud_lanes: ["parity"]`) so total lifetime
-    datapacks remain within `max_total_datapacks` (default 5: 2 baseline + 2 new = 4).
-    Full `["adaptive", "parity"]` mode is refused if baseline + new > max_total_datapacks.
+    Default Cloud mode is parity-only (`cloud_lanes: ["parity"]`) with `run_id` and
+    `max_total_datapacks` configurable per run. Before a live run:
+    1. Prints dry-run projection and enforces memory_search <= 250 and total datapacks <= cap.
+    2. Verifies live GET /api/v1/datapacks count matches baseline datapack_create (aborts on mismatch).
+    3. Sends one throwaway conversation_add_message preflight turn (aborts replay on any error).
     """
     cfg_json = json.loads(config_path.read_text(encoding="utf-8"))
     budget_file = Path(cfg_json.get("budget_file", "results/meko_usage.json"))
@@ -76,7 +80,12 @@ def run_cloud_workflow(
         if cloud_lanes_override is not None
         else [str(x) for x in cfg_json.get("cloud_lanes", ["parity"])]
     )
-    max_total_datapacks = int(cfg_json.get("max_total_datapacks", 5))
+    run_id = run_id_override if run_id_override is not None else str(cfg_json.get("run_id", "cloud-v2"))
+    max_total_datapacks = (
+        int(max_total_datapacks_override)
+        if max_total_datapacks_override is not None
+        else int(cfg_json.get("max_total_datapacks", 6))
+    )
     valid_lanes = {"adaptive", "parity"}
     if not cloud_lanes or any(lane not in valid_lanes for lane in cloud_lanes):
         raise ValueError(f"Invalid cloud_lanes {cloud_lanes!r}; expected subset of ['adaptive', 'parity'].")
@@ -85,13 +94,17 @@ def run_cloud_workflow(
     if not dry_run:
         # Always run and print the dry-run budget projection BEFORE sending any live Cloud call.
         projection = run_cloud_workflow(
-            config_path, dry_run=True, cloud_lanes_override=cloud_lanes
+            config_path,
+            dry_run=True,
+            cloud_lanes_override=cloud_lanes,
+            run_id_override=run_id,
+            max_total_datapacks_override=max_total_datapacks,
         )
         proj_totals = projection["usage"]["totals"]
         print(projection["usage_markdown"])
-        if proj_totals.get("memory_search", 0) >= 250:
+        if proj_totals.get("memory_search", 0) > 250:
             raise RuntimeError(
-                f"Projected memory_search total ({proj_totals['memory_search']}) is not under 250."
+                f"Projected memory_search total ({proj_totals['memory_search']}) exceeds 250."
             )
         if proj_totals.get("datapack_create", 0) > max_total_datapacks:
             raise BudgetExceededError(
@@ -109,8 +122,8 @@ def run_cloud_workflow(
         counter_path=None if dry_run else budget_file,
         enforced=True,
     )
-    # Use RecordingFakeMekoClient for dry_run so kb_search, conversation_turn, and
-    # conversation_create are exercised and projected realistically with zero network calls.
+    # Use RecordingFakeMekoClient for dry_run so schema validation, preflight, kb_search,
+    # conversation_turn, and conversation_create are exercised with zero network calls.
     if dry_run:
         fake_dry_client = RecordingFakeMekoClient(budget=guard)
 
@@ -120,7 +133,26 @@ def run_cloud_workflow(
         meko_factory = _build_meko_factory("cloud", guard, dry_run=False)
     store_factory = make_entity_store_factory(runtime.pg_dsn)
 
-    run_id = str(cfg_json.get("run_id", "cloud-v1"))
+    preflight_client = meko_factory("A")
+    assert preflight_client is not None
+    if not dry_run:
+        # F3: Verify live datapack count matches baseline before creating any new datapacks.
+        live_dps = preflight_client.list_datapacks_rest()
+        live_dp_count = len(live_dps)
+        expected_dp_baseline = int(guard.baseline.get("datapack_create", 0))
+        print(
+            f"Live Cloud datapack count: {live_dp_count} "
+            f"(baseline expects {expected_dp_baseline}, cap {max_total_datapacks})"
+        )
+        if live_dp_count != expected_dp_baseline:
+            raise RuntimeError(
+                f"Refusing Cloud run: live datapack count ({live_dp_count}) disagrees with "
+                f"baseline datapack_create ({expected_dp_baseline}). Update baseline_usage "
+                "or investigate before spending lifetime datapack quota."
+            )
+    # F2: One-event Cloud preflight runs BEFORE creating replay datapacks or starting replay.
+    preflight_client.run_preflight_turn()
+
     adaptive_seed = int(cfg_json.get("adaptive_seed", 11))
     parity_seed = int(cfg_json.get("parity_seed", 12))
     parity_events = int(cfg_json.get("parity_events", 1000))
@@ -614,20 +646,34 @@ def main() -> None:
 
     p_dry = sub.add_parser("cloud-dry-run", help="Count planned Cloud Meko calls without sending")
     p_dry.add_argument("--config", type=Path, default=Path("configs/cloud_demo.json"))
+    p_dry.add_argument("--run-id", default=None)
+    p_dry.add_argument("--max-total-datapacks", type=int, default=None)
 
     p_cloud = sub.add_parser("cloud-demo", help="Run live Meko Cloud demo (requires RTA_ALLOW_CLOUD=1)")
     p_cloud.add_argument("--config", type=Path, default=Path("configs/cloud_demo.json"))
+    p_cloud.add_argument("--run-id", default=None)
+    p_cloud.add_argument("--max-total-datapacks", type=int, default=None)
 
     args = parser.parse_args()
     if args.command == "eval":
         out = run_evaluation_suite(args.config, mode=args.mode, lane_label=args.lane)
         print(json.dumps(out["primary_summary"]["arms"], indent=2))
     elif args.command == "cloud-dry-run":
-        out = run_cloud_workflow(args.config, dry_run=True)
+        out = run_cloud_workflow(
+            args.config,
+            dry_run=True,
+            run_id_override=args.run_id,
+            max_total_datapacks_override=args.max_total_datapacks,
+        )
         print(out["usage_markdown"])
         print(json.dumps(out["usage"]["totals"], indent=2))
     elif args.command == "cloud-demo":
-        out = run_cloud_workflow(args.config, dry_run=False)
+        out = run_cloud_workflow(
+            args.config,
+            dry_run=False,
+            run_id_override=args.run_id,
+            max_total_datapacks_override=args.max_total_datapacks,
+        )
         print(out["usage_markdown"])
         print(json.dumps({"totals": out["usage"]["totals"], "parity_report": out["parity_report"]}, indent=2))
 

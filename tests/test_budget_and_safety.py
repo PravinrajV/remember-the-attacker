@@ -154,3 +154,75 @@ def test_cloud_parity_only_projection_and_total_datapack_cap(tmp_path: Path) -> 
     # Full adaptive + parity mode (2 baseline + 5 new = 7 > 5) must refuse to run live
     with pytest.raises(BudgetExceededError, match="max_total_datapacks"):
         run_cloud_workflow(cfg_path, dry_run=False, cloud_lanes_override=["adaptive", "parity"])
+
+
+def test_fake_client_rejects_string_plan_via_schema_snapshot() -> None:
+    from rta.meko_client import MekoClientError, RecordingFakeMekoClient
+
+    client = RecordingFakeMekoClient(budget=BudgetGuard(enforced=False))
+    conv = client.call_tool("conversation_create", {"agent_id": "rta_test", "title": "schema-test"})
+    cid = str(conv["id"])
+
+    # A plain string plan (the bug that crashed live Cloud) must be rejected immediately.
+    with pytest.raises(MekoClientError, match="conversation_add_message.plan"):
+        client.call_tool(
+            "conversation_add_message",
+            {
+                "conversation_id": cid,
+                "input": "evt",
+                "output": "BLOCK",
+                "plan": "Apply BLOCK policy.",
+            },
+        )
+
+    # A list[str] plan and preflight turn must succeed.
+    res = client.run_preflight_turn()
+    assert res["status"] == "accepted"
+
+
+def test_live_cloud_refuses_when_live_datapack_count_disagrees_with_baseline(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import json  # noqa: PLC0415
+
+    from rta import cli
+    from rta.meko_client import RecordingFakeMekoClient
+
+    budget_file = tmp_path / "meko_usage.json"
+    budget_file.write_text('{"totals": {}}\n', encoding="utf-8")
+    cfg_path = tmp_path / "cloud_v2.json"
+    cfg_path.write_text(
+        json.dumps(
+            {
+                "run_id": "cloud-v2",
+                "cloud_lanes": ["parity"],
+                "max_total_datapacks": 6,
+                "parity_seed": 12,
+                "parity_events": 1000,
+                "n_customers": 300,
+                "target_events": 2000,
+                "budget_file": str(budget_file),
+                "baseline_usage": {"memory_search": 45, "memory_add": 30, "datapack_create": 4},
+                "stop_ratio": 0.70,
+                "results_dir": str(tmp_path / "results"),
+                "playbooks_dir": "playbooks",
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    class _MismatchFake(RecordingFakeMekoClient):
+        def list_datapacks_rest(self) -> list[dict[str, object]]:
+            # Returns 5 live datapacks when baseline expects 4 -> must refuse!
+            return [{"datapack_id": f"dp_{i}"} for i in range(5)]
+
+    monkeypatch.setenv("RTA_ALLOW_CLOUD", "1")
+    monkeypatch.setenv("RTA_MEKO_API_KEY", "test_key_for_unit")
+    monkeypatch.setattr(
+        cli,
+        "_build_meko_factory",
+        lambda _mode, guard, dry_run=False: (lambda _arm: _MismatchFake(budget=guard)),
+    )
+
+    with pytest.raises(RuntimeError, match="disagrees with baseline"):
+        cli.run_cloud_workflow(cfg_path, dry_run=False)

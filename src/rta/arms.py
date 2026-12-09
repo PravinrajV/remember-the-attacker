@@ -434,7 +434,10 @@ class DefenseArm:
                         input_text=f"Event {event['event_id']} ({etype}) on {acct}",
                         output_text=f"{action} (score={composite:.2f})",
                         reasoning=rec.explanation,
-                        plan=f"Apply {action} policy and retain entity/memory trace.",
+                        plan=[
+                            f"Apply {action} policy on {acct}.",
+                            "Retain entity and behavioral memory trace for delayed Analyst review.",
+                        ],
                         metadata={"event_id": event["event_id"], "action": action, "arm": self.arm},
                     )
                     rec.traced = True
