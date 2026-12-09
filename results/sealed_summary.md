@@ -81,3 +81,8 @@ Executed post-hoc at HEAD (after N5 changed `simulated_retrieval_miss_rate` to d
 Paired whole-seed bootstrap differences vs HEAD `A (0.00 miss)` (2,000 resamples):
 - `A_020 - A_000`: Overall `-0.008 [-0.017, 0.000]`, Rotation `-0.011 [-0.022, 0.000]`, Held-out `mfa_fatigue` `0.000 [0.000, 0.000]`.
 - `A_040 - A_000`: Overall `-0.036 [-0.056, -0.019]`, Rotation `-0.037 [-0.059, -0.015]`, Held-out `mfa_fatigue` `-0.007 [-0.020, 0.000]`.
+- Raw summary JSON: `results/sealed_miss_sensitivity.json`.
+- **Reproduce command:**
+  ```bash
+  PYTHONPATH=src:. python scripts/run_posthoc_sensitivity.py --suite sealed-miss --mode local --rates 0.0,0.20,0.40 --output results/sealed_miss_sensitivity.json
+  ```

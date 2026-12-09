@@ -1,5 +1,5 @@
 {
-  "_source": "Meko MCP tools/list (meko 1.20261207.0) cross-checked against https://api.mekodata.ai/swagger/doc.json and Cloud Pydantic validation",
+  "_source": "Live Meko Cloud MCP tools/list (https://mcp.mekodata.ai/mcp, verified Dec 8, 2026) cross-checked against https://api.mekodata.ai/swagger/doc.json",
   "tools": {
     "artifact_get": {
       "properties": {
@@ -136,6 +136,42 @@
         "query": {
           "description": "What to find, in plain language.",
           "type": "string"
+        },
+        "verify": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional verification flag."
+        },
+        "prompt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional synthesis prompt."
+        },
+        "conversation_hit_distance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional conversation hit distance threshold."
         }
       },
       "required": [
@@ -331,6 +367,18 @@
         "name": {
           "description": "Its name: 3 to 60 characters, unique.",
           "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional datapack description."
         }
       },
       "required": [
@@ -730,6 +778,48 @@
         "query",
         "conversation_id"
       ],
+      "type": "object"
+    },
+    "selflearning_status": {
+      "properties": {
+        "agent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Caller agent identifier."
+        },
+        "conversation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Conversation ID."
+        },
+        "datapack_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Datapack UUID."
+        }
+      },
+      "required": [],
       "type": "object"
     }
   }

@@ -174,6 +174,7 @@ def run_replay_world(
     max_events: int | None = None,
     simulated_retrieval_miss_rate: float = 0.0,
     require_empty_datapacks: bool = True,
+    meko_exact_id_boost: float = 2.0,
 ) -> ArmRunResult:
     """Replay a generated world through one arm with delayed Analyst confirmations."""
     step_up_th, block_th = thresholds if thresholds is not None else DEFAULT_THRESHOLDS[arm]
@@ -192,6 +193,7 @@ def run_replay_world(
         upload_playbooks=upload_playbooks,
         simulated_retrieval_miss_rate=simulated_retrieval_miss_rate,
         require_empty_datapacks=require_empty_datapacks,
+        meko_exact_id_boost=meko_exact_id_boost,
     )
 
     events = world.events[:max_events] if max_events is not None else world.events

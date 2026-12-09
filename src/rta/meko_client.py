@@ -9,6 +9,7 @@ import math
 import re
 import time
 import uuid
+import warnings
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -381,6 +382,10 @@ class HttpMekoClient(MekoClient):
         return resp.json()
 
     def call_tool(self, name: str, arguments: dict[str, Any]) -> Any:
+        try:
+            validate_tool_arguments(name, arguments)
+        except MekoClientError as exc:
+            warnings.warn(f"Schema validation warning on live call {name}: {exc}", stacklevel=2)
         self.budget.check_and_record(name, amount=1)
         if self.budget.dry_run:
             return self._dry_run_stub(name, arguments)

@@ -1,0 +1,343 @@
+{
+  "arm": "A",
+  "meko_exact_id_boost": 3.5,
+  "metrics": {
+    "benign_stepups_per_100": {
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "mean": 0.0,
+      "n": 30
+    },
+    "mean_lead_time_min": {
+      "ci_high": 25.26,
+      "ci_low": 20.7403,
+      "mean": 22.9023,
+      "n": 30
+    },
+    "overall_recall": {
+      "ci_high": 0.9389,
+      "ci_low": 0.9111,
+      "mean": 0.925,
+      "n": 30
+    },
+    "quiet_reuse_recall": {
+      "ci_high": 1.0,
+      "ci_low": 0.9467,
+      "mean": 0.98,
+      "n": 30
+    },
+    "rotation_recall": {
+      "ci_high": 1.0,
+      "ci_low": 1.0,
+      "mean": 1.0,
+      "n": 30
+    }
+  },
+  "mode": "local",
+  "n_seeds": 30,
+  "per_seed": [
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 20.27,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 201,
+      "traced_decisions": 25
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 16.64,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 202,
+      "traced_decisions": 22
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 25.36,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 203,
+      "traced_decisions": 26
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 29.25,
+      "overall_recall": 1.0,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 204,
+      "traced_decisions": 28
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 17.58,
+      "overall_recall": 1.0,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 205,
+      "traced_decisions": 26
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 26.8,
+      "overall_recall": 0.8333333333333334,
+      "quiet_reuse_recall": 0.6,
+      "rotation_recall": 1.0,
+      "seed": 206,
+      "traced_decisions": 24
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 23.17,
+      "overall_recall": 1.0,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 207,
+      "traced_decisions": 24
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 27.82,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 208,
+      "traced_decisions": 25
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 32.36,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 209,
+      "traced_decisions": 31
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 22.55,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 210,
+      "traced_decisions": 26
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 20.73,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 211,
+      "traced_decisions": 20
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 28.91,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 212,
+      "traced_decisions": 28
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 24.83,
+      "overall_recall": 1.0,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 213,
+      "traced_decisions": 26
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 20.91,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 214,
+      "traced_decisions": 25
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 34.73,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 215,
+      "traced_decisions": 26
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 26.73,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 216,
+      "traced_decisions": 29
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 34.55,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 217,
+      "traced_decisions": 29
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 35.36,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 218,
+      "traced_decisions": 28
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 10.82,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 219,
+      "traced_decisions": 17
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 17.82,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 220,
+      "traced_decisions": 21
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 21.55,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 221,
+      "traced_decisions": 26
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 26.55,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 222,
+      "traced_decisions": 33
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 17.0,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 223,
+      "traced_decisions": 25
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 14.91,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 224,
+      "traced_decisions": 22
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 18.64,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 225,
+      "traced_decisions": 22
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 12.36,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 226,
+      "traced_decisions": 22
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 28.3,
+      "overall_recall": 0.8333333333333334,
+      "quiet_reuse_recall": 0.8,
+      "rotation_recall": 1.0,
+      "seed": 227,
+      "traced_decisions": 28
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 15.45,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 228,
+      "traced_decisions": 19
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 17.45,
+      "overall_recall": 0.9166666666666666,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 229,
+      "traced_decisions": 22
+    },
+    {
+      "benign_stepups_per_100": 0.0,
+      "mean_lead_time_min": 17.67,
+      "overall_recall": 1.0,
+      "quiet_reuse_recall": 1.0,
+      "rotation_recall": 1.0,
+      "seed": 230,
+      "traced_decisions": 22
+    }
+  ],
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230
+  ],
+  "suite": "quiet-reuse-weights"
+}

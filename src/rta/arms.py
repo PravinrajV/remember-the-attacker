@@ -62,6 +62,7 @@ class DefenseArm:
         upload_playbooks: bool = True,
         simulated_retrieval_miss_rate: float = 0.0,
         require_empty_datapacks: bool = True,
+        meko_exact_id_boost: float = 2.0,
     ) -> None:
         if arm not in ARM_LABELS:
             raise ValueError(f"Unknown arm: {arm}")
@@ -70,6 +71,7 @@ class DefenseArm:
         self.arm = arm
         self.simulated_retrieval_miss_rate = float(simulated_retrieval_miss_rate)
         self.require_empty_datapacks = bool(require_empty_datapacks)
+        self.meko_exact_id_boost = float(meko_exact_id_boost)
         self.arm_label = (
             f"{ARM_LABELS[arm]} (sim miss {self.simulated_retrieval_miss_rate:.2f})"
             if self.simulated_retrieval_miss_rate > 0.0
@@ -241,7 +243,7 @@ class DefenseArm:
             if matched_other > 0:
                 signal_boost += min(1.4, 0.7 * matched_other)
             if matched_entity:
-                signal_boost += 2.0
+                signal_boost += self.meko_exact_id_boost
 
         elif self.meko is not None and self.arm == "B":
             iso_dp = self.isolated_dps[detector]

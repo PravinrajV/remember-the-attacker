@@ -1,0 +1,201 @@
+{
+  "suite": "sealed-miss",
+  "mode": "local",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130
+  ],
+  "n_seeds": 30,
+  "rates": [
+    0.0,
+    0.2,
+    0.4
+  ],
+  "reproduce_command": "PYTHONPATH=src:. python scripts/run_posthoc_sensitivity.py --suite sealed-miss --mode local --rates 0.0,0.20,0.40 --output results/sealed_miss_sensitivity.json",
+  "arms": {
+    "A_000": {
+      "overall": {
+        "mean": 0.9333,
+        "ci_low": 0.9222,
+        "ci_high": 0.9444,
+        "n": 30
+      },
+      "reuse": {
+        "mean": 0.7333,
+        "ci_low": 0.6889,
+        "ci_high": 0.7778,
+        "n": 30
+      },
+      "rotation": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 30
+      },
+      "heldout": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 30
+      },
+      "far": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 30
+      },
+      "lead": {
+        "mean": 59.971,
+        "ci_low": 57.0895,
+        "ci_high": 63.0089,
+        "n": 30
+      }
+    },
+    "A_020": {
+      "overall": {
+        "mean": 0.925,
+        "ci_low": 0.9083,
+        "ci_high": 0.9417,
+        "n": 30
+      },
+      "reuse": {
+        "mean": 0.7333,
+        "ci_low": 0.6889,
+        "ci_high": 0.7778,
+        "n": 30
+      },
+      "rotation": {
+        "mean": 0.9889,
+        "ci_low": 0.9778,
+        "ci_high": 1.0,
+        "n": 30
+      },
+      "heldout": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 30
+      },
+      "far": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 30
+      },
+      "lead": {
+        "mean": 57.631,
+        "ci_low": 54.8324,
+        "ci_high": 60.5865,
+        "n": 30
+      }
+    },
+    "A_040": {
+      "overall": {
+        "mean": 0.8972,
+        "ci_low": 0.875,
+        "ci_high": 0.9167,
+        "n": 30
+      },
+      "reuse": {
+        "mean": 0.7,
+        "ci_low": 0.6667,
+        "ci_high": 0.7444,
+        "n": 30
+      },
+      "rotation": {
+        "mean": 0.963,
+        "ci_low": 0.9407,
+        "ci_high": 0.9852,
+        "n": 30
+      },
+      "heldout": {
+        "mean": 0.9933,
+        "ci_low": 0.98,
+        "ci_high": 1.0,
+        "n": 30
+      },
+      "far": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 30
+      },
+      "lead": {
+        "mean": 53.744,
+        "ci_low": 50.3126,
+        "ci_high": 57.3845,
+        "n": 30
+      }
+    }
+  },
+  "diffs": {
+    "A_020_minus_A_000": {
+      "overall": {
+        "mean": -0.0083,
+        "ci_low": -0.0167,
+        "ci_high": 0.0,
+        "n": 30
+      },
+      "rotation": {
+        "mean": -0.0111,
+        "ci_low": -0.0222,
+        "ci_high": 0.0,
+        "n": 30
+      },
+      "heldout": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 30
+      }
+    },
+    "A_040_minus_A_000": {
+      "overall": {
+        "mean": -0.0361,
+        "ci_low": -0.0556,
+        "ci_high": -0.0194,
+        "n": 30
+      },
+      "rotation": {
+        "mean": -0.037,
+        "ci_low": -0.0593,
+        "ci_high": -0.0148,
+        "n": 30
+      },
+      "heldout": {
+        "mean": -0.0067,
+        "ci_low": -0.02,
+        "ci_high": 0.0,
+        "n": 30
+      }
+    }
+  }
+}

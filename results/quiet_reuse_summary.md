@@ -14,9 +14,15 @@
 | D (local Postgres stand-in) | 1.000 [1.000, 1.000] | 0.989 [0.972, 1.000] | 0.928 [0.914, 0.942] | 0.00 |
 | A (shared Meko, 0.20 all-search miss) | 0.000 [0.000, 0.000] | 0.983 [0.967, 1.000] | 0.500 [0.486, 0.514] | 0.00 |
 | A (shared Meko, 0.40 all-search miss) | 0.000 [0.000, 0.000] | 0.933 [0.889, 0.972] | 0.475 [0.453, 0.497] | 0.00 |
-| A (equalized exact-ID weight `+3.5`) *(post-hoc weight sensitivity)* | 1.000 [1.000, 1.000] | 0.989 [0.972, 1.000] | 0.933 [0.922, 0.947] | 0.00 |
+| A (`meko_exact_id_boost=3.5`) *(post-hoc weight sensitivity)* | 0.980 [0.947, 1.000] | 1.000 [1.000, 1.000] | 0.925 [0.911, 0.939] | 0.00 |
 
-**Interpretation under the frozen weights (F4):** The `1.000` vs `0.000` quiet-reuse split (`D - A = +1.000 [1.000, 1.000]`, `C - A = +1.000 [1.000, 1.000]`) holds **under the frozen weights** and comes directly from the frozen score constants in `src/rta/arms.py`: on a single-event `quiet_reuse` transfer (local score `1`), Arm A's Meko exact-ID signal hit adds `+2.0`, reaching `3.0 < 3.8` (`ALLOW`), whereas SQL confirmed-bad (`+3.5`) plus linked entity (`+1.0`) reaches `5.5` (`BLOCK`). Arm A therefore cannot cross the `3.8` step-up threshold on quiet-reuse events under the frozen weights regardless of retrieval quality. In the post-hoc weight-sensitivity row above, raising Arm A's Meko exact-ID signal boost from `+2.0` to `+3.5` (matching SQL's confirmed-bad weight) lifts Arm A's quiet-reuse recall from `0.000` to `1.000 [1.000, 1.000]` and overall recall to `0.933 [0.922, 0.947]` at `0.00` benign step-ups/100 on local Meko.
+**Interpretation under the frozen weights (F4 / G1 / G3 / G4):**
+- The `1.000` vs `0.000` quiet-reuse split (`D - A = +1.000 [1.000, 1.000]`, `C - A = +1.000 [1.000, 1.000]`) holds **only under the frozen weights** and comes directly from the frozen score constants in `src/rta/arms.py`: on a single-event `quiet_reuse` transfer (local score `1`), Arm A's Meko exact-ID signal hit adds `+2.0`, reaching `3.0 < 3.8` (`ALLOW`), whereas SQL confirmed-bad (`+3.5`) plus linked entity (`+1.0`) reaches `5.5` (`BLOCK`). Thus H3a/H3b PASS by construction of the frozen weights, not as evidence that SQL is required for recall.
+- In the reproducible post-hoc weight-sensitivity run (`results/quiet_reuse_weight_sensitivity.json`), raising Arm A's `meko_exact_id_boost` from `+2.0` to `+3.5` lifts Arm A's quiet-reuse recall to `0.980 [0.947, 1.000]` and overall recall to `0.925 [0.911, 0.939]` (at `0.00` benign step-ups/100), matching hybrid Arm D (`0.928 [0.914, 0.942]`). Across both arenas, Meko-only Arm A matches hybrid Arm D on recall once exact-ID weights are equal; possible SQL benefits (determinism, auditability, quota cost, latency) were not measured head to head.
+- **Reproduce command:**
+  ```bash
+  PYTHONPATH=src:. python scripts/run_posthoc_sensitivity.py --suite quiet-reuse-weights --mode local --meko-exact-id-boost 3.5 --output results/quiet_reuse_weight_sensitivity.json
+  ```
 
 ## 2. Paired Differences (Whole-Seed Bootstrap, 2,000 Resamples)
 
