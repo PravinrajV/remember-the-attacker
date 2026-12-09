@@ -1,6 +1,6 @@
 # Remember the Attacker
 
-**An attacker that reacts to its own blocks.** Built for YugabyteDB ContextCon, Challenge 03.
+**An attacker that reacts to its own blocks.** Built for YugabyteDB ContextCon, Challenge 03. **[Demo video (4:36)](https://youtu.be/jLLmTFZEkYY)**
 
 Remember the Attacker is a deterministic account takeover evaluation arena with four rule-based fraud detectors (Login, Device, Support, Transaction), a delayed Analyst agent, and a seeded bandit Attacker running on a synthetic customer stream. Confirmed behavioral attack patterns carry over to brand-new identifiers and to an attack family the system has never seen before (`mfa_fatigue`), and every step-up or block decision carries a plain-English explanation backed by the exact memory and playbook behind it.
 
@@ -11,13 +11,15 @@ Remember the Attacker is a deterministic account takeover evaluation arena with 
 ## Quick Start
 
 ```bash
+git clone https://github.com/PravinrajV/remember-the-attacker.git
+cd remember-the-attacker
+python3 -m venv .venv
 make install
-make lint
 make test
 make demo
 ```
 
-`make demo` runs the replay lane, adaptive lane, cross-play matrix, Cloud dry-run budget projection, and kill-checks on development seeds (`configs/dev.json`), then prints the primary, secondary, and kill-check tables. If local open-source Meko (`1.20261207.0`) is running at `http://127.0.0.1:7777/mcp`, `make demo` uses it automatically; otherwise it falls back to the deterministic recording fake client.
+Creating `.venv` first is required on Debian/Ubuntu systems where system `pip` is blocked, and the `Makefile` automatically uses `.venv/bin/*` when present. `make demo` runs the replay lane, adaptive lane, cross-play matrix, Cloud dry-run budget projection, and kill-checks on development seeds (`configs/dev.json`), then prints the primary, secondary, and kill-check tables. `make demo` falls back to a deterministic fake client when local Meko isn't running, so its numbers differ from the committed local Meko results.
 
 To run against local Meko and local PostgreSQL (matching CI):
 
@@ -152,9 +154,9 @@ Designed and pre-registered in Amendment 2 of [`docs/PREREG.md`](docs/PREREG.md)
 - **H3b (Hybrid Advantage on Mixed Stream, under the frozen weights):** **PASS** *(by construction of the frozen weights; not evidence that SQL is required)* (`D - A = +0.417 [0.406, 0.428]`, `D - C = +0.375 [0.347, 0.400]`).
 - **All-search miss stress (N5):** Dropping 40% of all Arm A Meko searches measurably reduces Arm A rotation recall by `-0.056 [-0.094, -0.017]` (`0.989 -> 0.933`).
 
-### 2. Adaptive Lane and Frozen Cross-Play (`seed=11`, **measured**)
+### 2. Adaptive Lane and Frozen Cross-Play (`dev seed 11`, **measured**)
 
-Full tables in [`results/adaptive_trajectories.md`](results/adaptive_trajectories.md) and [`results/crossplay_matrix.md`](results/crossplay_matrix.md):
+These numbers are for **dev seed 11** (see [`results/sealed_summary.md`](results/sealed_summary.md) Section 5 and [`results/adaptive_seed101_trace.json`](results/adaptive_seed101_trace.json) for **sealed seed 101**). Full dev tables in [`results/adaptive_trajectories.md`](results/adaptive_trajectories.md) and [`results/crossplay_matrix.md`](results/crossplay_matrix.md):
 - **Arm A (shared Meko)** & **Arm D (local Postgres stand-in)**: **1.000** defense catch rate; attacker **never recovered** (**6 rounds, censored = True**); **36** and **38** traced decisions respectively.
 - **Arm C (table only SQLite)**: **0.333** catch rate; attacker recovered in **1 round** by rotating identifiers after Round 0's block.
 - **Arm B (isolated Meko)**: **0.250** catch rate; attacker recovered in **1 round**.
