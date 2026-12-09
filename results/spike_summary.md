@@ -10,4 +10,4 @@
 | Search-based write visibility polling miss rate (4 polls up to 7.8 s) | Meko Cloud Free | `2 / 10` |
 | Direct write confirmation via `memory_get_by_id` (first call) | Meko Cloud Free | `19 / 19` (median `661 ms`) |
 
-- **Note on arena impact:** Although these early probe numbers motivated avoiding search-based write polling and adding an exact-key SQL store in Arm D, standalone exact-ID recall did not limit Arm A's recall on the headline `freeze-v2` arena (`A == D = 0.933`) or on the equalized-weight `+3.5` sensitivity run (`0.980 [0.947, 1.000]` quiet-reuse recall, `0.925` overall vs Arm D `0.928`; `results/quiet_reuse_weight_sensitivity.json`).
+- **Note on arena impact:** Although these early probe numbers motivated avoiding search-based write polling and adding an exact-key SQL store in Arm D, standalone exact-ID recall barely limited Arm A's recall on the headline `freeze-v2` arena (`A == D = 0.933`) or on the equalized-weight `+3.5` sensitivity run (`0.980 [0.947, 1.000]` quiet-reuse recall, `0.925` overall vs Arm D `0.928`; `results/quiet_reuse_weight_sensitivity.json`).
