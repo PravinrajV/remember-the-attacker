@@ -77,11 +77,11 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for full details.
 
 ## Key Architectural Finding: Behavioral Memory Drives Recall; SQL Benefits Were Not Tested Head to Head
 
-An earlier owner pre-build spike measured lower standalone exact-ID recall@5 in semantic search (0.596 locally, 0.45 on Cloud Free) and found that search-based write polling misses 7% to 15% of recent local writes (2 of 10 on Cloud within 7.8s), whereas confirming writes via `memory_get_by_id` succeeded 19/19 on the first call (Cloud median 661 ms). We therefore never poll by search and split exact-key joins (`EntityStore`) from behavioral pattern memory (Meko) in Arm D.
+An earlier owner pre-build spike ([`results/spike_summary.md`](results/spike_summary.md)) measured lower standalone exact-ID recall@5 in semantic search (0.596 locally, 0.45 on Cloud Free) and found that search-based write polling misses 7% to 15% of recent local writes (2 of 10 on Cloud within 7.8s), whereas confirming writes via `memory_get_by_id` succeeded 19/19 on the first call (Cloud median 661 ms). We therefore never poll by search and split exact-key joins (`EntityStore`) from behavioral pattern memory (Meko) in Arm D.
 
 However, across both evaluation arenas in this repository, that exact-ID spike did **not** limit Arm A's recall:
 - On the headline `freeze-v2` arena (`seeds 101..130`), Meko-only Arm A and hybrid Arm D tie identically (`0.933` overall, `1.000` rotation, `1.000` held-out `mfa_fatigue`).
-- On the secondary `freeze-v3` quiet-reuse arena (`seeds 201..230`), Arm D beats Arm A (`1.000` vs `0.000`) **only under the frozen score weights** (`1 + 2.0 = 3.0 < 3.8`). Once exact-ID weights are equalized (`meko_exact_id_boost=3.5`), Meko-only Arm A reaches `0.980 [0.947, 1.000]` quiet-reuse recall and `0.925 [0.911, 0.939]` overall recall (matching Arm D's `0.928`), at `0.00` benign step-ups/100.
+- On the secondary `freeze-v3` quiet-reuse arena (`seeds 201..230`), Arm D beats Arm A (`1.000` vs `0.000`) **only under the frozen score weights** (`1 + 2.0 = 3.0 < 3.8`). Once exact-ID weights are equalized (`meko_exact_id_boost=3.5`), Meko-only Arm A reaches `0.980 [0.947, 1.000]` quiet-reuse recall and `0.925 [0.911, 0.939]` overall recall (matching Arm D's `0.928`), at `0.00` benign step-ups/100. Reruns of seeds 206 and 227 vary because Meko's top-5 sometimes misses the reused ID, so `0.980` is one sample.
 - Plain takeaway: **these experiments do not show a recall need for SQL/Postgres.** Possible SQL benefits (determinism, auditability, quota cost, latency) were not measured head to head.
 
 ---
@@ -100,11 +100,11 @@ PYTHONPATH=src:scripts python scripts/run_demo.py --config configs/dev.json --mo
 
 | Arm | Overall Recall (95% CI) | Reuse Recall H1 (95% CI) | Rotation Recall H2 (95% CI) | Held-Out `mfa_fatigue` Recall | Benign Step-Ups / 100 | Mean Lead Time (min) | Cross-Agent-Only Catches / World | Status |
 |---|---|---|---|---|---:|---:|---:|---|
-| **A (shared Meko)** | 0.925 [0.917, 0.942] | 0.700 [0.667, 0.767] | 1.000 [1.000, 1.000] | pending sealed run | 0.00 | 33.93 | 9.10 | measured (local) |
-| **B (isolated Meko)** | 0.225 [0.158, 0.300] | 0.167 [0.033, 0.333] | 0.244 [0.178, 0.322] | pending sealed run | 0.00 | 34.47 | 2.20 | measured (local) |
-| **C (table only SQLite)** | 0.275 [0.225, 0.325] | 0.700 [0.667, 0.767] | 0.133 [0.078, 0.200] | pending sealed run | 0.00 | 48.73 | 1.30 | measured (local) |
-| **D (local Postgres stand-in)** | 0.925 [0.917, 0.942] | 0.700 [0.667, 0.767] | 1.000 [1.000, 1.000] | pending sealed run | 0.00 | 34.87 | 9.10 | measured (local Postgres stand-in) |
-| **A (0.40 sim miss gate)** *(sensitivity)* | 0.925 [0.917, 0.942] | 0.700 [0.667, 0.767] | 1.000 [1.000, 1.000] | pending sealed run | 0.00 | 33.60 | 9.10 | measured (local) |
+| **A (shared Meko)** | 0.925 [0.917, 0.942] | 0.700 [0.667, 0.767] | 1.000 [1.000, 1.000] | not on dev seeds (see sealed table) | 0.00 | 33.93 | 9.10 | measured (local) |
+| **B (isolated Meko)** | 0.225 [0.158, 0.300] | 0.167 [0.033, 0.333] | 0.244 [0.178, 0.322] | not on dev seeds (see sealed table) | 0.00 | 34.47 | 2.20 | measured (local) |
+| **C (table only SQLite)** | 0.275 [0.225, 0.325] | 0.700 [0.667, 0.767] | 0.133 [0.078, 0.200] | not on dev seeds (see sealed table) | 0.00 | 48.73 | 1.30 | measured (local) |
+| **D (local Postgres stand-in)** | 0.925 [0.917, 0.942] | 0.700 [0.667, 0.767] | 1.000 [1.000, 1.000] | not on dev seeds (see sealed table) | 0.00 | 34.87 | 9.10 | measured (local Postgres stand-in) |
+| **A (0.40 sim miss gate)** *(sensitivity)* | 0.925 [0.917, 0.942] | 0.700 [0.667, 0.767] | 1.000 [1.000, 1.000] | not on dev seeds (see sealed table) | 0.00 | 33.60 | 9.10 | measured (local) |
 
 **Paired whole-seed differences (2,000 bootstrap resamples, measured on dev seeds 1 to 10):**
 - **H1 (`A - C` on identifier reuse):** `0.000 [0.000, 0.000]` on recall (we do not compare mean lead times across arms with different caught sets, because C catches far fewer attacks than A and comparing means over different subsets is a selection effect).
@@ -148,7 +148,7 @@ Designed and pre-registered in Amendment 2 of [`docs/PREREG.md`](docs/PREREG.md)
 | **A (0.40 all-search miss)** *(sensitivity)* | 0.000 [0.000, 0.000] | 0.933 [0.889, 0.972] | 0.475 [0.453, 0.497] | 0.00 |
 | **A (`meko_exact_id_boost=3.5`)** *(post-hoc weight sensitivity)* | 0.980 [0.947, 1.000] | 1.000 [1.000, 1.000] | 0.925 [0.911, 0.939] | 0.00 |
 
-- **H3a (Quiet Reuse, under the frozen weights):** **PASS** *(by construction of the frozen weights; not evidence that SQL is required)* (`D - A = +1.000 [1.000, 1.000]`, `C - A = +1.000 [1.000, 1.000]`). Under the frozen weights, Arm A's exact-ID hit (`+2.0`) plus local score `1` reaches `3.0 < 3.8` (`ALLOW`), vs SQL `5.5` (`BLOCK`). Equalizing Arm A's exact-ID boost to `+3.5` (`results/quiet_reuse_weight_sensitivity.json`; reproduce with `PYTHONPATH=src:. python scripts/run_posthoc_sensitivity.py --suite quiet-reuse-weights --mode local --meko-exact-id-boost 3.5`) lifts Arm A to `0.980 [0.947, 1.000]` quiet-reuse recall and `0.925 [0.911, 0.939]` overall recall at `0.00` benign step-ups/100, matching Arm D (`0.928`).
+- **H3a (Quiet Reuse, under the frozen weights):** **PASS** *(by construction of the frozen weights; not evidence that SQL is required)* (`D - A = +1.000 [1.000, 1.000]`, `C - A = +1.000 [1.000, 1.000]`). Under the frozen weights, Arm A's exact-ID hit (`+2.0`) plus local score `1` reaches `3.0 < 3.8` (`ALLOW`), vs SQL `5.5` (`BLOCK`). Equalizing Arm A's exact-ID boost to `+3.5` (`results/quiet_reuse_weight_sensitivity.json`; reproduce with `PYTHONPATH=src:. python scripts/run_posthoc_sensitivity.py --suite quiet-reuse-weights --mode local --meko-exact-id-boost 3.5`) lifts Arm A to `0.980 [0.947, 1.000]` quiet-reuse recall and `0.925 [0.911, 0.939]` overall recall at `0.00` benign step-ups/100, matching Arm D (`0.928`). Reruns of seeds 206 and 227 vary because Meko's top-5 sometimes misses the reused ID, so `0.980` is one sample.
 - **H3b (Hybrid Advantage on Mixed Stream, under the frozen weights):** **PASS** *(by construction of the frozen weights; not evidence that SQL is required)* (`D - A = +0.417 [0.406, 0.428]`, `D - C = +0.375 [0.347, 0.400]`).
 - **All-search miss stress (N5):** Dropping 40% of all Arm A Meko searches measurably reduces Arm A rotation recall by `-0.056 [-0.094, -0.017]` (`0.989 -> 0.933`).
 
@@ -186,15 +186,15 @@ Full tables in [`results/adaptive_trajectories.md`](results/adaptive_trajectorie
 | `datapack_list` | 2 | 141 ms | 143 ms | 143 ms |
 | `selflearning_status` | 1 | 170 ms | *(failed, handled as optional)* | |
 
-- **Meko Cloud AMP Postgres run** (**measured** on the real Meko AMP database from one Windows client via `scripts/amp_arm_d/`, SQL entity-store half of Arm D only): **30 sealed seeds (`101..130`)**, **4,249 queries**, insert median **119.7 ms** / p90 **167.3 ms**, select median **112.4 ms** / p90 **160.1 ms**, **541 s** wall time, **0** SQLite parity mismatches, tables dropped cleanly, server version string **`PostgreSQL 18.2`**.
+- **Meko Cloud AMP Postgres run** (**measured** on the real Meko AMP database from one Windows client via `scripts/amp_arm_d/`, SQL entity-store half of Arm D only; [`results/amp/amp_arm_d_results.json`](results/amp/amp_arm_d_results.json)): **30 sealed seeds (`101..130`)**, **4,249 queries**, insert median **119.7 ms** / p90 **167.3 ms**, select median **112.4 ms** / p90 **160.1 ms**, **541 s** wall time, **0** SQLite parity mismatches, tables dropped cleanly, server version string **`PostgreSQL 18.2`**.
 
 ---
 
 ## Limits and Honest Scope
 
 - **Synthetic author-written attacks:** Built to test the memory mechanism cleanly; doesn't replace production fraud telemetry.
-- **No recall need shown for SQL/Postgres:** Across both arenas, Meko-only Arm A matches hybrid Arm D on recall once exact-ID weights are equal (`+3.5` sensitivity row: `0.925` vs `0.928` overall on `201..230`, and `0.933` vs `0.933` on `101..130`). Arm D's quiet-reuse win holds only under the frozen weights. Possible SQL benefits (determinism, auditability, quota cost, latency) were not measured head to head.
-- **Arm D local Postgres stand-in vs AMP Postgres:** Sealed replay tables run Arm D against a local PostgreSQL 16 container (**D (local Postgres stand-in)**). The separate Windows runner (`scripts/amp_arm_d/`) measured **the SQL entity-store half of Arm D only** on real Meko Cloud AMP (`PostgreSQL 18.2`, 30 sealed seeds, 4,249 queries, 0 SQLite parity mismatches, 541 s wall).
+- **No recall need shown for SQL/Postgres:** Across both arenas, Meko-only Arm A matches hybrid Arm D on recall once exact-ID weights are equal (`0.933` vs `0.933` on `101..130` at the frozen weights; `0.925` vs `0.928` on `201..230` with `meko_exact_id_boost=3.5`). Arm D's quiet-reuse win holds only under the frozen weights. Possible SQL benefits (determinism, auditability, quota cost, latency) were not measured head to head.
+- **Arm D local Postgres stand-in vs AMP Postgres:** Sealed replay tables run Arm D against a local PostgreSQL 16 container (**D (local Postgres stand-in)**). The separate Windows runner (`scripts/amp_arm_d/`) measured **the SQL entity-store half of Arm D only** on real Meko Cloud AMP (`PostgreSQL 18.2`, 30 sealed seeds, 4,249 queries, 0 SQLite parity mismatches, 541 s wall; [`results/amp/amp_arm_d_results.json`](results/amp/amp_arm_d_results.json)).
 - **Analyst `entities_used` asymmetry:** On delayed confirmation, the Analyst passes observed `entities_used` (IP, device, phone, payee) into the SQL `EntityStore` (`mark_confirmed_entities`) for Arms C and D, whereas Meko-only Arm A writes narrative behavioral patterns without an exact-key SQL table (intentional architectural split, documented in `METHODOLOGY.md`).
 - **Cloud datapack cap reached (`6/6`):** The live `cloud-v2` parity run used the final 2 datapacks under our cap of 6 (`configs/cloud_demo.json` refuses any further datapack creation).
 - **No paid LLM calls:** All Analyst summaries and walkthroughs are deterministic templates (`ANALYST_LLM=off`).

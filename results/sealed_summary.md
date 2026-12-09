@@ -9,7 +9,7 @@
   - Local Meko semantic search is also slightly non-deterministic (~4 action differences out of 3,125 decisions between identical runs on the same seed). Whole-seed bootstrap CIs reflect variance across the 30 seeds of one sealed run; a rerun can move individual seeds by a few decisions.
 - **Note:** Attacks are synthetic and author-written; these numbers demonstrate the memory mechanism under controlled conditions and are not an industry benchmark. No sealed ground-truth event files are committed.
 
-## 1. Replay Lane Primary Metrics (Seeds 101 to 130, n=30; 360 attacks, 150 unseen `mfa_fatigue`)
+## 1. Replay Lane Primary Metrics (Seeds 101 to 130, n=30; 360 attacks, 150 of them unseen `mfa_fatigue`)
 
 | Arm | Overall Recall (95% CI) | Reuse Recall H1 (95% CI) | Rotation Recall H2 (95% CI) | Held-Out `mfa_fatigue` Recall (95% CI) | Benign Step-Ups / 100 (95% CI) |
 |---|---|---|---|---|---|
