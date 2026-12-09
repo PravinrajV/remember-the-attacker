@@ -1,0 +1,9402 @@
+{
+  "seed": 12,
+  "max_events": 1000,
+  "decisions": [
+    {
+      "event_id": "ev_12_00000",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00001",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00002",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00002",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00003",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00003",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00004",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00004",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00005",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00006",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00007",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00008",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00008",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00009",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00009",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00010",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00010",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00011",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00011",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00012",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00013",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00014",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00014",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00015",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00015",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00016",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00017",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00018",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00019",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00019",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00020",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00020",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00021",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00022",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00022",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00023",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00024",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00024",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00025",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00026",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00027",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00027",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00028",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00028",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00029",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 2.0
+    },
+    {
+      "event_id": "ev_12_00030",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00031",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00032",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00033",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00033",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00034",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00035",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00036",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00036",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00037",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00038",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00039",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00039",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00040",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00041",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00041",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00042",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00043",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00043",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00044",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00044",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00045",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00045",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00046",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00047",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00047",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00048",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00049",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 2.0
+    },
+    {
+      "event_id": "ev_12_00049",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 2.0
+    },
+    {
+      "event_id": "ev_12_00050",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00051",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00052",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00053",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00053",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00054",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00054",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00055",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00055",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00056",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00057",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00058",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00058",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00059",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 2.7
+    },
+    {
+      "event_id": "ev_12_00060",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00060",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00061",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00061",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00062",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00063",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00064",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00065",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00066",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00067",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00067",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00068",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00068",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00069",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00070",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00070",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00071",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00071",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00072",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00073",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00073",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00074",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00075",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00075",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00076",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00076",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00077",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00077",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00078",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00078",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00079",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00080",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00080",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00081",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 3.4
+    },
+    {
+      "event_id": "ev_12_00082",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00082",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00083",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00084",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00084",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00085",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00086",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 3.4
+    },
+    {
+      "event_id": "ev_12_00087",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00088",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00089",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00089",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00090",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00090",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00091",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00091",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00092",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00093",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00093",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00094",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00094",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00095",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00096",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00096",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00097",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00097",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00098",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00099",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00099",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00100",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00100",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00101",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00101",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00102",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00102",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00103",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00103",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00104",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00104",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00105",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00105",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00106",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00107",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00107",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00108",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00109",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00109",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00110",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00111",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00111",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00112",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00112",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00113",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00113",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00114",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00114",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00115",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00115",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00116",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00116",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00117",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00117",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00118",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00118",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00119",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00120",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00120",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00121",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00121",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00122",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00122",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00123",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00124",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00124",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00125",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00126",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00126",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00127",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00127",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00128",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00129",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00129",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00130",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00131",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00132",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00132",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00133",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00134",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00134",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00135",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00136",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00137",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00138",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00138",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00139",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00140",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00141",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00141",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00142",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00143",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 1.0
+    },
+    {
+      "event_id": "ev_12_00143",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00144",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00144",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00145",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00145",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00146",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00147",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00147",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00148",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00148",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00149",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00150",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00150",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00151",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00152",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00153",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00154",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00154",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00155",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00155",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00156",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00156",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00157",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00157",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00158",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00159",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00160",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00160",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00161",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00162",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00162",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00163",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00163",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00164",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00164",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00165",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00166",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00166",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00167",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00167",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00168",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 2.0
+    },
+    {
+      "event_id": "ev_12_00169",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00169",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00170",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00171",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00172",
+      "detector": "login",
+      "action": "BLOCK",
+      "score": 4.9
+    },
+    {
+      "event_id": "ev_12_00172",
+      "detector": "support",
+      "action": "BLOCK",
+      "score": 4.9
+    },
+    {
+      "event_id": "ev_12_00173",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00173",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00174",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00174",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00175",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00175",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00176",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00176",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00177",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00177",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00178",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00178",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00179",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00179",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00180",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00180",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00181",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00182",
+      "detector": "device",
+      "action": "BLOCK",
+      "score": 6.6
+    },
+    {
+      "event_id": "ev_12_00183",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00183",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00184",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00184",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00185",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00185",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00186",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00186",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00187",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00187",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00188",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00188",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00189",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00190",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00190",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00191",
+      "detector": "transaction",
+      "action": "BLOCK",
+      "score": 5.6
+    },
+    {
+      "event_id": "ev_12_00192",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00193",
+      "detector": "transaction",
+      "action": "BLOCK",
+      "score": 5.6
+    },
+    {
+      "event_id": "ev_12_00194",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00194",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00195",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00195",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00196",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00197",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00198",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00199",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00199",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00200",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00200",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00201",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00201",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00202",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00203",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00204",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00205",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00205",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00206",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00207",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00207",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00208",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00208",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00209",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00210",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00211",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00212",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00212",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00213",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00214",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00214",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00215",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00215",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00216",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00216",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00217",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00217",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00218",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00218",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00219",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00219",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00220",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00221",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00222",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00222",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00223",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00224",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00224",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00225",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00226",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00227",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00227",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00228",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00228",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00229",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00229",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00230",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00231",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00231",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00232",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00233",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00233",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00234",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00235",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00235",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00236",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00236",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00237",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00237",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00238",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00239",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00239",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00240",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00240",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00241",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00241",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00242",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00242",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00243",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00243",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00244",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00244",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00245",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00245",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00246",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00247",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00247",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00248",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00249",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00250",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00251",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00251",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00252",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00252",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00253",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00253",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00254",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00254",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00255",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00256",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00257",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00257",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00258",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00258",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00259",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00259",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00260",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00260",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00261",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00262",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00262",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00263",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00264",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00265",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00265",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00266",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00267",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00267",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00268",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00268",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00269",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00270",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00271",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00272",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00273",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00273",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00274",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 1.0
+    },
+    {
+      "event_id": "ev_12_00274",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00275",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00275",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00276",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00277",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00277",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00278",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00278",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00279",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00280",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00281",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00281",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00282",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00283",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00284",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00284",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00285",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00285",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00286",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 2.0
+    },
+    {
+      "event_id": "ev_12_00287",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00287",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00288",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00288",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00289",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00289",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00290",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00291",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00292",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00293",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00293",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00294",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00295",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00295",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00296",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00297",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00297",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00298",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00299",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00299",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00300",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00301",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00301",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00302",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00302",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00303",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00303",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00304",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00304",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00305",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00305",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00306",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00306",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00307",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00308",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00308",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00309",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00310",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00311",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00312",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00313",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00313",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00314",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00315",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00316",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00317",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00318",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00319",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00319",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00320",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00321",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00322",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00322",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00323",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00323",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00324",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00325",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00326",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00326",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00327",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00328",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00329",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00329",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00330",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00331",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00332",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00333",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00333",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00334",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00334",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00335",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00335",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00336",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00337",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00338",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00339",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00339",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00340",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00340",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00341",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00342",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00343",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00343",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00344",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00344",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00345",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00345",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00346",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00347",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00347",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00348",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00348",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00349",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00349",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00350",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00350",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00351",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00351",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00352",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00352",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00353",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00354",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00354",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00355",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00355",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00356",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00356",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00357",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00358",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00358",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00359",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00360",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00361",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00361",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00362",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00362",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00363",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00364",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00364",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00365",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00366",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00366",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00367",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 2.0
+    },
+    {
+      "event_id": "ev_12_00368",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00368",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00369",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00369",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00370",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00370",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00371",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00372",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 2.7
+    },
+    {
+      "event_id": "ev_12_00373",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00374",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00375",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00376",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00376",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00377",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00378",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00378",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00379",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00379",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00380",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 3.0
+    },
+    {
+      "event_id": "ev_12_00380",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 2.0
+    },
+    {
+      "event_id": "ev_12_00381",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00381",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00382",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00382",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00383",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00383",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00384",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00384",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00385",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00385",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00386",
+      "detector": "device",
+      "action": "BLOCK",
+      "score": 7.9
+    },
+    {
+      "event_id": "ev_12_00387",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00387",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00388",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00389",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00389",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00390",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00391",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00391",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00392",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00392",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00393",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00393",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00394",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00394",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00395",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00395",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00396",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00396",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00397",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00398",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00398",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00399",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00399",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00400",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00401",
+      "detector": "transaction",
+      "action": "BLOCK",
+      "score": 7.6
+    },
+    {
+      "event_id": "ev_12_00402",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00402",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00403",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00404",
+      "detector": "transaction",
+      "action": "BLOCK",
+      "score": 7.6
+    },
+    {
+      "event_id": "ev_12_00405",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00405",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00406",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00406",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00407",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00407",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00408",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00409",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00410",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00410",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00411",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00412",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00413",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00413",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00414",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00414",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00415",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00415",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00416",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00416",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00417",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00417",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00418",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00419",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00420",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00421",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00421",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00422",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00422",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00423",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00423",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00424",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00424",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00425",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00426",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00426",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00427",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00428",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00428",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00429",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00430",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00431",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00431",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00432",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00432",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00433",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00433",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00434",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00434",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00435",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00435",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00436",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00436",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00437",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00437",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00438",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00438",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00439",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00440",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00440",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00441",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00442",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00442",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00443",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00444",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00444",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00445",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00445",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00446",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00446",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00447",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00448",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00449",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00449",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00450",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00451",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00452",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00453",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00454",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00455",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00455",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00456",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00456",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00457",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00457",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00458",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00458",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00459",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00460",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00460",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00461",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00462",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00463",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00464",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00464",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00465",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00465",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00466",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00467",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00467",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00468",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00469",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00469",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00470",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00470",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00471",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00472",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00472",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00473",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00474",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00474",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00475",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00475",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00476",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 1.0
+    },
+    {
+      "event_id": "ev_12_00476",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00477",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00477",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00478",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00478",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00479",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00479",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00480",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00481",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00482",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00482",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00483",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00483",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00484",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00485",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00486",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00486",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00487",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00488",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00488",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00489",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00489",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00490",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00490",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00491",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00491",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00492",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00492",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00493",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00493",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00494",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00494",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00495",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00495",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00496",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00497",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00497",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00498",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00499",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00499",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00500",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00501",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00502",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00503",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00503",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00504",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00505",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00505",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00506",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00507",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00508",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 2.0
+    },
+    {
+      "event_id": "ev_12_00508",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 2.0
+    },
+    {
+      "event_id": "ev_12_00509",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00509",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00510",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00510",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00511",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00512",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 2.7
+    },
+    {
+      "event_id": "ev_12_00513",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00513",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00514",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00514",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00515",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00516",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00516",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00517",
+      "detector": "transaction",
+      "action": "BLOCK",
+      "score": 5.6
+    },
+    {
+      "event_id": "ev_12_00518",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00518",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00519",
+      "detector": "transaction",
+      "action": "BLOCK",
+      "score": 5.6
+    },
+    {
+      "event_id": "ev_12_00520",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00520",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00521",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00522",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00523",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00524",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00525",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00525",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00526",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00526",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00527",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00528",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00528",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00529",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00529",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00530",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00531",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00532",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00533",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00533",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00534",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00534",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00535",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00535",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00536",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00537",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00537",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00538",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00538",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00539",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00539",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00540",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00541",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00541",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00542",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00542",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00543",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00543",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00544",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00545",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00545",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00546",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00547",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00547",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00548",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00548",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00549",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00550",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00551",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00551",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00552",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00553",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00554",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00554",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00555",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00555",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00556",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00556",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00557",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00558",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00558",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00559",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00560",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00560",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00561",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00561",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00562",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00563",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00563",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00564",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00565",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00566",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00567",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00567",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00568",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00569",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00570",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00570",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00571",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00572",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00573",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00573",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00574",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00575",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00576",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00576",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00577",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00577",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00578",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00578",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00579",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00580",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00580",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00581",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00581",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00582",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00583",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00584",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00585",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00585",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00586",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00587",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00588",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00588",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00589",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00589",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00590",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00590",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00591",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00591",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00592",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00592",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00593",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00593",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00594",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00594",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00595",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00595",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00596",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00596",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00597",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00597",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00598",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00598",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00599",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00599",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00600",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00600",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00601",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 1.0
+    },
+    {
+      "event_id": "ev_12_00601",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00602",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00602",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00603",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00603",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00604",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00605",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00605",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00606",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00607",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00608",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00608",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00609",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00610",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00611",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00611",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00612",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00613",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00613",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00614",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00614",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00615",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00615",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00616",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00616",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00617",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00618",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00618",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00619",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00619",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00620",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00621",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00622",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00622",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00623",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00623",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00624",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00625",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00625",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00626",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00626",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00627",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00627",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00628",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00629",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00629",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00630",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00630",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00631",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00631",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00632",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00632",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00633",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00634",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00634",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00635",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00636",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00637",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00637",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00638",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00638",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00639",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00639",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00640",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00641",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00641",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00642",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00643",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00643",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00644",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00645",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00645",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00646",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00646",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00647",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00648",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00648",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00649",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00650",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00650",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00651",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00652",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00652",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00653",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00653",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00654",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00654",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00655",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00655",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00656",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00657",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00658",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00658",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00659",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00659",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00660",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00661",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00661",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00662",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00662",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00663",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00663",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00664",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00664",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00665",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00665",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00666",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00666",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00667",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00667",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00668",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00669",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00670",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00670",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00671",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00672",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00672",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00673",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00673",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00674",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00674",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00675",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00676",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00677",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00677",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00678",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00679",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00679",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00680",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00680",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00681",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00681",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00682",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00683",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00684",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00685",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00686",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00686",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00687",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00688",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00689",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00689",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00690",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00691",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00691",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00692",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00692",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00693",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00693",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00694",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00694",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00695",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00696",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00697",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00698",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00699",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00700",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00700",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00701",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00701",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00702",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 1.0
+    },
+    {
+      "event_id": "ev_12_00702",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00703",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00703",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00704",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00704",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00705",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00705",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00706",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00706",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00707",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00708",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00708",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00709",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00709",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00710",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 2.0
+    },
+    {
+      "event_id": "ev_12_00711",
+      "detector": "login",
+      "action": "BLOCK",
+      "score": 4.9
+    },
+    {
+      "event_id": "ev_12_00711",
+      "detector": "support",
+      "action": "BLOCK",
+      "score": 4.9
+    },
+    {
+      "event_id": "ev_12_00712",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00712",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00713",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00713",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00714",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00714",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00715",
+      "detector": "device",
+      "action": "BLOCK",
+      "score": 6.6
+    },
+    {
+      "event_id": "ev_12_00716",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00716",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00717",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00718",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00718",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00719",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00720",
+      "detector": "transaction",
+      "action": "BLOCK",
+      "score": 5.6
+    },
+    {
+      "event_id": "ev_12_00721",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00721",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00722",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00722",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00723",
+      "detector": "transaction",
+      "action": "BLOCK",
+      "score": 5.6
+    },
+    {
+      "event_id": "ev_12_00724",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00725",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00726",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00726",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00727",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00727",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00728",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00728",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00729",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00730",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00731",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00731",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00732",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00733",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00733",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00734",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00735",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00735",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00736",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00737",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00737",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00738",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00739",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00740",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00740",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00741",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00741",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00742",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00743",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00743",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00744",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00745",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00745",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00746",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00747",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00747",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00748",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00748",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00749",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00749",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00750",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00751",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00752",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00752",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00753",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00754",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00754",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00755",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00756",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00756",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00757",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00758",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00758",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00759",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00760",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00761",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00761",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00762",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00762",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00763",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00763",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00764",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00764",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00765",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00766",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00767",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00768",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00768",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00769",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00769",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00770",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00771",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00771",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00772",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00773",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00773",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00774",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00774",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00775",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00776",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00776",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00777",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00778",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00778",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00779",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00779",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00780",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00780",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00781",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00782",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00782",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00783",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00783",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00784",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00784",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00785",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00786",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00787",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00787",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00788",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00789",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00789",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00790",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00790",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00791",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00791",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00792",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00792",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00793",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00794",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00795",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00796",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00797",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00798",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00799",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00800",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 1.0
+    },
+    {
+      "event_id": "ev_12_00800",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00801",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00801",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00802",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00803",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00804",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00805",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00805",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00806",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00806",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00807",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00808",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00808",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00809",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00810",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00810",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00811",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00811",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00812",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00812",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00813",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00814",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00814",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00815",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00816",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00817",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00818",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00819",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00820",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00820",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00821",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00821",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00822",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00822",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00823",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00824",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00824",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00825",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00826",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00826",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00827",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00828",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00828",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00829",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00830",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00830",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00831",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00831",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00832",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00832",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00833",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00833",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00834",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00834",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00835",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00836",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00836",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00837",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00837",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00838",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00839",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00840",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00840",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00841",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00842",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00842",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00843",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00843",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00844",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00845",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00845",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00846",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 2.0
+    },
+    {
+      "event_id": "ev_12_00847",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00847",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00848",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00848",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00849",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00849",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00850",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00850",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00851",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 1.7
+    },
+    {
+      "event_id": "ev_12_00852",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00853",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00853",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00854",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 2.0
+    },
+    {
+      "event_id": "ev_12_00855",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00855",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00856",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00856",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00857",
+      "detector": "login",
+      "action": "STEP_UP",
+      "score": 4.2
+    },
+    {
+      "event_id": "ev_12_00857",
+      "detector": "support",
+      "action": "BLOCK",
+      "score": 4.9
+    },
+    {
+      "event_id": "ev_12_00858",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00859",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00859",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00860",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00860",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00861",
+      "detector": "device",
+      "action": "BLOCK",
+      "score": 6.6
+    },
+    {
+      "event_id": "ev_12_00862",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00863",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00863",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00864",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00864",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00865",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00866",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00867",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00867",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00868",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00869",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00870",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00871",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00872",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00873",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00873",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00874",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00875",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00875",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00876",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00876",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00877",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00877",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00878",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00878",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00879",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00879",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00880",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00881",
+      "detector": "transaction",
+      "action": "BLOCK",
+      "score": 5.6
+    },
+    {
+      "event_id": "ev_12_00882",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00883",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00883",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00884",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00884",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00885",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00886",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00887",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00888",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00889",
+      "detector": "transaction",
+      "action": "BLOCK",
+      "score": 5.6
+    },
+    {
+      "event_id": "ev_12_00890",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00890",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00891",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00891",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00892",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00893",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00893",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00894",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00895",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00896",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00897",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00898",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00898",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00899",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00900",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00900",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00901",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00902",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00902",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00903",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00904",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00904",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00905",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00905",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00906",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00906",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00907",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00907",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00908",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00909",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00909",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00910",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00911",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00912",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00912",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00913",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00914",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00915",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00915",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00916",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00917",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00917",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00918",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00918",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00919",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00919",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00920",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00921",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00921",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00922",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00922",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00923",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00923",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00924",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00924",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00925",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00926",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00926",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00927",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00928",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00928",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00929",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00930",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00930",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00931",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00931",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00932",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00933",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00934",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00934",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00935",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00935",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00936",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00937",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00937",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00938",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00939",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00939",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00940",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00941",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00941",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00942",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00942",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00943",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00943",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00944",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00945",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00945",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00946",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00946",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00947",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00948",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00949",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00949",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00950",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00951",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00951",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00952",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00952",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00953",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00954",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00954",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00955",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00955",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00956",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00956",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00957",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00957",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00958",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00958",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00959",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00960",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00961",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00961",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00962",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00962",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00963",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00963",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00964",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00965",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00965",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00966",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00967",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00967",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00968",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00968",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00969",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00969",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00970",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00971",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00972",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00973",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00974",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00974",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00975",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00975",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00976",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00976",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00977",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00977",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00978",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00979",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00980",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00980",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00981",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00981",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00982",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00982",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00983",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00983",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00984",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00984",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00985",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00986",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00987",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00987",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00988",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00989",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00989",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00990",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00991",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00991",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00992",
+      "detector": "support",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00993",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00994",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00995",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00995",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00996",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00997",
+      "detector": "transaction",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00998",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00999",
+      "detector": "login",
+      "action": "ALLOW",
+      "score": 0.0
+    },
+    {
+      "event_id": "ev_12_00999",
+      "detector": "device",
+      "action": "ALLOW",
+      "score": 0.0
+    }
+  ]
+}

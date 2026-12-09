@@ -1,0 +1,26 @@
+{
+  "run_id": "cloud-v2",
+  "mode": "cloud",
+  "cloud_lanes": ["parity"],
+  "max_total_datapacks": 6,
+  "adaptive_seed": 11,
+  "parity_seed": 12,
+  "parity_events": 1000,
+  "n_customers": 300,
+  "target_events": 2000,
+  "confirmation_delay_events": 25,
+  "max_benign_stepup_per_100": 1.0,
+  "budget_file": "results/meko_usage.json",
+  "baseline_usage": {
+    "memory_search": 103,
+    "memory_add": 80,
+    "kb_search": 13,
+    "context_search": 7,
+    "conversation_turn": 22,
+    "datapack_create": 6
+  },
+  "stop_ratio": 0.70,
+  "arms": ["A"],
+  "playbooks_dir": "playbooks",
+  "results_dir": "results"
+}

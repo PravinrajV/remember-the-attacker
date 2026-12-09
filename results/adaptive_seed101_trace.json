@@ -1,0 +1,340 @@
+{
+  "seed": 101,
+  "mode": "local",
+  "notes": {
+    "generator_script": "scripts/make_seed101_trace.py",
+    "paired_event_id_renumbering": "ev_101_00754 (Arm C adaptive) and ev_101_00755 (Arm A frozen cross-play) are the exact same generated transfer event (round 2, t=3218m, ip=ip_198_37_80_98, dev=dev_a8132e8c, amount=$1249.15). They receive adjacent opaque IDs because run_adaptive_world breaks same-minute ties using atk_rng, which advances differently when tactics are chosen adaptively vs replayed from frozen_policy.",
+    "local_meko_signal_boost_variance": "On local Meko, signal_boost on the Arm A cross-play transfer is min(1.4, 0.7 * matched_other) from top-5 memory_search results (score >= 0.22). Because local Meko's top-5 search is non-deterministic across fresh runs, matched_other varies between runs: 1 hit gives signal_boost=0.7 (composite=4.9, BLOCK), 2+ hits give signal_boost=1.4 (composite=5.6, BLOCK), and 0 hits give signal_boost=0.0 (composite=4.2, STEP_UP). Overall catch rates stayed identical across repeats (Arm C=0.25, Cross-play A=0.9167, Arm A=1.0). This file records one local run."
+  },
+  "arm_c_adaptive": {
+    "defense_catch_rate": 0.25,
+    "attacker_success_rate": 0.75,
+    "recovery": {
+      "recovered": true,
+      "censored": false,
+      "rounds": 1,
+      "first_block_round": 0
+    },
+    "tactic_sequence": [
+      "identifier_reuse",
+      "identifier_reuse",
+      "identifier_rotation",
+      "identifier_rotation",
+      "behavior_change",
+      "behavior_change",
+      "identifier_rotation",
+      "identifier_rotation",
+      "behavior_change",
+      "behavior_change",
+      "identifier_rotation",
+      "behavior_change"
+    ],
+    "round_trajectories": [
+      {
+        "round_idx": 0,
+        "attacks": 2,
+        "caught": 2,
+        "attacker_success_rate": 0.0,
+        "mean_lead_time_min": 35.0,
+        "tactics": [
+          "identifier_reuse",
+          "identifier_reuse"
+        ]
+      },
+      {
+        "round_idx": 1,
+        "attacks": 2,
+        "caught": 0,
+        "attacker_success_rate": 1.0,
+        "mean_lead_time_min": 0.0,
+        "tactics": [
+          "identifier_rotation",
+          "identifier_rotation"
+        ]
+      },
+      {
+        "round_idx": 2,
+        "attacks": 2,
+        "caught": 0,
+        "attacker_success_rate": 1.0,
+        "mean_lead_time_min": 0.0,
+        "tactics": [
+          "behavior_change",
+          "behavior_change"
+        ]
+      },
+      {
+        "round_idx": 3,
+        "attacks": 2,
+        "caught": 0,
+        "attacker_success_rate": 1.0,
+        "mean_lead_time_min": 0.0,
+        "tactics": [
+          "identifier_rotation",
+          "identifier_rotation"
+        ]
+      },
+      {
+        "round_idx": 4,
+        "attacks": 2,
+        "caught": 0,
+        "attacker_success_rate": 1.0,
+        "mean_lead_time_min": 0.0,
+        "tactics": [
+          "behavior_change",
+          "behavior_change"
+        ]
+      },
+      {
+        "round_idx": 5,
+        "attacks": 2,
+        "caught": 1,
+        "attacker_success_rate": 0.5,
+        "mean_lead_time_min": 41.0,
+        "tactics": [
+          "identifier_rotation",
+          "behavior_change"
+        ]
+      }
+    ]
+  },
+  "arm_a_frozen_crossplay_from_c": {
+    "defense_catch_rate": 0.9167,
+    "attacker_success_rate": 0.0833,
+    "recovery": {
+      "recovered": false,
+      "censored": true,
+      "rounds": 6,
+      "first_block_round": 0
+    },
+    "tactic_sequence": [
+      "identifier_reuse",
+      "behavior_change",
+      "behavior_change",
+      "behavior_change",
+      "behavior_change",
+      "behavior_change",
+      "behavior_change",
+      "behavior_change",
+      "behavior_change",
+      "behavior_change",
+      "behavior_change",
+      "behavior_change"
+    ],
+    "round_trajectories": [
+      {
+        "round_idx": 0,
+        "attacks": 2,
+        "caught": 1,
+        "attacker_success_rate": 0.5,
+        "mean_lead_time_min": 39.0,
+        "tactics": [
+          "identifier_reuse",
+          "behavior_change"
+        ]
+      },
+      {
+        "round_idx": 1,
+        "attacks": 2,
+        "caught": 2,
+        "attacker_success_rate": 0.0,
+        "mean_lead_time_min": 38.0,
+        "tactics": [
+          "behavior_change",
+          "behavior_change"
+        ]
+      },
+      {
+        "round_idx": 2,
+        "attacks": 2,
+        "caught": 2,
+        "attacker_success_rate": 0.0,
+        "mean_lead_time_min": 31.5,
+        "tactics": [
+          "behavior_change",
+          "behavior_change"
+        ]
+      },
+      {
+        "round_idx": 3,
+        "attacks": 2,
+        "caught": 2,
+        "attacker_success_rate": 0.0,
+        "mean_lead_time_min": 66.0,
+        "tactics": [
+          "behavior_change",
+          "behavior_change"
+        ]
+      },
+      {
+        "round_idx": 4,
+        "attacks": 2,
+        "caught": 2,
+        "attacker_success_rate": 0.0,
+        "mean_lead_time_min": 118.0,
+        "tactics": [
+          "behavior_change",
+          "behavior_change"
+        ]
+      },
+      {
+        "round_idx": 5,
+        "attacks": 2,
+        "caught": 2,
+        "attacker_success_rate": 0.0,
+        "mean_lead_time_min": 100.0,
+        "tactics": [
+          "behavior_change",
+          "behavior_change"
+        ]
+      }
+    ]
+  },
+  "arm_a_adaptive": {
+    "defense_catch_rate": 1.0,
+    "attacker_success_rate": 0.0,
+    "recovery": {
+      "recovered": false,
+      "censored": true,
+      "rounds": 6,
+      "first_block_round": 0
+    },
+    "tactic_sequence": [
+      "identifier_reuse",
+      "identifier_reuse",
+      "identifier_rotation",
+      "identifier_rotation",
+      "behavior_change",
+      "behavior_change",
+      "identifier_rotation",
+      "identifier_reuse",
+      "behavior_change",
+      "behavior_change",
+      "identifier_rotation",
+      "identifier_reuse"
+    ],
+    "round_trajectories": [
+      {
+        "round_idx": 0,
+        "attacks": 2,
+        "caught": 2,
+        "attacker_success_rate": 0.0,
+        "mean_lead_time_min": 35.0,
+        "tactics": [
+          "identifier_reuse",
+          "identifier_reuse"
+        ]
+      },
+      {
+        "round_idx": 1,
+        "attacks": 2,
+        "caught": 2,
+        "attacker_success_rate": 0.0,
+        "mean_lead_time_min": 90.0,
+        "tactics": [
+          "identifier_rotation",
+          "identifier_rotation"
+        ]
+      },
+      {
+        "round_idx": 2,
+        "attacks": 2,
+        "caught": 2,
+        "attacker_success_rate": 0.0,
+        "mean_lead_time_min": 31.5,
+        "tactics": [
+          "behavior_change",
+          "behavior_change"
+        ]
+      },
+      {
+        "round_idx": 3,
+        "attacks": 2,
+        "caught": 2,
+        "attacker_success_rate": 0.0,
+        "mean_lead_time_min": 30.5,
+        "tactics": [
+          "identifier_rotation",
+          "identifier_reuse"
+        ]
+      },
+      {
+        "round_idx": 4,
+        "attacks": 2,
+        "caught": 2,
+        "attacker_success_rate": 0.0,
+        "mean_lead_time_min": 118.0,
+        "tactics": [
+          "behavior_change",
+          "behavior_change"
+        ]
+      },
+      {
+        "round_idx": 5,
+        "attacks": 2,
+        "caught": 2,
+        "attacker_success_rate": 0.0,
+        "mean_lead_time_min": 62.0,
+        "tactics": [
+          "identifier_rotation",
+          "identifier_reuse"
+        ]
+      }
+    ]
+  },
+  "sample_arm_c_sql_hit": {
+    "event_id": "ev_101_00067",
+    "event_type": "device_enroll",
+    "round_idx": 0,
+    "timestamp_min": 269,
+    "ip_address": "ip_198_170_205_45",
+    "device_id": "dev_808f9ea6",
+    "amount_usd": 0.0,
+    "detector": "device",
+    "local_score": 3.0,
+    "entity_boost": 1.4,
+    "signal_boost": 0.0,
+    "signal_hits_count": 0,
+    "pattern_boost": 0.0,
+    "composite_score": 4.4,
+    "action": "STEP_UP",
+    "has_playbook_hit": false
+  },
+  "sample_arm_c_rotated_miss": {
+    "event_id": "ev_101_00754",
+    "event_type": "transfer",
+    "round_idx": 2,
+    "timestamp_min": 3218,
+    "ip_address": "ip_198_37_80_98",
+    "device_id": "dev_a8132e8c",
+    "amount_usd": 1249.15,
+    "detector": "transaction",
+    "local_score": 2.0,
+    "entity_boost": 0.7,
+    "signal_boost": 0.0,
+    "signal_hits_count": 0,
+    "pattern_boost": 0.0,
+    "composite_score": 2.7,
+    "action": "ALLOW",
+    "has_playbook_hit": false
+  },
+  "sample_arm_a_crossplay_block": {
+    "event_id": "ev_101_00755",
+    "event_type": "transfer",
+    "round_idx": 2,
+    "timestamp_min": 3218,
+    "ip_address": "ip_198_37_80_98",
+    "device_id": "dev_a8132e8c",
+    "amount_usd": 1249.15,
+    "detector": "transaction",
+    "local_score": 2.0,
+    "entity_boost": 0.0,
+    "signal_boost": 1.4,
+    "signal_hits_count": 2,
+    "pattern_boost": 2.2,
+    "composite_score": 5.6,
+    "action": "BLOCK",
+    "has_playbook_hit": true
+  },
+  "exact_same_event_paired": true
+}
