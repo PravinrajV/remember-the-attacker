@@ -1,0 +1,9 @@
+{
+  "compared_decisions": 1566,
+  "disagreement_rate": 0.0045,
+  "disagreements": 7,
+  "killcheck_3_passed": true,
+  "killcheck_3_tolerance": 0.1,
+  "max_events": 1000,
+  "seed": 12
+}

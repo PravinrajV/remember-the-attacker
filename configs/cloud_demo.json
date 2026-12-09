@@ -12,12 +12,12 @@
   "max_benign_stepup_per_100": 1.0,
   "budget_file": "results/meko_usage.json",
   "baseline_usage": {
-    "memory_search": 45,
-    "memory_add": 30,
-    "kb_search": 1,
-    "context_search": 1,
-    "conversation_turn": 1,
-    "datapack_create": 4
+    "memory_search": 103,
+    "memory_add": 80,
+    "kb_search": 13,
+    "context_search": 7,
+    "conversation_turn": 22,
+    "datapack_create": 6
   },
   "stop_ratio": 0.70,
   "arms": ["A"],

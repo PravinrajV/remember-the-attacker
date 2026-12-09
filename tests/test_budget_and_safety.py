@@ -226,3 +226,13 @@ def test_live_cloud_refuses_when_live_datapack_count_disagrees_with_baseline(
 
     with pytest.raises(RuntimeError, match="disagrees with baseline"):
         cli.run_cloud_workflow(cfg_path, dry_run=False)
+
+
+def test_committed_cloud_demo_config_blocks_further_datapack_creation() -> None:
+    from rta.cli import run_cloud_workflow
+
+    # After cloud-v2 reached 6/6 datapacks, no code path may create more Cloud datapacks.
+    with pytest.raises(BudgetExceededError, match="max_total_datapacks"):
+        run_cloud_workflow(Path("configs/cloud_demo.json"), dry_run=False)
+    with pytest.raises(BudgetExceededError, match="max_total_datapacks"):
+        run_cloud_workflow(Path("configs/cloud_demo.json"), dry_run=True)

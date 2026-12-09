@@ -90,6 +90,13 @@ def run_cloud_workflow(
     if not cloud_lanes or any(lane not in valid_lanes for lane in cloud_lanes):
         raise ValueError(f"Invalid cloud_lanes {cloud_lanes!r}; expected subset of ['adaptive', 'parity'].")
 
+    baseline_dp = int(cfg_json.get("baseline_usage", {}).get("datapack_create", 0))
+    if baseline_dp >= max_total_datapacks:
+        raise BudgetExceededError(
+            f"Refusing Cloud run: account baseline already has {baseline_dp} datapacks, "
+            f"reaching max_total_datapacks ({max_total_datapacks}). No further Cloud datapacks may be created."
+        )
+
     runtime = load_runtime_config(mode="cloud")
     if not dry_run:
         # Always run and print the dry-run budget projection BEFORE sending any live Cloud call.
@@ -203,7 +210,18 @@ def run_cloud_workflow(
             "seed": parity_seed,
             "max_events": parity_events,
             "decisions": [
-                {"event_id": d.event_id, "detector": d.detector, "action": d.action}
+                {
+                    "event_id": d.event_id,
+                    "detector": d.detector,
+                    "action": d.action,
+                    "score": round(d.composite_score, 4),
+                    "local_score": round(d.local_score, 4),
+                    "composite_score": round(d.composite_score, 4),
+                    "sql_boost": round(d.sql_boost, 4),
+                    "signal_boost": round(d.signal_boost, 4),
+                    "pattern_boost": round(d.pattern_boost, 4),
+                    "kb_boost": round(d.kb_boost, 4),
+                }
                 for d in parity_res.decisions
             ],
         }

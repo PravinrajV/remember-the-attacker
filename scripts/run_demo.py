@@ -9,6 +9,7 @@ import urllib.request
 from pathlib import Path
 
 from killchecks import run_killchecks
+from rta.budget import BudgetExceededError
 from rta.cli import run_cloud_workflow, run_evaluation_suite
 
 
@@ -37,12 +38,19 @@ def main() -> None:
         print(f"Auto-selected Meko mode: {mode} (checked {local_url})")
 
     run_evaluation_suite(config_path=args.config, mode=mode, lane_label="dev")
-    # Update Cloud dry-run usage projection without sending any network traffic.
-    run_cloud_workflow(Path("configs/cloud_demo.json"), dry_run=True)
+    # Check Cloud dry-run usage projection without sending any network traffic.
+    # If the account is already at its hard datapack cap (6/6), preserve the live results.
+    try:
+        run_cloud_workflow(Path("configs/cloud_demo.json"), dry_run=True)
+    except BudgetExceededError as exc:
+        print(f"Cloud dry-run skipped (hard cap reached): {exc}")
 
+    cloud_parity_path = results_dir / "cloud" / "cloud_parity_decisions.json"
+    if not cloud_parity_path.is_file():
+        cloud_parity_path = results_dir / "cloud_parity_decisions.json"
     kc = run_killchecks(
         primary_json_path=results_dir / "replay_primary.json",
-        cloud_parity_path=results_dir / "cloud_parity_decisions.json",
+        cloud_parity_path=cloud_parity_path,
         local_parity_path=results_dir / "local_parity_seed12.json",
         output_md=results_dir / "kill_checks.md",
     )

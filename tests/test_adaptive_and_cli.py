@@ -70,6 +70,7 @@ def test_cloud_dry_run_and_eval_suite_with_killchecks(tmp_path: Path) -> None:
     cloud_cfg["results_dir"] = str(tmp_path / "cloud")
     cloud_cfg["n_customers"] = 80
     cloud_cfg["target_events"] = 450
+    cloud_cfg["baseline_usage"]["datapack_create"] = 4
     cloud_cfg_path = tmp_path / "cloud.json"
     cloud_cfg_path.write_text(json.dumps(cloud_cfg), encoding="utf-8")
 
